@@ -1,0 +1,6 @@
+{$LUMEN_DOMAIN} {
+    # Keep the backend port private. Verify/reset tokens are excluded from access logs.
+    reverse_proxy app:3000 {
+        header_up X-Real-IP {remote_host}
+    }
+}

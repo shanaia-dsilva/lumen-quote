@@ -1,0 +1,18 @@
+:root{font:16px system-ui,sans-serif;color:#15273b;background:#f3f5f8;line-height:1.55;--navy:#14243a;--blue:#174f89}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:var(--navy);padding:16px max(20px,calc((100% - 700px)/2));white-space:nowrap}
+.brand{font-weight:750;color:white;text-decoration:none}.brand span{border-bottom:2px solid #ff8e38;margin-right:8px}
+main{background:white;margin:clamp(20px,7vw,82px) auto;padding:clamp(22px,5vw,46px);width:min(92vw,700px);
+  border-radius:14px;border:1px solid #dbe3ee;box-shadow:0 12px 32px #15273b10}
+h1{line-height:1.12;margin:0 0 16px;letter-spacing:-.02em} p{margin:12px 0 20px}
+a{color:var(--blue)} a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ee792b;outline-offset:3px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0}
+form{display:grid;gap:12px;margin:12px 0} .actions form{margin:0}
+label{display:grid;gap:4px;font-weight:650}.check{display:flex;align-items:baseline;flex-wrap:wrap;font-weight:400}
+input:not([type=checkbox]){width:100%;border:1px solid #94aac0;border-radius:6px;padding:9px 11px;font:inherit}
+button,.button{width:fit-content;background:var(--navy);color:white;border:1px solid var(--navy);
+  padding:8px 14px;border-radius:6px;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.secondary{color:var(--navy);background:white}
+.state{border-left:4px solid #ee792b;padding:8px 12px;background:#f5f7fa}.account{color:#435e78}
+code{overflow-wrap:anywhere}

@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: lumen
+      POSTGRES_USER: lumen
+      POSTGRES_PASSWORD: lumen-local-only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - lumen_pg:/var/lib/postgresql/data
+volumes:
+  lumen_pg:

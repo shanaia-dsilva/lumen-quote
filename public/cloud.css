@@ -1,0 +1,6 @@
+#cloud-status{position:fixed;right:16px;bottom:14px;max-width:min(440px,85vw);padding:8px 12px;
+  z-index:2000;border:1px solid #d7e0eb;border-radius:8px;background:#fff;color:#17304d;
+  box-shadow:0 3px 12px #11274422;font:13px "IBM Plex Sans",sans-serif}
+#cloud-status a,#cloud-status button{margin-left:8px}
+#cloud-status[data-level="error"]{color:#9d2131;border-color:#e9b0b7}
+#cloud-status[data-level="clear"]{display:none}
