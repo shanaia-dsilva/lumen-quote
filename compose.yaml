@@ -7,7 +7,7 @@ services:
       POSTGRES_USER: lumen
       POSTGRES_PASSWORD: lumen-local-only
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:55432:5432"
     volumes:
       - lumen_pg:/var/lib/postgresql/data
 volumes:

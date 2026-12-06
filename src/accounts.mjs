@@ -9,6 +9,11 @@ export const normalizeEmail = value => String(value || '').trim().toLowerCase();
 export function accounts(config, db) {
   const cookieName = config.secure ? '__Host-lumen_session' : 'lumen_session';
   const cookie = (value, age) => `${cookieName}=${value}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${config.secure ? '; Secure' : ''}`;
+  async function startSession(client, accountID) {
+    const session = token();
+    await client.query("INSERT INTO sessions VALUES($1,$2,$3,now()+interval '7 days')", [digest(session), accountID, token()]);
+    return cookie(session, 604800);
+  }
 
   async function mail(to, subject, link) {
     if (!config.resendKey && !config.production) {
@@ -57,7 +62,7 @@ export function accounts(config, db) {
     if (!/^[\w-]{43}$/.test(form.token || '') || !validPassword(form.password)) {
       throw new Problem(422, 'The link or password is invalid.');
     }
-    await db.transaction(async client => {
+    return db.transaction(async client => {
       const deleted = await client.query(`DELETE FROM account_tokens WHERE digest=$1 AND purpose=$2
         AND expires_at>now() RETURNING account_id`, [digest(form.token), purpose]);
       const id = deleted.rows[0]?.account_id;
@@ -71,6 +76,7 @@ export function accounts(config, db) {
         await client.query('DELETE FROM sessions WHERE account_id=$1', [id]);
       }
       await client.query('DELETE FROM account_tokens WHERE account_id=$1 AND purpose=$2', [id, purpose]);
+      if (purpose === 'verify') return startSession(client, id);
     });
   }
 
@@ -78,12 +84,11 @@ export function accounts(config, db) {
     const email = normalizeEmail(form.email);
     if (!emailPattern.test(email) || !validPassword(form.password)) throw new Problem(401, 'Check your email and password.');
     const row = (await db.pool.query('SELECT id,password_hash,verified_at FROM accounts WHERE email=$1', [email])).rows[0];
-    if (!await verifyPassword(form.password, row?.password_hash || dummyHash) || !row?.verified_at) {
-      throw new Problem(401, 'Check your email and password and verify your account.');
+    if (!await verifyPassword(form.password, row?.password_hash || dummyHash) || !row) {
+      throw new Problem(401, 'Check your email and password.');
     }
-    const session = token();
-    await db.pool.query("INSERT INTO sessions VALUES($1,$2,$3,now()+interval '7 days')", [digest(session), row.id, token()]);
-    return cookie(session, 604800);
+    if (!row.verified_at) throw new Problem(401, 'This email still needs verification. Use the verification link for this email address.');
+    return startSession(db.pool, row.id);
   }
 
   async function session(request) {

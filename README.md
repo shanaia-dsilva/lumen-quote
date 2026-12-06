@@ -7,7 +7,7 @@ This folder is the deployable SaaS edition of Lumen Quote. It includes the exist
 Install Node.js 24 LTS and Docker with Compose. Start Docker, then open a terminal in this folder.
 
 ```sh
-cp .env.example .env
+test -f .env || cp .env.example .env
 docker compose up -d postgres
 docker compose exec postgres pg_isready -U lumen -d lumen
 npm ci
@@ -16,14 +16,19 @@ npm test
 npm start
 ```
 
-Wait for Postgres to report that it is accepting connections before running the migration. Open [the local portal](http://localhost:3000). Create an account, then open the verification link printed in the server terminal and enter the signup password. Sign in with that account. The portal initially shows **Awaiting workshop approval**.
+Wait for Postgres to report that it is accepting connections before running the migration. The example uses host port `55432` to avoid conflicts with a PostgreSQL instance on `5432`. If you already have a local `.env`, make sure its `DATABASE_URL` uses the same port as `compose.yaml`.
 
-In a second terminal, approve the workshop and record a **simulated payment**. Substitute the email you signed up with and use dates that include the current UTC date. End dates are exclusive. For example, for a test period that begins on 1 January and ends on 1 February, use the following commands with the appropriate year.
+Open [the local portal](http://localhost:3000). Create an account, then open the verification link printed in the terminal running `npm start`. Enter the signup password and verify your email. This signs you in and opens the portal, which initially shows **Awaiting workshop approval**.
+
+In a second terminal, approve the workshop and record a **simulated payment**. Substitute the email you signed up with. The example generates a period that includes today's UTC date. End dates are exclusive.
 
 ```sh
+DEMO_EMAIL='you@example.com'
+START=$(node -p 'new Date(Date.now()-86400000).toISOString().slice(0,10)')
+END=$(node -p 'new Date(Date.now()+30*86400000).toISOString().slice(0,10)')
 npm run admin -- list
-OPERATOR_NAME=local-test npm run admin -- approve you@example.com "Local test"
-OPERATOR_NAME=local-test npm run admin -- record-transfer you@example.com DEMO-001 2900 USD 2026-12-01 2027-01-01
+OPERATOR_NAME=local-test npm run admin -- approve "$DEMO_EMAIL" "Local test"
+OPERATOR_NAME=local-test npm run admin -- record-transfer "$DEMO_EMAIL" "DEMO-$(date +%s)" 2900 USD "$START" "$END"
 ```
 
 Refresh the portal and choose **Open workspace**. Start a quote, add a part, save it, and reload. Try entering two different changes in two tabs opened at the same revision. The first write succeeds and the second prompts you to export the unsaved copy. To test a fresh customer record, log in in a private browser window using a different verified workshop.

@@ -35,7 +35,9 @@ const portalCSP = "default-src 'none'; script-src 'none'; style-src 'self'; base
 function headers(response, csp) {
   response.setHeader('Cache-Control', 'no-store');
   response.setHeader('X-Content-Type-Options', 'nosniff');
-  response.setHeader('Referrer-Policy', 'no-referrer');
+  // HTML form submissions need an Origin header. Send only the site origin as
+  // the referrer so verification and reset tokens in URLs stay private.
+  response.setHeader('Referrer-Policy', 'strict-origin');
   response.setHeader('X-Frame-Options', 'DENY');
   response.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   response.setHeader('Content-Security-Policy', csp);
@@ -183,8 +185,15 @@ async function route(request, response) {
     if (path === '/register') await identity.register(form);
     if (path === '/resend' || path === '/forgot') await identity.issue(normalizeEmail(form.email), path === '/resend' ? 'verify' : 'reset');
     if (path === '/verify' || path === '/reset') {
-      await identity.consume(form, path.slice(1));
-      return send(response, 200, pages.message('Done', path === '/verify' ? 'Your email is verified.' : 'Your new password is ready.'));
+      const sessionCookie = await identity.consume(form, path.slice(1));
+      if (path === '/verify') {
+        response.setHeader('Set-Cookie', sessionCookie);
+        return redirect(response, '/portal');
+      }
+      return send(response, 200, pages.message('Done', 'Your new password is ready.'));
+    }
+    if (!config.production && !config.resendKey) {
+      return send(response, 200, pages.message('Check the server terminal', 'If this account is eligible, the link is printed in the terminal running Lumen Quote.'));
     }
     return send(response, 200, pages.message('Check your inbox', 'If this account is eligible, you’ll receive an email shortly.'));
   }
