@@ -10,5 +10,10 @@ services:
       - "127.0.0.1:55432:5432"
     volumes:
       - lumen_pg:/var/lib/postgresql/data
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
 volumes:
   lumen_pg:

@@ -1,27 +1,104 @@
 import { escape as e } from './security.mjs';
 
-export function page(title, body) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${e(title)} · Lumen Quote</title><link rel="stylesheet" href="/assets/portal.css"></head><body><header><a href="/" class="brand"><span aria-hidden="true">LQ</span> Lumen Quote</a></header><main><h1>${e(title)}</h1>${body}</main></body></html>`;
+function document(title, body, auth = false) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#13272a"><title>${e(title)} · Lumen Quote</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/portal.css">${auth ? '<script src="/assets/auth.js" defer></script>' : ''}</head><body>${body}</body></html>`;
 }
-const input = (name, label, type, auto, extra = '') =>
-  `<label>${label}<input type="${type}" name="${name}" autocomplete="${auto}" required ${extra}></label>`;
-const password = input('password', 'Password', 'password', 'new-password', 'minlength="12" maxlength="128"');
-const email = input('email', 'Email', 'email', 'email', 'maxlength="254"');
-const form = (action, fields, label) => `<form action="${action}" method="post">${fields}<button>${label}</button></form>`;
+
+const brand = '<a href="/" class="brand"><span class="brand-mark" aria-hidden="true">LQ</span> Lumen Quote</a>';
+const nav = link => `<header><div class="nav">${brand}${link}</div></header>`;
+const signInLink = '<a href="/login" class="nav-link">Sign in</a>';
+const signupLink = '<a href="/register" class="nav-link">Create account</a>';
+
+export function page(title, body) {
+  return document(title, `${nav('')}<main class="portal-panel"><h1>${e(title)}</h1>${body}</main>`);
+}
+
+function authPage(title, intro, body, link = signInLink, error = '') {
+  const alert = error ? `<p class="form-error" role="alert">${e(error)}</p>` : '';
+  return document(title, `${nav(link)}<main class="auth-layout">
+    <aside class="product" aria-label="About Lumen Quote">
+      <div class="product-intro"><p class="product-label">For laser cutting workshops</p>
+        <h2>From drawing to invoice.</h2>
+        <p>Price work using your material, machine and labour costs. Keep quotes, jobs and invoices together as each order moves through your shop.</p>
+      </div>
+      <ul class="product-features"><li>Import drawings and build quotes</li><li>Turn accepted quotes into jobs</li><li>Export invoices and reports</li></ul>
+    </aside>
+    <section class="auth-content" aria-labelledby="page-title"><div class="auth-inner">
+      <h1 id="page-title">${e(title)}</h1><p class="intro">${intro}</p>
+      ${alert}${body}
+    </div></section>
+  </main>`, true);
+}
+
+const field = (name, label, type, auto, { value = '', extra = '', hint = '' } = {}) =>
+  `<div class="field"><label for="${name}">${label}</label><input id="${name}" type="${type}" name="${name}" value="${e(value)}" autocomplete="${auto}" ${hint ? `aria-describedby="${name}-hint"` : ''} required ${extra}>${hint ? `<small id="${name}-hint">${hint}</small>` : ''}</div>`;
+const emailInput = (value, auto = 'email') => field('email', 'Email address', 'email', auto,
+  { value, extra: 'maxlength="254" autocapitalize="none" spellcheck="false"' });
+const passwordInput = (current = false) => `<div class="field"><label for="password">Password</label>
+  <div class="password-box"><input id="password" name="password" type="password"
+    autocomplete="${current ? 'current-password' : 'new-password'}" maxlength="128" required
+    ${current ? '' : 'minlength="12" aria-describedby="password-hint"'}>
+    <button class="password-toggle" type="button" aria-controls="password" hidden>Show</button>
+  </div>${current ? '' : '<small id="password-hint">Use at least 12 characters.</small>'}</div>`;
+const form = (action, fields, label) => `<form action="${action}" method="post">${fields}<button type="submit">${label}</button></form>`;
 const hidden = (name, value) => `<input type="hidden" name="${name}" value="${e(value)}">`;
 const terms = c => c.tosUrl
-  ? `<a href="${e(c.tosUrl)}" target="_blank" rel="noopener">subscription terms</a> and <a href="${e(c.privacyUrl)}" target="_blank" rel="noopener">privacy policy</a>`
+  ? `<a href="${e(c.tosUrl)}" target="_blank" rel="noopener noreferrer">subscription terms</a> and <a href="${e(c.privacyUrl)}" target="_blank" rel="noopener noreferrer">privacy policy</a>`
   : 'development terms for this local preview';
-export const landing = () => page('Laser quoting for your workshop',
-  '<p>Create quotes from drawings, turn accepted quotes into jobs, and issue invoices in Lumen Quote for Windows.</p><div class="actions"><a class="button" href="/register">Create workshop account</a><a href="/portal">Sign in or manage billing</a></div>');
-export const register = c => page('Create workshop account', form('/register',
-  input('workshop', 'Workshop name', 'text', 'organization', 'maxlength="120"') + email + password +
-  `<label class="check"><input type="checkbox" required name="terms" value="yes"> I accept the <span>${terms(c)}</span>.</label>`, 'Create account'));
-export const login = () => page('Sign in', form('/login', email + input('password', 'Password', 'password', 'current-password', 'maxlength="128"'), 'Sign in') +
-  '<p><a href="/forgot">Reset password</a> · <a href="/resend">Resend verification email</a> · <a href="/register">Create account</a></p>');
-export const requestLink = (path, label) => page(label, form(path, email, 'Send email'));
-export const consumeLink = (kind, value) => page(kind === 'verify' ? 'Verify email' : 'Reset password',
-  form('/' + kind, hidden('token', value) + (kind === 'reset' ? password : input('password', 'Signup password', 'password', 'current-password')), kind === 'verify' ? 'Verify email' : 'Save password'));
+
+export const landing = () => authPage('Quoting for laser workshops',
+  'Build a quote from your drawings, track the job, and send the invoice from one workshop workspace.',
+  '<div class="actions"><a class="button" href="/register">Create an account</a></div>');
+export const register = ({ email = '', error = '' } = {}) => authPage('Set up your workshop',
+  'Start with your email. We’ll send you a link to finish setting up your workspace.',
+  form('/register', emailInput(email), 'Continue with email') +
+  '<p class="auth-note">Already have a workshop? <a href="/login">Sign in</a></p>', signInLink, error);
+export const login = ({ email = '', error = '' } = {}) => authPage('Sign in to your workshop',
+  'Pick up your quotes, jobs and invoices where you left off.',
+  form('/login', emailInput(email, 'username') + passwordInput(true) +
+  '<a class="reset-link" href="/forgot">Forgot your password?</a>', 'Sign in') +
+  '<p class="auth-note">New to Lumen Quote? <a href="/register">Create an account</a></p>' +
+  '<p class="auth-note"><a href="/resend">Resend setup link</a></p>', signupLink, error);
+
+export function requestLink(path, { email = '', error = '' } = {}) {
+  const reset = path === '/forgot';
+  return authPage(reset ? 'Reset your password' : 'Get a new setup link',
+    reset ? 'Enter your account email and we’ll send you a secure reset link.' : 'Enter the email you used to start setting up your workshop.',
+    form(path, emailInput(email), reset ? 'Send reset link' : 'Send setup link') +
+    '<p class="auth-note"><a href="/login">Back to sign in</a></p>', signInLink, error);
+}
+
+export function delivery(config, email, purpose) {
+  const reset = purpose === 'reset';
+  const next = reset ? '/forgot' : '/resend';
+  const action = reset ? 'Request a new reset link' : 'Resend setup link';
+  const local = config.localInbox;
+  const intro = `If this address is eligible, the ${reset ? 'password reset' : 'workshop setup'} link was sent to <strong>${e(email)}</strong>.`;
+  const inbox = local
+    ? `<p class="mail-note">This local app delivers messages to the test inbox.</p><a class="button" href="${e(local)}" target="_blank" rel="noopener noreferrer">Open local inbox</a>`
+    : '<p class="mail-note">The link expires in 30 minutes. Check your spam folder if the message hasn’t arrived.</p>';
+  return authPage(local ? 'Open your local inbox' : 'Check your email', intro,
+    inbox + `<p class="auth-note"><a href="${next}">${action}</a> · <a href="/login">Back to sign in</a></p>`);
+}
+
+export function consumeLink(config, purpose, token, email, { workshop = '', error = '' } = {}) {
+  const reset = purpose === 'reset';
+  const fields = hidden('token', token) +
+    field('email', 'Email address', 'email', 'username', { value: email, extra: 'readonly' }) +
+    (reset ? '' : field('workshop', 'Workshop name', 'text', 'organization',
+      { value: workshop, extra: 'maxlength="120"' })) + passwordInput() +
+    (reset ? '' : `<label class="check"><input type="checkbox" required name="terms" value="yes"> <span>I accept the ${terms(config)}.</span></label>`);
+  return authPage(reset ? 'Choose a new password' : 'Create your workshop',
+    reset ? 'Set a new password for your Lumen Quote account.' : 'Name your workshop and choose the password you’ll use to sign in.',
+    form('/' + purpose, fields, reset ? 'Save password' : 'Create workshop'), signInLink, error);
+}
+
+export function expiredLink(purpose) {
+  const reset = purpose === 'reset';
+  return authPage('This link has expired', 'The link has expired or already been used.',
+    `<div class="actions"><a class="button" href="${reset ? '/forgot' : '/resend'}">Request a new link</a><a href="/login">Sign in</a></div>`);
+}
+
 export const message = (title, detail, href = '/login', label = 'Sign in') =>
   page(title, `<p>${e(detail)}</p><p><a href="${href}">${label}</a></p>`);
 export function portal(config, account, access, options) {

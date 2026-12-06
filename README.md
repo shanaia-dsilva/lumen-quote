@@ -8,7 +8,7 @@ Install Node.js 24 LTS and Docker with Compose. Start Docker, then open a termin
 
 ```sh
 test -f .env || cp .env.example .env
-docker compose up -d postgres
+docker compose up -d postgres mailpit
 docker compose exec postgres pg_isready -U lumen -d lumen
 npm ci
 npm run migrate
@@ -18,7 +18,9 @@ npm start
 
 Wait for Postgres to report that it is accepting connections before running the migration. The example uses host port `55432` to avoid conflicts with a PostgreSQL instance on `5432`. If you already have a local `.env`, make sure its `DATABASE_URL` uses the same port as `compose.yaml`.
 
-Open [the local portal](http://localhost:3000). Create an account, then open the verification link printed in the terminal running `npm start`. Enter the signup password and verify your email. This signs you in and opens the portal, which initially shows **Awaiting workshop approval**.
+Open [the local portal](http://localhost:3000). Choose **Create an account**, enter your email, then choose **Open local inbox**. Open the setup email in [Mailpit](http://localhost:8025) and follow its link. Name your workshop and choose a password. This verifies your email, signs you in, and opens the portal, which initially shows **Awaiting workshop approval**.
+
+Mailpit captures messages from the local app, including password resets. It uses the address you enter, but keeps the message in the local inbox. For delivery to a real inbox, set `RESEND_API_KEY` and `EMAIL_FROM` for a verified sending domain, then restart the app. Resend takes priority over Mailpit. The local inbox is available only in a non-production app configured to run on loopback.
 
 In a second terminal, approve the workshop and record a **simulated payment**. Substitute the email you signed up with. The example generates a period that includes today's UTC date. End dates are exclusive.
 

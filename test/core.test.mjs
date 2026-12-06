@@ -29,6 +29,14 @@ test('configuration fails closed for production', () => {
   assert.throws(() => configuration({ APP_ORIGIN: 'https://example.test/subdirectory' }), /origin without a path/);
 });
 
+test('email capture is limited to loopback and Resend takes precedence', () => {
+  assert.equal(configuration({}).localInbox, 'http://localhost:8025');
+  assert.equal(configuration({ BIND: '0.0.0.0' }).localInbox, undefined);
+  assert.equal(configuration({ APP_ORIGIN: 'https://staging.lumen.test' }).localInbox, undefined);
+  assert.equal(configuration({ RESEND_API_KEY: 're_example', EMAIL_FROM: 'accounts@lumen.test' }).localInbox, undefined);
+  assert.throws(() => configuration({ LOCAL_INBOX_URL: 'http://example.com:8025' }), /loopback HTTP origin/);
+});
+
 test('legacy markup and stylesheet are preserved; workbench script compiles', async () => {
   const legacy = await readFile(new URL('../public/original.html', import.meta.url), 'utf8');
   const originalMarkup = legacy.split('<script>')[0];

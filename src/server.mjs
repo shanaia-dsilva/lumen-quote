@@ -20,7 +20,7 @@ const allowedIP = limiter(40, 15 * 60 * 1000);
 const allowedAccount = limiter(15, 15 * 60 * 1000);
 const allowedCheckout = limiter(12, 60 * 1000);
 const assets = new Map();
-for (const name of ['portal.css', 'cloud.css', 'cloud.js']) {
+for (const name of ['portal.css', 'cloud.css', 'cloud.js', 'auth.js', 'workshop-laser.jpg']) {
   assets.set('/assets/' + name, await readFile(new URL('../public/' + name, import.meta.url)));
 }
 assets.set('/assets/workbench.js', workbenchJS);
@@ -30,7 +30,7 @@ const eventTypes = new Set(['invoice.paid', 'invoice.payment_failed', 'invoice.p
   'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted',
   'charge.refunded', 'charge.dispute.created']);
 const appCSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; frame-src blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'";
-const portalCSP = "default-src 'none'; script-src 'none'; style-src 'self'; base-uri 'none'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-ancestors 'none'; object-src 'none'";
+const portalCSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-ancestors 'none'; object-src 'none'";
 
 function headers(response, csp) {
   response.setHeader('Cache-Control', 'no-store');
@@ -77,6 +77,46 @@ function checkAccountRate(request, form) {
   const ip = process.env.TRUST_CADDY_IP === '1' ? request.headers['x-real-ip'] || request.socket.remoteAddress : request.socket.remoteAddress;
   const key = normalizeEmail(form.email).slice(0, 254);
   if (!allowedIP(ip) || (key && !allowedAccount(key))) throw new Problem(429, 'Too many attempts. Try again later.');
+}
+
+async function linkPage(response, purpose, token, fields = {}, status = 200) {
+  const email = await identity.linkRecipient(token, purpose);
+  if (!email) return send(response, 410, pages.expiredLink(purpose));
+  return send(response, status, pages.consumeLink(config, purpose, token, email, fields));
+}
+
+async function submitAccountForm(request, response, path) {
+  const form = await fields(request);
+  const isLink = path === '/verify' || path === '/reset';
+  try {
+    checkAccountRate(request, isLink ? {} : form);
+    if (path === '/login') {
+      response.setHeader('Set-Cookie', await identity.login(form));
+      return redirect(response, '/portal');
+    }
+    if (isLink) {
+      const sessionCookie = await identity.consume(form, path.slice(1));
+      if (path === '/verify') {
+        response.setHeader('Set-Cookie', sessionCookie);
+        return redirect(response, '/portal');
+      }
+      return send(response, 200, pages.message('Password updated', 'Sign in with your new password.'));
+    }
+    const purpose = path === '/forgot' ? 'reset' : 'verify';
+    const email = normalizeEmail(form.email);
+    if (path === '/register') await identity.register(form);
+    else await identity.issue(email, purpose);
+    return send(response, 200, pages.delivery(config, email, purpose));
+  } catch (error) {
+    if (!(error instanceof Problem)) throw error;
+    const values = { email: normalizeEmail(form.email), workshop: String(form.workshop || ''), error: error.message };
+    if (isLink) {
+      if (error.status === 410) return send(response, 410, pages.expiredLink(path.slice(1)));
+      return linkPage(response, path.slice(1), form.token, values, error.status);
+    }
+    const screen = path === '/login' ? pages.login(values) : path === '/register' ? pages.register(values) : pages.requestLink(path, values);
+    return send(response, error.status, screen);
+  }
 }
 function refreshQuoteNumbers(state, previous) {
   // Imported quotes without an issue snapshot retain the legacy totals.
@@ -164,38 +204,19 @@ async function route(request, response) {
     return json(response, 200, { received: true });
   }
   if (method === 'GET' && assets.has(path)) {
-    return send(response, 200, assets.get(path), path.endsWith('.ico') ? 'image/x-icon' : path.endsWith('.js') ? 'text/javascript; charset=utf-8' : 'text/css; charset=utf-8');
+    const types = { ico: 'image/x-icon', jpg: 'image/jpeg', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8' };
+    return send(response, 200, assets.get(path), types[path.split('.').at(-1)]);
   }
   if (['POST', 'PUT'].includes(method) && request.headers.origin !== config.origin) throw new Problem(403, 'Request origin rejected.');
   if (method === 'GET') {
     if (path === '/') return send(response, 200, pages.landing());
     if (path === '/login') return send(response, 200, pages.login());
-    if (path === '/register') return send(response, 200, pages.register(config));
-    if (path === '/forgot') return send(response, 200, pages.requestLink(path, 'Reset password'));
-    if (path === '/resend') return send(response, 200, pages.requestLink(path, 'Resend verification email'));
-    if (['/verify', '/reset'].includes(path)) return send(response, 200, pages.consumeLink(path.slice(1), url.searchParams.get('token')));
+    if (path === '/register') return send(response, 200, pages.register());
+    if (path === '/forgot' || path === '/resend') return send(response, 200, pages.requestLink(path));
+    if (path === '/verify' || path === '/reset') return linkPage(response, path.slice(1), url.searchParams.get('token'));
   }
   if (method === 'POST' && ['/register', '/login', '/resend', '/forgot', '/verify', '/reset'].includes(path)) {
-    const form = await fields(request);
-    checkAccountRate(request, form);
-    if (path === '/login') {
-      response.setHeader('Set-Cookie', await identity.login(form));
-      return redirect(response, '/portal');
-    }
-    if (path === '/register') await identity.register(form);
-    if (path === '/resend' || path === '/forgot') await identity.issue(normalizeEmail(form.email), path === '/resend' ? 'verify' : 'reset');
-    if (path === '/verify' || path === '/reset') {
-      const sessionCookie = await identity.consume(form, path.slice(1));
-      if (path === '/verify') {
-        response.setHeader('Set-Cookie', sessionCookie);
-        return redirect(response, '/portal');
-      }
-      return send(response, 200, pages.message('Done', 'Your new password is ready.'));
-    }
-    if (!config.production && !config.resendKey) {
-      return send(response, 200, pages.message('Check the server terminal', 'If this account is eligible, the link is printed in the terminal running Lumen Quote.'));
-    }
-    return send(response, 200, pages.message('Check your inbox', 'If this account is eligible, you’ll receive an email shortly.'));
+    return submitAccountForm(request, response, path);
   }
   const account = await identity.session(request);
   if (!account) {
