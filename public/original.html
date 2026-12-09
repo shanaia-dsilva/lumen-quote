@@ -225,6 +225,7 @@ tbody tr.row:hover td{background:var(--soft)}
 .pill.Accepted,.pill.Paid,.pill.Finished,.pill.Delivered{background:var(--ok-soft);color:var(--ok)}
 .pill.Lost,.pill.Overdue{background:var(--bad-soft);color:var(--bad)}
 .pill.Invoiced{background:var(--accent-soft);color:var(--accent)}
+.pill.Modified,select.pillsel.Modified{background:#fdf1dc;color:#a86412;border-color:#f0c987}
 select.pillsel{width:auto;padding:3px 8px;font-size:12px;font-weight:600;border-radius:99px}
 .empty{padding:28px 10px;text-align:center;color:var(--muted);white-space:normal}
 /* quotes dashboard */
@@ -425,6 +426,7 @@ input.need{border-color:var(--warn);background:var(--warn-soft)}
 .opi:hover{border-color:var(--accent);color:var(--accent)}
 .opi.on{background:var(--accent-soft);border-color:#b9d3ee;color:var(--accent)}
 .opi.warn{background:#fff6e5;border-color:#f0c97a;color:#b07400}
+.opi.main{color:var(--accent);border-color:var(--accent)}.opi.main:hover{background:var(--accent);color:#fff}
 .opi.open{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);color:var(--accent)}
 .qc-price{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2px;line-height:1.2}
 .qc-unit{font:500 12px var(--f-mono);color:var(--muted)}.qc-unit::after{content:' each'}
@@ -447,7 +449,9 @@ input.need{border-color:var(--warn);background:var(--warn-soft)}
 .od-grid{display:grid;grid-template-columns:minmax(200px,1.4fr) 130px 160px 110px;gap:8px 10px;padding:14px 16px 6px;align-items:center}
 .od-hd{font-size:11.5px;font-weight:600;color:var(--muted)}.od-hd.r{text-align:right}
 .od-r{display:contents}
-.od-k{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}.od-k input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
+.od-k{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer}
+.od-i{width:28px;height:28px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:#8a95a5}.od-i svg{width:16px;height:16px}
+.od-r:not(.off) .od-i{background:var(--accent-soft);border-color:#b9d3ee;color:var(--accent)}.od-k input{width:17px;height:17px;margin:0;accent-color:var(--accent)}
 .od-v{display:flex;align-items:center;gap:6px;height:36px;border:1px solid var(--line);border-radius:7px;padding:0 9px;background:var(--panel);min-width:0}
 .od-v input{border:0;padding:0;background:transparent;width:100%;min-width:0;font:inherit;height:100%;outline:none;-moz-appearance:textfield}
 .od-v input::-webkit-outer-spin-button,.od-v input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
@@ -532,6 +536,25 @@ tr.below td{color:var(--muted)}
 .cb-new{color:var(--accent);font-weight:600;border-top:1px solid var(--soft);margin-top:2px}
 .cb-cash b{color:var(--ink)}.cb-head{font:600 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 10px 4px;border-top:1px solid var(--soft);margin-top:2px}
 .cb-empty{padding:8px 10px;color:var(--muted);font-size:12.5px}
+.jd-acc{background:var(--ok-soft);color:var(--ok);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:600}
+.wf{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wf-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.wf-h b{font-size:14px}.wf-h svg{width:18px;height:18px;color:var(--accent);flex:none}.wf-h .sp{flex:1}
+.wf-row{display:flex;gap:8px;align-items:stretch;min-width:0}.wf-row .wf-path{flex:1;min-width:0}
+.wf-pick{all:unset;cursor:pointer;flex:none;width:40px;min-height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--accent-soft);color:var(--accent)}
+.wf-pick:hover{border-color:var(--accent);filter:brightness(1.03)}.wf-pick:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.wf-pick svg{width:22px;height:22px}
+.wf-pickbtn svg{width:15px;height:15px}
+.wf-path{font-size:12px;color:var(--muted);overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--soft);border-radius:7px;padding:7px 9px}.wf-path b{color:var(--ink);font-weight:500}
+.wf-add{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.wf-add select{width:auto;flex:0 1 auto;font:inherit;font-size:12px;padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--ink)}
+.wf-list{display:flex;flex-direction:column;max-height:220px;overflow:auto;border-top:1px solid var(--soft)}
+.wf-file{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 4px;border-bottom:1px solid var(--soft);font-size:12.5px}.wf-file:hover{background:var(--soft)}
+.wf-file .nm{flex:1;min-width:0;overflow-wrap:anywhere}.wf-file .sz{color:var(--muted);font-size:11.5px;white-space:nowrap}.wf-file .ic{width:16px;text-align:center;flex:none}
+.wf-file .ic.k{width:24px;height:24px;border-radius:6px;display:grid;place-items:center}.wf-file .ic.k svg{width:14px;height:14px}
+.wf-file .tag{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:999px;font-size:10.5px;font-weight:600;vertical-align:1px}
+.k-po{background:#e6effb;color:#1d5fb8}.k-pay{background:#e3f4ea;color:#1b7a43}.k-cf{background:#f1e8fb;color:#7a3fbf}.k-mail{background:#fdf1dc;color:#a86412}
+.wf.strip{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--muted)}.wf.strip .wf-row{flex:1;min-width:260px}.wf.strip .wf-path{padding:5px 8px}.wf.strip .wf-pick{width:34px;min-height:28px}.wf.strip .wf-pick svg{width:18px;height:18px}
+.doc .dfolder{margin:-8px 0 22px;padding:9px 12px;border:1px solid #d9dfe7;border-left:3px solid #1f78c8;border-radius:4px;background:#f6f8fb;display:flex;gap:14px;align-items:baseline}
+.doc .dfolder h4{margin:0;flex:none}.doc .dfolder span{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#18212e;overflow-wrap:anywhere;min-width:0}
+.doc .dfolder span.none{font-family:inherit;color:#7b8796;flex:1;border-bottom:1px solid #9aa5b3;min-height:14px}
 .linkbtn{all:unset;cursor:pointer;color:var(--accent);font-size:12px;margin-top:4px;align-self:flex-start}.linkbtn:hover{text-decoration:underline}
 .cform h3{margin-top:6px}.dfoot{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
 .logobox{height:110px;border:1px dashed var(--line);border-radius:10px;background:#fff;display:flex;align-items:center;justify-content:center;padding:12px}
@@ -915,6 +938,7 @@ let view=S.view||'quotes';
  * Leaving the settings pages with unsaved edits asks first. */
 function show(v,tab){
   if(!isSetView(v)&&settingsDirty()){unsavedPrompt(()=>show(v,tab));return}
+  if(view==='quote'&&v!=='quote'&&quoteUnsaved()){draftPrompt(()=>show(v,tab));return}
   if(!isSetView(v))SAVED=null;
   view=v;S.view=v;if(tab)S.setTab=tab;if(isSetView(v))settingsStart();save();const st=S.setTab||'home';
   $$('#nav button').forEach(b=>{const on=b.dataset.v===v&&(v!=='settings'||b.dataset.tab===st);
@@ -925,6 +949,19 @@ function unsavedPrompt(next){
   $('#up-stay').onclick=closeDrawer;
   $('#up-discard').onclick=()=>{settingsDiscard();SAVED=null;closeDrawer();next()};
   $('#up-save').onclick=()=>{settingsCommit();SAVED=null;closeDrawer();toast('Settings saved.');next()}}
+/* Leaving a quote with work that is not saved asks first. A new or incomplete quote can go to Drafts to finish;
+ * a complete quote with changes can be updated. Discard puts the quote back as it was last saved (or clears a new one). */
+function quoteHasWork(q){return !!(q&&(String(q.company||'').trim()||q.ref||q.lines.length>1||q.lines.some(l=>l.desc||l.file||n(l.L)||n(l.W))))}
+function quoteUnsaved(){const q=S.draft;if(!q||!q.lines)return false;const rec=q.id&&S.quotes.find(x=>x.id===q.id);
+  return rec?quoteSig(rec)!==quoteSig(q):quoteHasWork(q)}
+function draftPrompt(next){const q=S.draft,rec=q.id&&S.quotes.find(x=>x.id===q.id),done=rec&&q.status!=='Draft';
+  drawer(`<div class="dh"><div><h2>${done?'Update this quote?':'Save this quote to drafts?'}</h2><div class="sub">${done
+      ?`You changed quote ${esc(q.no)} and have not saved the changes.`
+      :'This quote is not finished. Save what you have done under Drafts to finish and complete it later.'}</div></div></div>
+    <div class="dfoot"><button class="btn ghost danger" id="dp-discard">${rec?'Discard changes':'Discard quote'}</button><span style="flex:1"></span><button class="btn" id="dp-stay">Keep editing</button><button class="btn primary" id="dp-save">${done?'Update quote':'Save to drafts'}</button></div>`);
+  $('#dp-stay').onclick=closeDrawer;
+  $('#dp-discard').onclick=()=>{if(rec)S.draft=structuredClone(rec);else newDraft();save();closeDrawer();next()};
+  $('#dp-save').onclick=()=>{if(saveQuote(false,!done)){closeDrawer();next()}}}
 /* The save bar sits at the bottom of every settings page. */
 function updateSetBar(){const bar=$('#setbar');if(!bar)return;const on=isSetView(view),d=on&&settingsDirty();
   bar.hidden=!on;document.body.classList.toggle('has-setbar',on);if(!on)return;bar.classList.toggle('dirty',d);
@@ -938,7 +975,7 @@ let sbT;['input','change','click'].forEach(t=>document.addEventListener(t,()=>{c
 addEventListener('beforeunload',e=>{if(settingsDirty()){e.preventDefault();e.returnValue=''}});
 function render(){({quote:renderQuote,quotes:renderQuotes,jobs:renderJobs,invoices:renderInvoices,customers:renderCustomers,materials:renderMaterials,settings:renderSettings}[view]||renderQuote)();updateCounts();window.scrollTo(0,0);if(typeof LICENCE!=='undefined'&&!licenceOK()&&!$('#veil.locked'))licenceGate()}
 function updateCounts(){
-  const pend=S.quotes.filter(q=>q.status==='Pending').length,open=S.jobs.filter(j=>!['Finished','Delivered'].includes(j.status)).length,unpaid=S.invoices.filter(i=>!i.paid),over=unpaid.some(i=>i.due<today());
+  const pend=S.quotes.filter(q=>q.status==='Pending'||q.status==='Modified').length,open=S.jobs.filter(j=>!['Finished','Delivered'].includes(j.status)).length,unpaid=S.invoices.filter(i=>!i.paid),over=unpaid.some(i=>i.due<today());
   $('#c-quotes').textContent=pend||'';$('#c-jobs').textContent=open||'';const ci=$('#c-inv');ci.textContent=unpaid.length||'';ci.classList.toggle('hot',over);
   const mr=machineRate();$('#foot').innerHTML=`<span>Laser hour costs</span><b>${money(mr.total)}</b><span>Sells at ${money(mr.total*(1+n(S.set.procMk)/100))} / h</span>`}
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.v,b.dataset.tab)};
@@ -1034,7 +1071,7 @@ function renderQuote(){
     <div class="toolbar"><button class="btn" data-act="new-quote">Start a new quote</button></div></div>
   ${stepper()}
   ${qstep===1?quoteStepCust(q):qstep===2?quoteStepParts(q):qstep===3?quoteStep1(q):quoteStep2(q,st)}`;
-  renderTotals();
+  renderTotals();wfFill(main);
   custPicker('cust-in',{onPick:c=>{useCustomer(c);renderQuote()},onNew:nm=>newCustomer(nm),isPicked:c=>S.draft.custId===c.id,
     onCash:()=>{Object.assign(S.draft,{custId:null,company:'Cash sale',contact:'',email:'',phone:'',addr:'',taxId:''});save();renderQuote()},
     onType:v=>{const q=S.draft,c=q.custId&&custById(q.custId);q.company=v;
@@ -1054,6 +1091,7 @@ function quoteStepCust(q){return `
         <label class="f">&nbsp;<span class="mono" style="color:var(--muted);padding-top:8px">until ${fmtDate(addDays(q.date||today(),q.valid))}</span></label>
         <label class="f span4">Notes on the quote<textarea rows="2" data-q="notes">${esc(q.notes)}</textarea></label>
       </div></div>
+      <div class="panel">${wfPanel('draft',{only:true})}</div>
       <div class="runbar"><div class="sub">${q.company?`For <b>${esc(q.company)}</b>`:'No customer picked yet. Leave it blank for a cash sale.'}</div><div class="toolbar">${q.status==='Draft'?'<button class="btn" data-act="save-draft">Save as draft</button>':''}<button class="btn primary" data-act="qstep" data-b="2">Next: parts →</button></div></div>
     </div>`}
 const partCount=q=>{const sized=q.lines.filter(l=>n(l.L)&&n(l.W)).length;
@@ -1063,8 +1101,9 @@ let qsel=0;
 function quoteStepParts(q){if(qsel>=q.lines.length)qsel=Math.max(0,q.lines.length-1);return `
     <div class="qparts">
       <div class="qmain">
-        <div class="dropfile addraw"><button class="btn laser" data-act="add-line">+ Add line</button><label class="btn">⬆ Add drawings…<input type="file" accept="${DRAW_EXT}" data-drawing multiple hidden></label>
-          <span>or drop drawing files here. Each drawing becomes its own line with its size and a preview; type sizes by hand on any line instead.</span></div>
+        <div class="dropfile addraw"><button class="btn laser" data-act="add-line">+ Add line</button>${FSH?'<button type="button" class="btn" data-wfa="drawings" data-i="-1">⬆ Add drawings…</button>':`<label class="btn">⬆ Add drawings…<input type="file" accept="${DRAW_EXT}" data-drawing multiple hidden></label>`}
+          <span>or drop drawing files here. Each drawing becomes its own line with its size and a preview; type sizes by hand on any line instead.${FSH?' Drawings from another folder are copied into the job folder.':''}</span></div>
+        ${wfPanel('draft',{strip:true})}
         <div class="lines plist" id="lines">${q.lines.map((l,i)=>lineCard(l,i)).join('')}</div>
       </div>
       <section class="pvw" id="pvw" aria-label="Drawing preview"></section>
@@ -1077,7 +1116,7 @@ function partRow(l,i){const thumb=l.thumb&&/^data:image\/png;base64,/.test(l.thu
     <span class="lno">${i+1}</span>
     <span class="dthumb sm">${thumb?`<img src="${l.thumb}" alt="">`:`<i>${l.sz==='manual'||n(l.L)?'✎':'—'}</i>`}</span>
     <div class="pmain"><input class="desc" data-lk="desc" placeholder="Describe this part" value="${esc(l.desc)}" aria-label="Part ${i+1} description">
-      <div class="psrc">${l.file?`📄 ${esc(l.file)}`:n(l.L)&&n(l.W)?'Typed size':'No drawing yet'} · <label class="linkbtn">${l.file?'replace':'add drawing'}<input type="file" accept="${DRAW_EXT}" data-drawing multiple hidden></label></div></div>
+      <div class="psrc">${l.file?`📄 ${esc(l.file)}`:n(l.L)&&n(l.W)?'Typed size':'No drawing yet'} · ${FSH?`<button type="button" class="linkbtn" data-wfa="drawings" data-i="${i}">${l.file?'replace':'add drawing'}</button>`:`<label class="linkbtn">${l.file?'replace':'add drawing'}<input type="file" accept="${DRAW_EXT}" data-drawing multiple hidden></label>`}</div></div>
     <div class="psize">${sz('L',l.L)}<span>×</span>${sz('W',l.W)}<span>${UL()}</span></div>
     <div class="pact"><button type="button" class="iconbtn" data-act="dup-line" title="Duplicate part" aria-label="Duplicate part ${i+1}">${LI.dup}</button><button type="button" class="iconbtn del" data-act="del-line" title="Remove part" aria-label="Remove part ${i+1}">${LI.del}</button></div>
   </div>`}
@@ -1335,6 +1374,7 @@ function quoteStep2(q,st){
   return `<div class="qgrid qg3">
     <div class="qmain qinfo">
       <div><button class="btn" data-act="qstep" data-b="3">← Back to material &amp; laser</button></div>
+      <div class="panel">${wfPanel('draft')}</div>
     </div>
     <section class="qprev" aria-label="Print preview">
       <div class="qprev-h"><h2>Quote preview</h2><span class="sub">What the customer gets. Updates as you change the price.</span><span class="sp"></span><button class="btn sm primary" data-act="print-quote">Print</button></div>
@@ -1354,10 +1394,10 @@ function quoteStep2(q,st){
         <div class="tm"><label class="f">Target margin %<input type="number" id="tm" step="any" value="${n(st.minMargin)}"></label><button class="btn" data-act="set-margin" title="Changes the processing markup so the quote earns this margin">Set price</button></div>
         <div class="qbtns">
           <button class="btn primary wide" data-act="analysis">Profit analysis</button>
-          ${q.status==='Draft'?'<button class="btn" data-act="save-draft" title="Keeps it on the Continue list to finish later">Save as draft</button><button class="btn" data-act="save-quote" title="Marks it complete and ready to send">Save as complete</button>':'<button class="btn" data-act="save-quote">Save quote</button>'}
-          <button class="btn" data-act="pdf-quote" title="Saves the quote as a PDF and marks it complete">Create PDF</button>
-          <button class="btn" data-act="to-job">Accept → job</button>
-          <button class="btn ${q.forInvoice?'primary':''}" data-act="to-invoice">Create invoice</button>
+          <span id="qsave" style="display:contents">${qsaveHTML(q)}</span>
+          <button class="btn" data-act="pdf-quote" title="Saves the quote as a PDF">Create PDF</button>
+          ${q.status==='Draft'?'<button class="btn wide" data-act="save-draft" title="Not finished? Saves it under Drafts to finish, to complete later">Save to drafts</button>':''}
+          ${q.forInvoice?'<button class="btn primary wide" data-act="to-invoice">Create invoice</button>':''}
         </div>
       </div>
     </div>
@@ -1480,7 +1520,7 @@ function useDrawing(l,file){
   .catch(err=>{toast(`${file.name}: ${err.message||'that drawing could not be read.'}`);return false})}
 /* Several drawings at once: the first goes into line i (if given), each other one gets its own new line
  * after it, with the same material, thickness and laser settings to start from. */
-async function useDrawings(i,files){files=[...files];if(!files.length)return;const q=S.draft;
+async function useDrawings(i,files,note){files=[...files];if(!files.length)return;const q=S.draft;
   const fresh=b=>({...structuredClone(b||blankLine()),desc:'',file:'',fileNote:'',thumb:'',L:'',W:'',sz:'file'});
   let at=i;
   /* From "+ Add drawings" (no line given): fill the last line if it is still empty, otherwise start a new one. */
@@ -1488,12 +1528,13 @@ async function useDrawings(i,files){files=[...files];if(!files.length)return;con
     if(last&&!last.file&&!last.desc&&!(n(last.L)&&n(last.W)))at=q.lines.length-1;else{q.lines.push(fresh(last));at=q.lines.length-1}}
   for(let k=1;k<files.length;k++)q.lines.splice(at+k,0,fresh(q.lines[at]));
   const targets=q.lines.slice(at,at+files.length);qsel=at;let ok=0;for(let k=0;k<files.length;k++)if(await useDrawing(targets[k],files[k]))ok++;
-  save();reLines();if(ok)toast(files.length===1?`${files[0].name}: ${fmtSize(targets[0].L,targets[0].W)}.`:`${ok} of ${files.length} drawings added, one line each.`)}
+  save();reLines();if(ok)toast((files.length===1?`${files[0].name}: ${fmtSize(targets[0].L,targets[0].W)}.`:`${ok} of ${files.length} drawings added, one line each.`)+(note?' '+note:''))}
 /* Drop targets: a line's drawing box or a step 2 row (that line), the preview (the selected line), the Add drawings bar (new lines). */
 main.addEventListener('dragover',e=>{const z=e.target.closest('.dropfile,.prow');if(!z)return;e.preventDefault();z.classList.add('over')});
 main.addEventListener('dragleave',e=>{const z=e.target.closest('.dropfile,.prow');if(z&&!z.contains(e.relatedTarget))z.classList.remove('over')});
 main.addEventListener('drop',e=>{const z=e.target.closest('.dropfile,.prow');if(!z)return;e.preventDefault();z.classList.remove('over');
-  const ln=z.closest('.line');useDrawings(ln?+ln.dataset.i:z.closest('.pvw')?qsel:-1,e.dataTransfer.files)});
+  const ln=z.closest('.line'),at=ln?+ln.dataset.i:z.closest('.pvw')?qsel:-1,fs=[...e.dataTransfer.files];
+  (FSH&&view==='quote'?wfKeepDropped(fs):Promise.resolve('')).then(note=>useDrawings(at,fs,note))});
 /* One part line, shown by step: step 2 has the description and size (drawing or typed); step 3 has material,
  * quantity, laser time and more options, with the part's preview and size as a reminder. */
 function lineCard(l,i){if(l.sz===undefined)l.sz=n(l.L)||n(l.W)?'manual':'';
@@ -1502,7 +1543,8 @@ function lineCard(l,i){if(l.sz===undefined)l.sz=n(l.L)||n(l.W)?'manual':'';
  * The less-used settings sit behind the option icons. A lit icon means that setting is in use; clicking an icon opens
  * its editor in a strip under the row (opOpen), and clicking it again closes it. */
 let opOpen=null;
-const OPI={basis:'<path d="M12 4 4 8l8 4 8-4-8-4M4 12l8 4 8-4M4 16l8 4 8-4"/>',
+const OPI={opts:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  basis:'<path d="M12 4 4 8l8 4 8-4-8-4M4 12l8 4 8-4M4 16l8 4 8-4"/>',
   setup:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17v3h3l5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
   art:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
   extra:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
@@ -1512,7 +1554,8 @@ const OPI={basis:'<path d="M12 4 4 8l8 4 8-4-8-4M4 12l8 4 8-4M4 16l8 4 8-4"/>',
 const opIsOpen=(i,k)=>!!(opOpen&&opOpen.i===i&&opOpen.k===k);
 function opsState(l,x){const noSheet=!x.row&&l.basis!=='customer';
   const basisT={area:'Part size',sheets:`Sheets (${n(l.sheets)})`,customer:'Customer supplies'}[l.basis]||'Part size';
-  return [{k:'basis',t:'Charge material by: '+basisT,on:l.basis!=='area'},
+  return [{k:'opts',t:'Options: edit all settings for this part',on:false,main:true},
+    {k:'basis',t:'Charge material by: '+basisT,on:l.basis!=='area'},
     {k:'setup',t:`Setup / loading: ${n(l.setupMin)} min`,on:n(l.setupMin)>0},
     {k:'art',t:`Artwork / file prep: ${n(l.designMin)} min`,on:n(l.designMin)>0},
     {k:'extra',t:n(l.extra)?`Extras: ${money(n(l.extra))}${l.extraDesc?' · '+l.extraDesc:''}`:'Extras: none',on:n(l.extra)>0},
@@ -1520,9 +1563,9 @@ function opsState(l,x){const noSheet=!x.row&&l.basis!=='customer';
     {k:'bd',t:'Cost breakdown',on:false},
     {k:'info',t:noSheet?'Laser settings · no sheet price for this material':'Laser settings for this material',on:false,warn:noSheet}]}
 /* keys picks which icons: the editable four sit in the Options column, info and breakdown at the row's right end. */
-const opsHTML=(l,i,x,keys=['basis','setup','art','extra','bend'])=>opsState(l,x).filter(o=>keys.includes(o.k)).sort((a,b)=>keys.indexOf(a.k)-keys.indexOf(b.k)).map(o=>`<button type="button" class="opi${o.on?' on':''}${o.warn?' warn':''}${opIsOpen(i,o.k)?' open':''}" data-act="op" data-b="${o.k}" title="${esc(o.t)}" aria-label="${esc(o.t)}" aria-expanded="${opIsOpen(i,o.k)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${OPI[o.k]}</svg></button>`).join('');
+const opsHTML=(l,i,x,keys=['opts','basis','setup','art','extra','bend'])=>opsState(l,x).filter(o=>keys.includes(o.k)).sort((a,b)=>keys.indexOf(a.k)-keys.indexOf(b.k)).map(o=>`<button type="button" class="opi${o.main?' main':''}${o.on?' on':''}${o.warn?' warn':''}${opIsOpen(i,o.k)?' open':''}" data-act="op" data-b="${o.k}" title="${esc(o.t)}" aria-label="${esc(o.t)}" aria-expanded="${opIsOpen(i,o.k)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${OPI[o.k]}</svg></button>`).join('');
 /* The breakdown and laser-settings icons only show information, in a strip under the row. The editable options open opsDialog. */
-const OP_EDIT=['basis','setup','art','extra','bend'];
+const OP_EDIT=['opts','basis','setup','art','extra','bend'];
 function opPanel(l,i,x){if(!opOpen||opOpen.i!==i)return '';const k=opOpen.k;
   const ttl=k==='bd'?'Cost breakdown':'Laser settings',h=k==='bd'?bdHTML(l,x):`<div class="lhint" data-hint>${hintHTML(l,x)||'No laser settings for this material.'}</div>`;
   return `<div class="oppanel" data-panel><b class="opt">${ttl}</b><div class="opbody">${h}</div><button type="button" class="iconbtn" data-act="op" data-b="${k}" title="Close" aria-label="Close ${ttl}">✕</button></div>`}
@@ -1536,18 +1579,18 @@ function opsDialog(i,focusKey){const q=S.draft,l=q.lines[i];if(!l)return;const s
     bendOn:n(l.bends)>0,bends:n(l.bends)||1,bendRate:l.bendRate===undefined||l.bendRate===''?n(st.bendRate):n(l.bendRate)};
   const ro=(v,u)=>`<div class="od-v ro"><span>${v}</span><i>${u}</i></div>`;
   const inp=(k,v,u,step='any')=>`<label class="od-v"><input type="number" min="0" step="${step}" data-odv="${k}" value="${esc(v)}" aria-label="${u}"><i>${u}</i></label>`;
-  const ck=(k,t)=>`<label class="od-k"><input type="checkbox" data-odc="${k}">${t}</label>`;
+  const ck=(k,t,ic)=>`<label class="od-k"><input type="checkbox" data-odc="${k}"><span class="od-i" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${OPI[ic]}</svg></span>${t}</label>`;
   const dlg=document.createElement('dialog');dlg.className='opsdlg';dlg.setAttribute('aria-labelledby','od-t');
   dlg.innerHTML=`<div class="od-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
       <b id="od-t">Options</b><span class="od-sub">${i+1}. ${esc(l.desc||'Part')}</span><button type="button" class="iconbtn" data-od="close" aria-label="Close without changes">✕</button></div>
     <div class="od-grid">
       <span class="od-hd">Option</span><span class="od-hd">Rate</span><span class="od-hd">Amount</span><span class="od-hd r">Cost</span>
-      <div class="od-r" data-r="sheets">${ck('sheets','Charge by sheets')}${ro(row?money(n(row.cost)):'—','/sheet')}${inp('sheets',d.sheets,'sheet(s)','0.25')}<div class="od-c" data-cost="sheets"></div></div>
-      <div class="od-r" data-r="cust">${ck('cust','Customer supplies material')}${ro('—','')}${ro('—','')}<div class="od-c" data-cost="cust"></div></div>
-      <div class="od-r" data-r="setup">${ck('setup','Setup / loading')}${ro(money(n(st.operatorHr)),'/hr')}${inp('setupMin',d.setupMin,'min')}<div class="od-c" data-cost="setup"></div></div>
-      <div class="od-r" data-r="art">${ck('art','Artwork / file prep')}${ro(money(n(st.designHr)),'/hr')}${inp('artMin',d.artMin,'min')}<div class="od-c" data-cost="art"></div></div>
-      <div class="od-r" data-r="bend">${ck('bend','Bending')}${inp('bendRate',d.bendRate,'/bend')}${inp('bends',d.bends,'bends/part','1')}<div class="od-c" data-cost="bend" title="Rate × bends × qty (${qty})"></div></div>
-      <div class="od-r" data-r="extra">${ck('extra','Extras')}<label class="od-v"><input type="number" min="0" step="any" data-odv="extra" value="${esc(d.extra)}" aria-label="Extras cost"><i>${CS()}</i></label>
+      <div class="od-r" data-r="sheets">${ck('sheets','Charge by sheets','basis')}${ro(row?money(n(row.cost)):'—','/sheet')}${inp('sheets',d.sheets,'sheet(s)','0.25')}<div class="od-c" data-cost="sheets"></div></div>
+      <div class="od-r" data-r="cust">${ck('cust','Customer supplies material','basis')}${ro('—','')}${ro('—','')}<div class="od-c" data-cost="cust"></div></div>
+      <div class="od-r" data-r="setup">${ck('setup','Setup / loading','setup')}${ro(money(n(st.operatorHr)),'/hr')}${inp('setupMin',d.setupMin,'min')}<div class="od-c" data-cost="setup"></div></div>
+      <div class="od-r" data-r="art">${ck('art','Artwork / file prep','art')}${ro(money(n(st.designHr)),'/hr')}${inp('artMin',d.artMin,'min')}<div class="od-c" data-cost="art"></div></div>
+      <div class="od-r" data-r="bend">${ck('bend','Bending','bend')}${inp('bendRate',d.bendRate,'/bend')}${inp('bends',d.bends,'bends/part','1')}<div class="od-c" data-cost="bend" title="Rate × bends × qty (${qty})"></div></div>
+      <div class="od-r" data-r="extra">${ck('extra','Extras','extra')}<label class="od-v"><input type="number" min="0" step="any" data-odv="extra" value="${esc(d.extra)}" aria-label="Extras cost"><i>${CS()}</i></label>
         <label class="od-v od-wide"><input data-odv="extraDesc" value="${esc(d.extraDesc)}" placeholder="What for: masking, magnets…" aria-label="Extras are for"></label></div>
     </div>
     <p class="od-note">Material is charged by part size unless Sheets or Customer supplies is ticked. Rates come from Settings → Costing; costs are before markup.</p>
@@ -1621,6 +1664,7 @@ function sumHTML(l,x){const mg=x.sell>0?(x.sell-x.cost)/x.sell*100:0,need=sizeNe
     <div class="lprice"><b>${money(x.sell)}</b><span>${x.qty>1?money(x.each)+' each · ':''}${pc(mg)} margin${x.qtyDisc?' · '+x.qtyDisc+'% qty break':''}</span></div></div>
     ${l.bd?bdHTML(l,x):''}`}
 function renderTotals(){renderPartCount();renderPreview();const q=S.draft,st=S.set,c=quoteCalc(q),minM=n(st.minMargin);
+  const qs=$('#qsave');if(qs)qs.innerHTML=qsaveHTML(q);
   const cls=c.margin<0?'bad':c.margin<minM?'warn':'ok',mcls=m=>m<0?'bad':m<minM?'warn':'ok';
   const run=$('#runtot');if(run)run.innerHTML=`<span>${c.lines.length} line${c.lines.length===1?'':'s'}</span><span>Laser <b>${fmtMin(c.laserMin)}</b></span><span>Price ex ${TX()} <b>${money(c.net)}</b></span><span>Margin <span class="mg ${cls}">${pc(c.margin)}</span></span>`;
   const tb=$('#qsumBody');if(tb)tb.innerHTML=c.lines.map((x,i)=>{const l=q.lines[i],mg=x.sell>0?(x.sell-x.cost)/x.sell*100:0;
@@ -1662,15 +1706,48 @@ function saveQuote(silent,asDraft){const q=S.draft;if(!q||!q.lines.length){toast
   if(!q.createdBy)q.createdBy=userTag();
   const nm=String(q.company||'').trim();if(nm&&!isCash(nm)&&!(q.custId&&custById(q.custId))){let c=custByName(nm);
     if(!c){c=blankCust({company:nm,contact:q.contact||'',email:q.email||'',phone:q.phone||'',street:q.addr||'',taxId:q.taxId||''});S.customers.push(c)}q.custId=c.id}
+  /* A complete quote whose content changed is Modified, so the register shows it was updated after it went out. */
+  const old=S.quotes.find(x=>x.id===q.id),noSt=o=>{const t=JSON.parse(quoteSig(o));delete t.status;return JSON.stringify(t)};
+  if(!asDraft&&old&&old.status!=='Draft'&&noSt(old)!==noSt(q)){q.status='Modified';q.modified=true}
   const c=quoteCalc(q),rec={...structuredClone(q),saved:new Date().toISOString(),net:c.net,total:c.total,cost:c.cost,margin:c.margin};
   const i=S.quotes.findIndex(x=>x.id===q.id);if(i>=0)S.quotes[i]=rec;else S.quotes.unshift(rec);
-  save();if(!silent)toast(asDraft?`Saved ${q.no} as incomplete. Pick it up again under Quotes → Continue.`:'Saved quote '+q.no+'.');return rec}
+  save();if(!silent)toast(asDraft?`Saved ${q.no} to drafts. Finish it later from Drafts to finish on the Home page.`:'Saved quote '+q.no+'.');return rec}
+/* Step 4's save button. A new or incomplete quote shows "Create quote": pressing it saves the quote as complete.
+ * A complete quote with no changes since it was saved shows "Create quote" greyed out. Edit it and the button becomes "Update quote". */
+const quoteSig=o=>{const c={...o};['saved','net','total','cost','margin'].forEach(k=>delete c[k]);return JSON.stringify(c)};
+function qsaveHTML(q){const rec=q&&q.id&&S.quotes.find(x=>x.id===q.id);
+  if(!rec||q.status==='Draft')return '<button class="btn primary" data-act="save-quote" title="Saves this as a complete quote">Create quote</button>';
+  return quoteSig(rec)===quoteSig(q)?'<button class="btn" disabled title="Saved. Change anything and this becomes Update quote.">✓ Create quote</button>'
+    :'<button class="btn primary" data-act="save-quote" title="Saves your changes to this quote">Update quote</button>'}
 function setQuoteStatus(id,st){const r=S.quotes.find(x=>x.id===id);if(!r)return;r.status=st;if(S.draft&&S.draft.id===id)S.draft.status=st;save()}
-function makeJob(rec){let j=S.jobs.find(x=>x.quoteId===rec.id);if(j)return {job:j,existed:true};
-  const c=quoteCalc(rec);
-  j={id:uid(),no:takeNo('nextJob'),quoteId:rec.id,quoteNo:rec.no,customer:rec.company||'Cash sale',contact:rec.contact,phone:rec.phone,ref:rec.ref,created:today(),due:addDays(today(),S.set.leadDays),status:'Queued',notes:'',
-    laserMin:c.laserMin,lines:rec.lines.map((l,i)=>{const x=c.lines[i];return {desc:lineDesc(l,x),mat:x.m?x.m.name:'',t:x.row?x.row.t:'',qty:x.qty,size:l.basis==='area'?fmtSize(l.L,l.W):l.basis==='sheets'?n(l.sheets)+' sheet(s)':'Customer material',
-      lb:lbText(x,n(l.engMin)>0),cutMin:n(l.cutMin),engMin:n(l.engMin),per:l.timeBasis!=='job',laserMin:x.laserMin,extra:l.extraDesc||'',done:false}})};
+/* Status dropdown on the quote register. Accepted means the customer said yes, so the job is made with it
+ * (never a second one); Cancel leaves the quote as it was. Moving a quote with a job back to Pending or Lost keeps the job and says so. */
+function qStatusChange(id,st){const r=S.quotes.find(x=>x.id===id);if(!r)return;
+  const job=S.jobs.find(j=>j.quoteId===id),done=()=>{renderQuotes();updateCounts()};
+  if(st==='Accepted'&&!job){acceptDialog(r,done);return}
+  if(st==='Accepted'&&job&&r.modified){makeJob(r);setQuoteStatus(id,st);done();toast(`Done. Job ${job.no} and its job sheet are updated with the changes to ${r.no}.`);return}
+  /* Invoiced means an invoice was sent, so make it now (never a second one); it shows on the Invoices page with this quote's number. */
+  const inv=S.invoices.find(i=>i.quoteId===id);
+  if(st==='Invoiced'&&!inv){const v=makeInvoice(r);done();toast(`Done. Invoice ${v.no} created for ${r.no}. It is on the Invoices page.`);return}
+  setQuoteStatus(id,st);done();
+  if(st==='Invoiced')toast(`${r.no} is already on invoice ${inv.no}.`);
+  else if(inv&&(st==='Pending'||st==='Lost'||st==='Accepted'))toast(`Invoice ${inv.no} still exists for ${r.no}. Delete it on the Invoices page if it is not needed.`);
+  else if(job&&(st==='Pending'||st==='Lost'))toast(`Job ${job.no} still exists for ${r.no}. Delete it on the Jobs page if it is not needed.`)}
+/* Brings a job in line with its updated quote: parts, sizes, laser times and customer. Keeps its number, due date, status, notes and folder. */
+function syncJob(j,rec){Object.assign(j,{quoteNo:rec.no,customer:rec.company||'Cash sale',contact:rec.contact,phone:rec.phone,ref:rec.ref,folder:j.folder||rec.folder||''},jobLines(rec));save()}
+function jobLines(rec){const c=quoteCalc(rec);
+  return {laserMin:c.laserMin,lines:rec.lines.map((l,i)=>{const x=c.lines[i];return {desc:lineDesc(l,x),mat:x.m?x.m.name:'',t:x.row?x.row.t:'',qty:x.qty,size:l.basis==='area'?fmtSize(l.L,l.W):l.basis==='sheets'?n(l.sheets)+' sheet(s)':'Customer material',
+      lb:lbText(x,n(l.engMin)>0),cutMin:n(l.cutMin),engMin:n(l.engMin),per:l.timeBasis!=='job',laserMin:x.laserMin,extra:l.extraDesc||'',done:false}})}}
+/* Accepting a quote opens its job window, where the due date, PO number, workshop notes and the PO file are set.
+ * "Accept job" confirms it. Cancel (or Close) removes the new job and puts the quote back as it was.
+ * The job is made when the window opens so the folder, PO and job sheet work in it. after() runs when the window closes. */
+function acceptDialog(r,after){const prev=r.status,{job:j,existed}=makeJob(r);
+  if(prev!=='Invoiced')setQuoteStatus(r.id,'Accepted');updateCounts();
+  openJob(j.id,{accepted:existed?null:{quoteId:r.id,prev},after})}
+function makeJob(rec,o={}){let j=S.jobs.find(x=>x.quoteId===rec.id);
+  if(j){let synced=false;if(rec.modified){syncJob(j,rec);rec.modified=false;if(S.draft&&S.draft.id===rec.id)S.draft.modified=false;if(rec.status==='Modified')setQuoteStatus(rec.id,'Accepted');synced=true;save()}return {job:j,existed:true,synced}}
+  j={id:uid(),no:takeNo('nextJob'),quoteId:rec.id,quoteNo:rec.no,folder:rec.folder||'',customer:rec.company||'Cash sale',contact:rec.contact,phone:rec.phone,ref:rec.ref,created:today(),due:o.due||addDays(today(),S.set.leadDays),status:'Queued',notes:o.notes||'',
+    ...jobLines(rec)};
   S.jobs.unshift(j);if(rec.status!=='Invoiced')setQuoteStatus(rec.id,'Accepted');save();return {job:j,existed:false}}
 function docRows(q){const c=quoteCalc(q);
   const items=c.lines.map((x,i)=>{const l=q.lines[i];return {desc:lineDesc(l,x),sub:lineSub(l,x),qty:x.qty,unit:x.sell/x.qty,amount:x.sell}});
@@ -1821,7 +1898,7 @@ function renderQuotes(){
   const rm=q=>`<td class="rm"><button type="button" class="rowmenu" data-act="q-menu" data-id="${q.id}" aria-label="Actions for ${esc(q.no)}" title="Print, job, invoice, copy, delete">${QI.menu}</button></td>`;
   const who=q=>esc(q.createdBy||'—');
   const doneRows=L1.length?L1.map(q=>`<tr class="row" data-qid="${q.id}">${rm(q)}<td class="mono">${dShort(q.date)}</td><td class="mono">${esc(q.no)}</td><td class="tw">${esc(q.company||'Cash sale')}</td><td class="num">${money(q.net)}</td>
-      <td><select class="pillsel" data-qstatus="${q.id}" aria-label="Status of ${esc(q.no)}">${['Pending','Accepted','Lost','Invoiced'].map(s=>`<option ${q.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td class="who">${who(q)}</td></tr>`).join('')
+      <td><select class="pillsel ${q.status==='Modified'?'Modified':''}" data-qstatus="${q.id}" aria-label="Status of ${esc(q.no)}">${[...(q.status==='Modified'?['Modified']:[]),'Pending','Accepted','Lost','Invoiced'].map(s=>`<option ${q.status===s?'selected':''}>${s}</option>`).join('')}</select></td><td class="who">${who(q)}</td></tr>`).join('')
     :`<tr><td colspan="7" class="empty">${done.length?'No completed quotes match.':'No completed quotes yet. In the quote calculator, go to the summary and press Save as complete.'}</td></tr>`;
   const incRows=L2.length?L2.map(q=>`<tr class="row" data-qid="${q.id}">${rm(q)}<td class="mono">${dShort(q.date)}</td><td class="mono">${esc(q.no)}</td><td class="tw">${esc(q.company||'—')}</td><td class="num">${money(q.net)}</td><td class="mono sub">${q.saved?dShort(ymd(new Date(q.saved))):''}</td><td class="who">${who(q)}</td></tr>`).join('')
     :`<tr><td colspan="7" class="empty">${inc.length?'No incomplete quotes match.':'Nothing to continue. Press Save as draft in the quote calculator to park a quote here and finish it later.'}</td></tr>`;
@@ -1848,7 +1925,7 @@ function quoteStats(){
   const pr=perRange();
   const done=S.quotes.filter(q=>q.status!=='Draft'&&inPer(q.date,pr)),isWon=q=>['Accepted','Invoiced'].includes(q.status);
   const data=pr.keys.map(m=>{const qs=done.filter(q=>String(q.date||'').slice(0,pr.cut)===m);return {m,quoted:qs.reduce((s,q)=>s+n(q.net),0),won:qs.filter(isWon).reduce((s,q)=>s+n(q.net),0)}});
-  const won=done.filter(isWon),lost=done.filter(q=>q.status==='Lost'),pend=done.filter(q=>q.status==='Pending');
+  const won=done.filter(isWon),lost=done.filter(q=>q.status==='Lost'),pend=done.filter(q=>q.status==='Pending'||q.status==='Modified');
   const avgM=done.length?done.reduce((s,q)=>s+n(q.margin),0)/done.length:0;
   const kp=(l,v,s)=>`<div><span>${l}</span><b>${v}</b><em>${s}</em></div>`;
   const kpis=`<div class="qkp">${kp('Waiting on customer',money(pend.reduce((s,q)=>s+n(q.net),0)),pend.length+' pending')}${kp('Won',money(won.reduce((s,q)=>s+n(q.net),0)),won.length+' accepted')}${kp('Win rate',won.length+lost.length?pc(won.length/(won.length+lost.length)*100):'–','won ÷ decided')}${kp('Average margin',done.length?pc(avgM):'–','target '+pc(n(S.set.minMargin)))}</div>`;
@@ -1892,28 +1969,44 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-act=q-menu]'))
 addEventListener('scroll',closeMenus,true);addEventListener('resize',closeMenus);
 
 /* ---------- jobs ---------- */
-function renderJobs(){const list=S.jobs,open=list.filter(j=>!['Finished','Delivered'].includes(j.status)),late=open.filter(j=>j.due<today());
+const acceptedNoJob=()=>S.quotes.filter(q=>q.status==='Accepted'&&!S.jobs.some(j=>j.quoteId===q.id));
+function renderJobs(){const list=S.jobs,open=list.filter(j=>!['Finished','Delivered'].includes(j.status)),late=open.filter(j=>j.due<today()),wait=acceptedNoJob();
   main.innerHTML=`<div class="head"><div><h1>Jobs</h1><div class="sub">Accepted quotes become jobs. The job sheet gives the operator the cut settings, sizes and times for each line.</div></div></div>
   <div class="kpis"><div class="kpi"><span>Open jobs</span><b>${open.length}</b></div><div class="kpi"><span>Laser time queued</span><b>${fmtMin(open.reduce((s,j)=>s+n(j.laserMin),0))}</b></div><div class="kpi ${late.length?'alert':''}"><span>Overdue</span><b>${late.length}</b></div></div>
+  ${wait.length?`<div class="panel scroll"><h2>Accepted, no job yet</h2><div class="sub">These quotes are accepted but have no job, so they are not in the list below. Create the job to schedule and cut them.</div>
+    <table style="margin-top:10px"><thead><tr><th>Quote</th><th>Date</th><th>Customer</th><th class="num">Amount ex ${esc(TX())}</th><th></th></tr></thead><tbody>
+    ${wait.map(q=>`<tr><td class="mono">${esc(q.no)}</td><td>${fmtDate(q.date)}</td><td class="tw">${esc(q.company||'Cash sale')}</td><td class="num mono">${money(n(q.net))}</td>
+      <td><div class="toolbar" style="flex-wrap:nowrap;justify-content:flex-end">${wait.length>1&&q===wait[0]?'<button class="btn sm" data-act="j-make-all">Create all '+wait.length+'</button>':''}<button class="btn sm primary" data-act="j-make" data-id="${q.id}">Create job</button></div></td></tr>`).join('')}
+    </tbody></table></div>`:''}
   <div class="panel scroll"><table><thead><tr><th>Job</th><th>Quote</th><th>Customer</th><th>Due</th><th>Laser time</th><th>Lines done</th><th>Status</th><th></th></tr></thead><tbody>
-  ${list.length?list.map(j=>{const d=j.lines.filter(l=>l.done).length,od=j.due<today()&&!['Finished','Delivered'].includes(j.status);return `<tr class="row" data-jid="${j.id}"><td class="mono">${esc(j.no)}</td><td class="mono">${esc(j.quoteNo)}</td><td class="tw">${esc(j.customer)}</td><td>${od?'<span class="pill Overdue">'+fmtDate(j.due)+'</span>':fmtDate(j.due)}</td><td>${fmtMin(j.laserMin)}</td><td>${d} / ${j.lines.length}</td>
+  ${list.length?list.map(j=>{const d=j.lines.filter(l=>l.done).length,od=j.due<today()&&!['Finished','Delivered'].includes(j.status);return `<tr class="jrow" data-jid="${j.id}"><td class="mono">${esc(j.no)}</td><td class="mono">${esc(j.quoteNo)}</td><td class="tw">${esc(j.customer)}</td><td>${od?'<span class="pill Overdue">'+fmtDate(j.due)+'</span>':fmtDate(j.due)}</td><td>${fmtMin(j.laserMin)}</td><td>${d} / ${j.lines.length}</td>
     <td><select class="pillsel" data-jstatus="${j.id}">${['Queued','Cutting','Finished','Delivered'].map(s=>`<option ${j.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
     <td><div class="toolbar" style="flex-wrap:nowrap"><button class="btn sm" data-act="j-print" data-id="${j.id}">Job sheet</button><button class="btn sm" data-act="j-pack" data-id="${j.id}">Packing slip</button><button class="btn sm" data-act="j-inv" data-id="${j.id}">Invoice</button><button class="btn sm ghost danger" data-act="j-del" data-id="${j.id}">Delete</button></div></td></tr>`}).join('')
-    :'<tr><td colspan="8" class="empty">No jobs yet. Press “Accept → job” on a quote.</td></tr>'}
+    :'<tr><td colspan="8" class="empty">No jobs yet. Set a quote’s status to Accepted, or use “Accept → job” in its ⋮ menu.</td></tr>'}
   </tbody></table></div>`}
-function openJob(id){const j=S.jobs.find(x=>x.id===id);if(!j)return;
-  drawer(`<div class="dh"><div><h2>Job ${esc(j.no)} · ${esc(j.customer)}</h2><div class="sub">From quote ${esc(j.quoteNo)}${j.ref?' · ref '+esc(j.ref):''} · ${fmtMin(j.laserMin)} laser time</div></div><button class="btn ghost" id="d-close">Close</button></div>
-    <div class="fields"><label class="f">Status<select id="jd-status">${['Queued','Cutting','Finished','Delivered'].map(s=>`<option ${j.status===s?'selected':''}>${s}</option>`).join('')}</select></label><label class="f">Due<input type="date" id="jd-due" value="${esc(j.due)}"></label><label class="f span2">Workshop notes<input id="jd-notes" value="${esc(j.notes)}"></label></div>
+function openJob(id,o={}){const j=S.jobs.find(x=>x.id===id);if(!j)return;const acc=o.accepted;
+  drawer(`<div class="dh"><div><h2>${acc?'Accept ':''}Job ${esc(j.no)} · ${esc(j.customer)}</h2><div class="sub">From quote ${esc(j.quoteNo)} · ${fmtMin(j.laserMin)} laser time</div></div>${acc?'':'<button class="btn ghost" id="d-close">Close</button>'}</div>
+    ${acc?`<div class="jd-acc">Quote ${esc(j.quoteNo)} becomes job ${esc(j.no)}. Set the due date and add the customer's PO, then press Accept job.</div>`:''}
+    <div class="fields"><label class="f">Status<select id="jd-status">${['Queued','Cutting','Finished','Delivered'].map(s=>`<option ${j.status===s?'selected':''}>${s}</option>`).join('')}</select></label><label class="f">Due<input type="date" id="jd-due" value="${esc(j.due)}"></label><label class="f">Customer PO / ref<input id="jd-ref" value="${esc(j.ref||'')}" placeholder="PO number, if received"></label><label class="f">Workshop notes<input id="jd-notes" value="${esc(j.notes)}"></label></div>
     <div class="scroll"><table><thead><tr><th>Done</th><th>Line</th><th>Material</th><th>Qty</th><th>Laser settings</th><th>Time</th></tr></thead><tbody>
     ${j.lines.map((l,i)=>`<tr class="${l.done?'done-line':''}"><td><input type="checkbox" data-jl="${i}" ${l.done?'checked':''}></td><td class="tw">${esc(l.desc)}<div class="sub">${esc(l.size)}${l.extra?' · '+esc(l.extra):''}</div></td><td>${esc(l.mat)}${l.t!==''?' '+fmtL(l.t):''}</td><td>${l.qty}</td><td class="tw mono" style="font-size:12px">${esc(l.lb)||'–'}</td><td>${fmtMin(l.laserMin)}</td></tr>`).join('')}
     </tbody></table></div>
-    <div class="toolbar"><button class="btn primary" id="jd-print">Print job sheet</button><button class="btn" id="jd-pack">Print packing slip</button><button class="btn" id="jd-inv">Create invoice</button></div>`);
-  $('#jd-status').onchange=e=>{j.status=e.target.value;save();renderJobs();updateCounts()};
-  $('#jd-due').onchange=e=>{j.due=e.target.value;save();renderJobs()};
+    <div class="panel">${wfPanel('job:'+j.id,{cat:'Purchase orders'})}</div>
+    <div class="toolbar"><button class="btn primary" id="jd-print">Print job sheet</button><button class="btn" id="jd-pack">Print packing slip</button><button class="btn" id="jd-inv">Create invoice</button>${acc?'<span style="flex:1"></span><button class="btn ghost" id="jd-undo">Cancel</button><button class="btn primary" id="jd-accept">✓ Accept job</button>':''}</div>`,!!acc);
+  wfFill($('#drawer-root'));
+  const rr=()=>{if(view==='jobs')renderJobs()},close=()=>{closeDrawer();if(o.after)o.after();else rr()};
+  /* While accepting, the window only closes through Accept job or Cancel. */
+  if(!acc){$('#d-close').onclick=close;$('#veil').onclick=e=>{if(e.target.id==='veil')close()}}
+  $('#jd-status').onchange=e=>{j.status=e.target.value;save();rr();updateCounts()};
+  $('#jd-due').onchange=e=>{j.due=e.target.value;save();rr()};
+  $('#jd-ref').oninput=e=>{const v=e.target.value.trim(),q=S.quotes.find(x=>x.id===j.quoteId);j.ref=v;if(q)q.ref=v;if(S.draft&&q&&S.draft.id===q.id)S.draft.ref=v;save()};
   $('#jd-notes').oninput=e=>{j.notes=e.target.value;save()};
+  if(acc)$('#jd-undo').onclick=()=>{S.jobs=S.jobs.filter(x=>x.id!==j.id);if(S.set.nextJob===bump(j.no))S.set.nextJob=j.no;
+    setQuoteStatus(acc.quoteId,acc.prev);close();updateCounts();toast(`Not accepted: ${j.quoteNo} is ${stLabel(acc.prev)} again.`)};
+  if(acc)$('#jd-accept').onclick=()=>{close();updateCounts();toast(`${j.quoteNo} accepted. Job ${j.no} is on the Jobs page, due ${fmtDate(j.due)}.`)};
   $$('#drawer-root [data-jl]').forEach(c=>c.onchange=()=>{j.lines[+c.dataset.jl].done=c.checked;c.closest('tr').classList.toggle('done-line',c.checked);
-    if(j.lines.every(l=>l.done)&&['Queued','Cutting'].includes(j.status)){j.status='Finished';$('#jd-status').value='Finished'}else if(j.status==='Queued'&&c.checked){j.status='Cutting';$('#jd-status').value='Cutting'}save();renderJobs()});
-  $('#jd-print').onclick=()=>printDoc(jobDoc(j),'Job sheet '+j.no);
+    if(j.lines.every(l=>l.done)&&['Queued','Cutting'].includes(j.status)){j.status='Finished';$('#jd-status').value='Finished'}else if(j.status==='Queued'&&c.checked){j.status='Cutting';$('#jd-status').value='Cutting'}save();rr()});
+  $('#jd-print').onclick=()=>printJobSheet(j);
   $('#jd-pack').onclick=()=>printDoc(packDoc(j),'Packing slip '+j.no);
   $('#jd-inv').onclick=()=>{closeDrawer();jobInvoice(j)}}
 function jobInvoice(j){const q=S.quotes.find(x=>x.id===j.quoteId);if(!q){toast('The quote for this job was deleted, so it cannot be invoiced from here.');return}
@@ -2078,12 +2171,69 @@ let matSel=null,matQ='';
 function renderMaterials(){matCats();if(!matSel||!matById(matSel))matSel=S.mats[0]?S.mats[0].id:null;
   const rowsN=S.mats.reduce((s,m)=>s+m.rows.length,0);
   main.innerHTML=`<div class="head"><div><h1>Material library</h1><div class="sub">${S.mats.length} materials in ${S.cats.length} categories, ${rowsN} thicknesses. Test cut settings on your machine before relying on them. Sheet prices drive the material cost on every quote.</div></div>
-    <div class="toolbar"><button class="btn" data-act="cat-manage">Manage categories</button><button class="btn primary" data-act="mat-new">+ New material</button></div></div>
+    <div class="toolbar"><button class="btn" data-act="mat-xlsx" title="Download every material and thickness as an Excel workbook">Export to Excel</button><label class="btn" title="Read materials back from an Excel workbook made by Export to Excel">Import from Excel…<input type="file" id="mat-imp" accept=".xlsx,.csv" hidden></label><button class="btn" data-act="cat-manage">Manage categories</button><button class="btn primary" data-act="mat-new">+ New material</button></div></div>
   <div class="mgrid"><div class="panel mlist"><div class="mtop"><input id="mat-q" type="search" placeholder="Search materials…" value="${esc(matQ)}" aria-label="Search materials"></div><div id="mlist-items"></div></div>
   <div class="panel" id="med"></div></div>`;
   renderMatList();renderMatEditor();
+  $('#mat-imp').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)matImport(f)};
   $('#mat-q').oninput=e=>{matQ=e.target.value;renderMatList()};
   $('#mat-q').onkeydown=e=>{if(e.key==='Enter'){const f=$('#mlist-items .mitem:not(.mnew)')||$('#mlist-items .mnew');if(f)f.click()}}}
+/* ---- Material library to and from Excel ----
+ * One row per thickness; a material's details repeat on each of its rows. Sizes are always in mm.
+ * Import matches materials by name: a material in the file replaces the one with the same name (its thicknesses too),
+ * a new name is added, and materials not in the file are left as they are. */
+const MAT_COLS=['Category','Material','Notes shown on quotes','Safety warning','Default sheet length mm','Default sheet width mm','Engrave speed mm/s','Engrave power %','Engrave line interval mm','Thickness mm','Sheet length mm','Sheet width mm','Sheet price','Cut speed mm/s','Power %','Passes','Kerf mm','Source'];
+function matExport(){const H=MAT_COLS.map(t=>({t,s:'head'})),rows=[H];
+  matCats().forEach(c=>S.mats.filter(m=>m.cat===c).forEach(m=>{const e=m.eng,base=[m.cat,m.name,m.note||'',m.hazard||'',n(m.L),n(m.W),e?n(e.speed):'',e?n(e.pwr):'',e?n(e.interval):''];
+    if(!m.rows.length)rows.push(base);else m.rows.forEach(x=>rows.push([...base,n(x.t),n(x.L),n(x.W),{n:x.cost,s:'money'},n(x.speed),n(x.pwr),n(x.passes),n(x.kerf),x.src||'']))}));
+  const help=[[{t:'Material library',s:'title'}],[],['One row per thickness. Change prices and settings, add rows or materials, then use Import from Excel in Lumen Quote.'],
+    ['A material is matched by its name. Its rows in the file replace its thicknesses; a new name adds a material; materials not in the file are kept.'],
+    ['Leave Thickness mm blank for a material that is only engraved. Leave the engrave columns blank for no engrave settings.'],['All sizes are in mm. Keep the column headings as they are.']];
+  const nm=String(S.set.biz.name&&S.set.biz.name!=='Your business name'?S.set.biz.name:'lumen-quote').replace(/[^\w]+/g,'-').toLowerCase();
+  download(xlsxBlob([{name:'Materials',rows,freeze:1,widths:[20,26,30,24,12,12,11,11,12,11,11,11,11,11,9,8,9,10],filter:'A1:R'+rows.length},{name:'How to use',rows:help,widths:[120]}]),`${nm}-materials-${today()}.xlsx`);
+  toast(`Exported ${S.mats.length} materials to Excel.`)}
+/* Reads the first sheet of an .xlsx (or a .csv) into rows of strings. */
+async function sheetRows(file){
+  if(/\.csv$/i.test(file.name)){const t=await file.text(),out=[];let row=[],f='',q=false;
+    for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+      else if(c==='"')q=true;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);out.push(row);row=[];f=''}else f+=c}
+    if(f||row.length){row.push(f);out.push(row)}return out}
+  const b=new Uint8Array(await file.arrayBuffer()),dv=new DataView(b.buffer),files={};
+  let e=b.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('This is not an Excel .xlsx file.');
+  let p=dv.getUint32(e+16,true);const cnt=dv.getUint16(e+10,true),dec=new TextDecoder();
+  for(let k=0;k<cnt;k++){const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=dec.decode(b.subarray(p+46,p+46+nl));
+    files[name]={meth,csz,lo};p+=46+nl+xl+cl}
+  const read=async nm=>{const f=files[nm];if(!f)return null;const o=f.lo+30+dv.getUint16(f.lo+26,true)+dv.getUint16(f.lo+28,true),raw=b.subarray(o,o+f.csz);
+    if(f.meth===0)return dec.decode(raw);const s=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(s).text()};
+  const P=x=>new DOMParser().parseFromString(x,'application/xml'),wb=P(await read('xl/workbook.xml')||''),rels=P(await read('xl/_rels/workbook.xml.rels')||'');
+  const first=wb.getElementsByTagName('sheet')[0];if(!first)throw new Error('The workbook has no sheets.');
+  const rid=first.getAttribute('r:id')||first.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+  let tgt=[...rels.getElementsByTagName('Relationship')].find(x=>x.getAttribute('Id')===rid)?.getAttribute('Target')||'worksheets/sheet1.xml';
+  tgt=tgt.replace(/^\//,'');if(!tgt.startsWith('xl/'))tgt='xl/'+tgt;
+  const ssx=await read('xl/sharedStrings.xml'),ss=ssx?[...P(ssx).getElementsByTagName('si')].map(si=>[...si.getElementsByTagName('t')].map(t=>t.textContent).join('')):[];
+  const sh=P(await read(tgt)||''),out=[];
+  for(const row of sh.getElementsByTagName('row')){const r=[];for(const c of row.getElementsByTagName('c')){const ref=c.getAttribute('r')||'',L=ref.replace(/\d+/g,'');let ci=0;for(const ch of L)ci=ci*26+ch.charCodeAt(0)-64;ci=ci?ci-1:r.length;
+      const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0];r[ci]=t==='s'?ss[+v?.textContent]||'':t==='inlineStr'?[...c.getElementsByTagName('t')].map(x=>x.textContent).join(''):v?v.textContent:''}
+    out[(+row.getAttribute('r')||out.length+1)-1]=r}
+  return out.filter(Boolean).map(r=>Array.from(r,x=>x==null?'':String(x)))}
+async function matImport(file){let rows;
+  try{rows=await sheetRows(file)}catch(err){toast(err.message||'The file could not be read.');return}
+  const hi=rows.findIndex(r=>r.some(c=>c.trim().toLowerCase()==='material'));if(hi<0){toast('No “Material” column found. Use a file made by Export to Excel.');return}
+  const H=rows[hi].map(c=>c.trim().toLowerCase()),col=k=>H.indexOf(k.toLowerCase());
+  const get=(r,k)=>{const i=col(k);return i<0?'':String(r[i]??'').trim()},num=(r,k)=>{const v=get(r,k).replace(/[$,\s]/g,'');return v===''?null:+v};
+  const found=new Map();let bad=0;
+  rows.slice(hi+1).forEach(r=>{const name=get(r,'Material');if(!name)return;const key=name.toLowerCase();
+    let m=found.get(key);if(!m){const L=num(r,'Default sheet length mm')||2440,W=num(r,'Default sheet width mm')||1220,es=num(r,'Engrave speed mm/s');
+      m={name,cat:get(r,'Category')||'My materials',note:get(r,'Notes shown on quotes'),hazard:get(r,'Safety warning'),L,W,
+        eng:es!=null?{speed:es,pwr:num(r,'Engrave power %')??20,interval:num(r,'Engrave line interval mm')??0.08,src:'Mine'}:null,rows:[]};found.set(key,m)}
+    const t=num(r,'Thickness mm');if(t==null)return;if(!(t>0)){bad++;return}
+    m.rows.push({t,L:num(r,'Sheet length mm')||m.L,W:num(r,'Sheet width mm')||m.W,cost:num(r,'Sheet price')??0,speed:num(r,'Cut speed mm/s')??10,pwr:num(r,'Power %')??50,passes:num(r,'Passes')||1,kerf:num(r,'Kerf mm')??0,src:get(r,'Source')||'Mine'})});
+  if(!found.size){toast('No materials found in the file.');return}
+  const list=[...found.values()],upd=list.filter(m=>S.mats.some(x=>x.name.toLowerCase()===m.name.toLowerCase())).length,add=list.length-upd;
+  if(!confirm(`Import ${list.length} material${list.length===1?'':'s'} from ${file.name}?\n\n${upd} will be replaced with the version in the file, thicknesses included.\n${add} new one${add===1?'':'s'} will be added.\nMaterials not in the file stay as they are.${bad?`\n\n${bad} row${bad===1?' has':'s have'} a thickness that is not a number above 0 and will be skipped.`:''}`))return;
+  list.forEach(m=>{m.rows.sort((a,b)=>a.t-b.t);const ex=S.mats.find(x=>x.name.toLowerCase()===m.name.toLowerCase());
+    if(ex)Object.assign(ex,{cat:m.cat,note:m.note,hazard:m.hazard,L:m.L,W:m.W,eng:m.eng,rows:m.rows});else S.mats.push({id:'m-'+uid(),lb:'',...m})});
+  matCats();save();renderMaterials();toast(`Imported: ${upd} updated, ${add} added.`)}
 function renderMatList(){const q=matQ.trim(),t=q.toLowerCase(),list=S.mats.filter(m=>!t||(m.name+' '+m.cat).toLowerCase().includes(t));
   $('#mlist-items').innerHTML=matCats().filter(c=>list.some(m=>m.cat===c)).map(c=>{const ms=list.filter(m=>m.cat===c);
     return `<h3><span>${esc(c)}</span><em>${ms.length}</em></h3>`+ms.map(m=>`<button class="mitem" data-act="mat-sel" data-id="${esc(m.id)}" aria-current="${m.id===matSel}"><span>${esc(m.name)}${m.hazard?' <span class="haztag">⚠</span>':''}</span></button>`).join('')}).join('')+
@@ -2227,6 +2377,15 @@ function renderSettingsHome(){const st=S.set,b=st.biz,C=CTY(),mr=machineRate(),c
       <div class="toolbar"><button class="btn sm" data-act="pdfdir-pick">Change folder…</button><button class="btn sm ghost" data-act="pdfdir-open">Open folder</button><button class="btn sm ghost" data-act="pdfdir-reset">Use Downloads</button></div>
       <div class="sub">Create PDF saves the quote here and opens it.</div>`
       :`<div class="sub">In the desktop app, Create PDF saves straight to a folder you choose here. In a browser it opens the print window, where you pick Save as PDF.</div>`}</div>
+    <div class="panel scard"><div class="scard-h"><span class="scard-ic">📁</span><h2>Job folders</h2></div>
+      ${FSH?`<div class="kv"><span>Jobs folder</span><b id="wfroot">${esc(wfRoot||(FSH==='fsa'?'Not chosen yet':'…'))}</b></div>
+      <div class="toolbar"><button class="btn sm wf-pickbtn" data-act="wfroot-pick" title="Choose the jobs folder">${WFI} Choose folder…</button>${FSH==='desk'?'<button class="btn sm ghost" data-act="wfroot-open">Open folder</button><button class="btn sm ghost" data-act="wfroot-reset">Use Documents</button>':'<button class="btn sm ghost" data-act="wfroot-where">Set its location…</button><button class="btn sm ghost" data-act="wfroot-reset">Forget</button>'}</div>
+      ${FSH==='fsa'?`<div class="kv"><span>Work folder</span><b id="wftop">${esc(wfTop||'Not chosen yet')}</b></div>
+      <div class="toolbar"><button class="btn sm wf-pickbtn" data-act="wftop-pick" title="Choose the folder that holds all your customers' folders">${WFI} Choose folder…</button><button class="btn sm ghost" data-act="wftop-reset">Forget</button></div>
+      <div class="sub">The top folder that holds all your customers' folders, such as D:\\Laserfold. A browser does not say which drive a folder is on, so you paste its location once, from File Explorer's address bar. After that, any job folder you pick inside it shows its full location, such as D:\\Laserfold\\GK Welding\\10mm ms hatband, on the job sheet. The desktop app always knows the full location.</div>
+      <div class="sub">The browser may ask once per visit to let Lumen Quote use the folder.</div>`:''}
+      <div class="sub">Each quote gets a working folder in here, named after its number and customer, for its drawings, quote PDF, purchase order, payment receipts and other documents. Use any drive (C:, D:, a USB or network drive) or a cloud-synced folder such as OneDrive, Dropbox or Google Drive. Folders already made stay where they are.</div>`
+      :`<div class="sub">In the desktop app each quote gets a working folder for its drawings and documents, on any drive or in a cloud-synced folder. This browser cannot open folders, so type a job's folder on the quote to print it on the job sheet, or use Chrome or Edge.</div>`}</div>
     <div class="panel scard"><div class="scard-h"><span class="scard-ic">🛟</span><h2>Backup &amp; restore</h2></div>
       <div class="kv"><span>Last backup</span><b id="bk-last">…</b></div>
       ${webHost?`<div class="kv"><span>Backup folder</span><b id="bkdir">…</b></div>
@@ -2395,7 +2554,7 @@ function reportDoc(pr){const isWon=q=>['Accepted','Invoiced'].includes(q.status)
   return `<div class="doc">${docHead('SALES REPORT',[['Period',fmtDate(pr.from)+' – '+fmtDate(pr.to)],['Made',fmtDate(today())]])}
   <div class="dkp">${kp('Quoted',money(sum(qs,'net')),`${qs.length} quote${qs.length===1?'':'s'} ex ${T}`)}${kp('Won',money(sum(won,'net')),`${won.length} accepted · ${won.length+lost.length?pc(won.length/(won.length+lost.length)*100):'–'} win rate`)}
     ${kp('Average margin',qs.length?pc(sum(qs,'margin')/qs.length):'–','target '+pc(n(S.set.minMargin)))}${kp('Invoiced',money(sum(iv,'total')),`${iv.length} invoice${iv.length===1?'':'s'} inc ${T} · ${money(sum(paid,'total'))} paid`)}
-    ${kp('Jobs',js.length,`${fmtMin(sum(js,'laserMin'))} laser time`)}${kp('Waiting on customer',money(sum(qs.filter(q=>q.status==='Pending'),'net')),qs.filter(q=>q.status==='Pending').length+' pending')}</div>
+    ${kp('Jobs',js.length,`${fmtMin(sum(js,'laserMin'))} laser time`)}${kp('Waiting on customer',money(sum(qs.filter(q=>q.status==='Pending'||q.status==='Modified'),'net')),qs.filter(q=>q.status==='Pending'||q.status==='Modified').length+' pending')}</div>
   <h4 class="dsec">By customer</h4><table><thead><tr><th>Customer</th><th class="num">Quotes</th><th class="num">Quoted ex ${T}</th><th class="num">Won ex ${T}</th><th class="num">Jobs</th><th class="num">Invoiced inc ${T}</th></tr></thead><tbody>${byC||none(6)}</tbody></table>
   <h4 class="dsec">Quotes</h4><table><thead><tr><th>Date</th><th>Quote</th><th>Customer</th><th>Status</th><th class="num">Margin</th><th class="num">Amount ex ${T}</th></tr></thead><tbody>
   ${qs.map(q=>`<tr><td>${fmtDate(q.date)}</td><td>${esc(q.no)}</td><td>${esc(q.company||'Cash sale')}</td><td>${esc(q.status)}</td><td class="num">${pc(n(q.margin))}</td><td class="num">${money(q.net)}</td></tr>`).join('')||none(6)}</tbody></table>
@@ -2411,8 +2570,11 @@ function packDoc(j){const q=S.quotes.find(x=>x.id===j.quoteId)||{},qty=j.lines.r
   </tbody></table>${j.notes?`<div class="dnotes"><b>Notes:</b> ${esc(j.notes)}</div>`:''}
   <div class="dsign"><h4>Delivery receipt</h4><div>Received the goods listed above in good order and condition.</div>
     <div class="sl"><div>Name</div><div>Signature</div><div>Date</div></div></div>${docFoot()}</div>`}
+/* The sheet shows the folder set when the quote was made, as saved: printing never asks for it or changes it. */
+async function printJobSheet(j){if(FSH==='fsa'&&j.folder&&!isFullPath(j.folder))await fsCall('upgrade');printDoc(jobDoc(j),'Job sheet '+j.no)}
 function jobDoc(j){return `<div class="doc">${docHead('JOB SHEET',[['Job no',j.no],['Quote',j.quoteNo],['Created',fmtDate(j.created)],['Due',fmtDate(j.due)],['Status',j.status]])}
   <div class="dto">${custBlock({company:j.customer,contact:j.contact,phone:j.phone},'Customer')}<div style="text-align:right"><h4>Laser time</h4><b style="font-size:16px">${fmtMin(j.laserMin)}</b>${j.ref?`<div>Ref ${esc(j.ref)}</div>`:''}</div></div>
+  <div class="dfolder"><h4>Job folder · drawings &amp; documents</h4>${wfRecs('job:'+j.id).folder?`<span>${esc(wfRecs('job:'+j.id).folder)}</span>`:'<span class="none"></span>'}</div>
   <table><thead><tr><th>✓</th><th>Line</th><th>Material</th><th class="num">Qty</th><th>Laser settings</th><th class="num">Time</th></tr></thead><tbody>
   ${j.lines.map(l=>`<tr><td><span class="box"></span></td><td>${esc(l.desc)}<small>${esc(l.size)}${l.extra?' · '+esc(l.extra):''}</small></td><td>${esc(l.mat)}${l.t!==''?' '+fmtL(l.t):''}</td><td class="num">${l.qty}</td><td style="font-family:'IBM Plex Mono',monospace;font-size:10.5px">${esc(l.lb)||'–'}</td><td class="num">${fmtMin(l.laserMin)}${l.per&&l.qty>1?`<small>${fmtMin(l.cutMin+l.engMin)} each</small>`:''}</td></tr>`).join('')}
   </tbody></table>${j.notes?`<div class="dnotes"><b>Notes:</b> ${esc(j.notes)}</div>`:''}
@@ -2445,6 +2607,7 @@ function createPdf(){const q=S.draft;if(!q||!q.lines.length){toast('Add a line f
   const r=saveQuote(true,q.status==='Draft'||!q.status);if(!r)return;
   const name=('Quote '+r.no+(r.company&&!isCash(r.company)?' - '+r.company:'')).replace(/[\\/:*?"<>|]+/g,' ').trim()+'.pdf';
   const finish=(ok,path)=>{pdfDone=null;$('#print-root').innerHTML='';if(!ok)return;
+    if(webHost&&path)wfEnsure('draft').then(f=>f&&fsCall('copyin',{path:f,src:path}));
     if(S.draft.status==='Draft')S.draft.status='Pending';const rec=saveQuote(true);renderQuote();
     toast(path?`PDF saved to ${path}. Quote ${rec.no} is complete and in the Quote register.`:`PDF created. Quote ${rec.no} is complete and in the Quote register.`)};
   $('#print-root').innerHTML=quoteDoc(r);renderQuote();
@@ -2453,7 +2616,8 @@ function createPdf(){const q=S.draft;if(!q||!q.lines.length){toast('Add a line f
   finish(confirm(`Did you save the PDF of quote ${r.no}?\n\nOK marks the quote complete. Cancel leaves it as it is.`))}
 /* The desktop app saves PDFs straight into one folder (Downloads unless changed in Settings) and keeps that choice itself. */
 let pdfDirPath='';
-if(webHost){webHost.addEventListener('message',e=>{const m=String(e.data||'');
+if(webHost){webHost.addEventListener('message',e=>{if(e.data&&typeof e.data==='object'){if(e.data.t==='fs'){const f=wfCb[e.data.rid];delete wfCb[e.data.rid];if(f)f(e.data)}return}
+  const m=String(e.data||'');
   if(m.startsWith('pdfdir|')){pdfDirPath=m.slice(7);const el=$('#pdfdir');if(el)el.textContent=pdfDirPath}
   else if(m.startsWith('bkdir|')){bkDirPath=m.slice(6);refreshBk()}
   else if(m.startsWith('backup-done|')){bkSet({last:new Date().toISOString()});refreshBk();toast('Backup saved to '+m.slice(12))}
@@ -2463,6 +2627,241 @@ if(webHost){webHost.addEventListener('message',e=>{const m=String(e.data||'');
   else if(m.startsWith('pdf-error|')){if(pdfDone)pdfDone(false);toast('The PDF could not be saved: '+m.slice(10))}});
   webHost.postMessage('pdfdir?');webHost.postMessage('bkdir?')}
 window.addEventListener('afterprint',()=>{if(!pv.open&&!pdfDone)$('#print-root').innerHTML=''});
+
+/* ================= job folders =================
+ * Each job has one working folder for its drawings, quote PDF, purchase order, payment receipts and other documents.
+ * The quote, its job and its invoices share it (each keeps the path as .folder). It is made inside the jobs folder
+ * from Settings, named after the quote number and customer; clicking the folder icon picks any other folder.
+ * FSH says what can reach folders: 'desk' is the desktop app (Windows folder and file windows, full paths);
+ * 'fsa' is Chrome or Edge, which can open, read and write folders the person picks (the browser shows only the
+ * folder's name, not its drive; the folders are remembered in IndexedDB); '' is any other browser, where the
+ * folder can only be typed in so it still prints on the job sheet. */
+const FSH=webHost?'desk':window.showDirectoryPicker&&window.showOpenFilePicker&&window.indexedDB?'fsa':'';
+let wfRoot='',wfTop='',wfN=0;const wfCb={};
+const WFI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="15" height="15" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2h9A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>';
+const WF_CATS=[['Purchase orders','Purchase order (PO)'],['Payments','Payment / remittance'],['Customer files','Customer files & artwork'],['Correspondence','Emails & letters'],['','Other (job folder itself)']];
+const BSL=String.fromCharCode(92);
+function fsCall(op,args){args=args||{};
+  if(FSH==='fsa')return fsaCall(op,args).catch(e=>e&&e.name==='AbortError'?{ok:true,cancel:true}:{ok:false,error:e&&e.message||String(e)});
+  return new Promise(res=>{if(!webHost){res(null);return}const rid=++wfN;wfCb[rid]=res;webHost.postMessage('fs|'+JSON.stringify({...args,op,rid}))})}
+
+/* ---- Chrome / Edge: folders the person picked, kept by their shown path ('__root' is the jobs folder). */
+const wfDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('lumen-quote-folders',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function wfIdb(mode,fn){const db=await wfDB();return new Promise((res,rej)=>{const t=db.transaction('h',mode),q=fn(t.objectStore('h'));t.oncomplete=()=>{db.close();res(q&&q.result)};t.onerror=()=>rej(t.error)})}
+const hGet=k=>wfIdb('readonly',s=>s.get(k)),hSet=(k,v)=>wfIdb('readwrite',s=>s.put(v,k)),hDel=k=>wfIdb('readwrite',s=>s.delete(k));
+/* Read and write access; asking shows the browser's own prompt and only works straight after a click. */
+async function hPerm(h,ask){const o={mode:'readwrite'};if(await h.queryPermission(o)==='granted')return true;return ask?await h.requestPermission(o)==='granted':false}
+async function hDir(path){const h=await hGet(path);if(!h)throw new Error('This browser has not been given this folder yet. Click the folder icon and choose it.');return h}
+/* A folder inside the jobs folder shows as "Jobs\Q-1001 Acme"; any other folder by its own name. */
+/* Browsers never say which drive a folder is on, so the jobs folder's full location (D:\Jobs) is typed once and kept
+ * as '__rootPath'; job folders inside it show as that location plus their name. A folder picked elsewhere is asked for. */
+async function hRootPath(root){return (await hGet('__rootPath'))||(root?root.name:'')}
+async function hAskRootPath(root){const cur=await hGet('__rootPath'),
+    g=prompt(`Your browser does not tell Lumen Quote which drive the folder "${root.name}" is on.\n\nType its full location so job sheets show where each job's files are:`,cur||'D:'+BSL+root.name);
+  if(g==null||!g.trim())return cur||root.name;
+  const path=g.trim().replace(/[\\/]+$/,''),old=cur||root.name;await hSet('__rootPath',path);
+  /* Job folders already chosen move to the new name, so their saved folder and the job sheet agree. */
+  if(old!==path){const recs=[S.draft,...S.quotes,...S.jobs,...S.invoices].filter(r=>r&&r.folder&&(r.folder===old||r.folder.startsWith(old+BSL)));
+    for(const r of recs){const np=path+r.folder.slice(old.length),h=await hGet(r.folder);if(h){await hSet(np,h)}r.folder=np}if(recs.length)save()}
+  return path}
+/* A full location starts with a drive (D:\...) or a network share (\\server\...). */
+const isFullPath=p=>/^[A-Za-z]:[\\/]|^\\\\/.test(String(p||''));
+const parentOf=p=>{const i=String(p).lastIndexOf(BSL);return i>2?p.slice(0,i):''};
+/* Asks for a folder's full location, the way File Explorer's address bar gives it when copied (D:\Laserfold\Claude\<name>).
+ * Nothing is guessed: the box is empty unless the location was given before, so a wrong drive is never accepted by just
+ * pressing OK. The answer must start with a drive or network share and end with the folder's own name; otherwise it asks
+ * again. Gives null if cancelled. */
+const cleanPath=g=>String(g||'').trim().replace(/^"+|"+$/g,'').replace(/\//g,BSL).replace(/[\\]+$/,'');
+async function hAskPath(name,cur){
+  const how=`In File Explorer, open the folder "${name}", click the address bar, press Ctrl+C, then paste it here with Ctrl+V.`;
+  let msg=`Where is the folder "${name}"?\n\nYour browser does not tell Lumen Quote the drive or the folders above it.\n${how}`;
+  for(let t=0;t<3;t++){const g0=prompt(msg,t===0&&isFullPath(cur)?cur:'');if(g0==null)return null;const g=cleanPath(g0);if(!g)return null;
+    const last=g.split(BSL).pop();
+    if(!isFullPath(g))msg=`"${g}" is not a full location: it must start with the drive, such as D:\\.\n\n${how}`;
+    else if(last.toLowerCase()!==name.toLowerCase())msg=`"${g}" ends in "${last}", but the folder you chose is "${name}".\n\n${how}`;
+    else{await hSet('__lastParent',parentOf(g));return g}}
+  return null}
+/* Where a picked folder is: inside the jobs folder or inside any folder already known by its full location, it is
+ * worked out; otherwise only its name is kept. */
+async function hFull(h){if(!h)return null;const root=await hGet('__root');let rel=null;try{rel=root&&await root.resolve(h)}catch(e){}
+  if(rel)return [await hRootPath(root),...rel].join(BSL);
+  /* The work folder (such as D:\Laserfold) holds every customer's folders, so any folder inside it gets its full location. */
+  const top=await hGet('__top'),tp=await hGet('__topPath');
+  if(top&&tp){let r=null;try{r=await top.resolve(h)}catch(e){}if(r)return [tp,...r].join(BSL)}
+  const keys=(await wfIdb('readonly',st=>st.getAllKeys()))||[];
+  for(const k of keys){if(!isFullPath(k))continue;const d=await hGet(k);if(!d||d.kind!=='directory')continue;
+    let r=null;try{r=await d.resolve(h)}catch(e){}if(r)return [k,...r].join(BSL)}
+  return null}
+/* Not asked when picking: a folder outside the work folder keeps its own name until "Set full location" is used. */
+async function hShown(h){return (await hFull(h))||h.name}
+/* Folders saved by name only get their full location once it can be worked out, on every record that uses them. */
+async function hUpgradeAll(){let n=0;const recs=[S.draft,...S.quotes,...S.jobs,...S.invoices].filter(r=>r&&r.folder&&!isFullPath(r.folder));
+  for(const r of recs){const h=await hGet(r.folder),full=await hFull(h);if(full){await hSet(full,h);r.folder=full;n++}}
+  if(n)save();return n}
+async function hSame(a,b){if(a.size!==b.size)return false;const [x,y]=await Promise.all([a.arrayBuffer(),b.arrayBuffer()]);const u=new Uint8Array(x),v=new Uint8Array(y);for(let i=0;i<u.length;i++)if(u[i]!==v[i])return false;return true}
+/* Writes a file into a folder: reuses the same file if it is there, otherwise "name (2).ext" when the name is taken. */
+async function hWrite(dir,file){const dot=file.name.lastIndexOf('.'),stem=dot>0?file.name.slice(0,dot):file.name,ext=dot>0?file.name.slice(dot):'';
+  for(let i=1;;i++){const nm=i===1?file.name:`${stem} (${i})${ext}`;let fh=null;try{fh=await dir.getFileHandle(nm)}catch(e){}
+    if(fh){if(await hSame(await fh.getFile(),file))return {name:nm,copied:false};continue}
+    fh=await dir.getFileHandle(nm,{create:true});const w=await fh.createWritable();await w.write(file);await w.close();return {name:nm,copied:true}}}
+async function hInside(dir,fh){try{return !!(await dir.resolve(fh))}catch(e){return false}}
+async function fsaRoot(ask){let root=await hGet('__root');
+  if(!root&&ask){toast('First choose the folder that will hold your job folders, for example D:\\Jobs.');root=await showDirectoryPicker({id:'lq-jobs',mode:'readwrite'});await hSet('__root',root);wfRoot=await hAskRootPath(root)}
+  return root}
+async function fsaCall(op,a){
+  switch(op){
+    case 'root':{const r=await hGet('__root');return {ok:true,path:r?await hRootPath(r):''}}
+    case 'root-pick':{const cur=await hGet('__root'),h=await showDirectoryPicker({id:'lq-jobs',mode:'readwrite',...(cur?{startIn:cur}:{})});
+      if(!cur||!await cur.isSameEntry(h))await hDel('__rootPath');await hSet('__root',h);return {ok:true,path:await hAskRootPath(h)}}
+    case 'root-where':{const r=await hGet('__root');if(!r)throw new Error('Choose the jobs folder first.');return {ok:true,path:await hAskRootPath(r)}}
+    case 'root-reset':await hDel('__root');await hDel('__rootPath');return {ok:true,path:''};
+    case 'top':return {ok:true,path:(await hGet('__topPath'))||''};
+    case 'top-pick':{const cur=await hGet('__top'),h=await showDirectoryPicker({id:'lq-top',mode:'read',...(cur?{startIn:cur}:{})});
+      const same=cur&&await cur.isSameEntry(h),path=await hAskPath(h.name,same?await hGet('__topPath'):'D:'+BSL+h.name);if(!path)return {ok:true,cancel:true};
+      await hSet('__top',h);await hSet('__topPath',path);return {ok:true,path,fixed:await hUpgradeAll()}}
+    case 'top-reset':await hDel('__top');await hDel('__topPath');return {ok:true,path:''};
+    case 'upgrade':return {ok:true,n:await hUpgradeAll()};
+    case 'mkjob':{const root=await fsaRoot(true);if(!await hPerm(root,true))throw new Error('the browser was not allowed to use the jobs folder');
+      const d=await root.getDirectoryHandle(a.name,{create:true}),path=(await hRootPath(root))+BSL+a.name;await hSet(path,d);return {ok:true,path}}
+    case 'mkdir':{const root=await fsaRoot(false),pre=root?(await hRootPath(root))+BSL:'';
+      if(!root||!a.path.startsWith(pre))throw new Error('Click the folder icon and choose the folder again.');
+      if(!await hPerm(root,true))throw new Error('the browser was not allowed to use the jobs folder');
+      let d=root;for(const part of a.path.slice(pre.length).split(BSL))d=await d.getDirectoryHandle(part,{create:true});await hSet(a.path,d);return {ok:true,path:a.path}}
+    case 'pick':{let start=null;try{start=a.path&&await hGet(a.path)}catch(e){}if(!start)start=await hGet('__root');
+      const h=await showDirectoryPicker({id:'lq-job',mode:'readwrite',...(start?{startIn:start}:{})}),path=await hShown(h);await hSet(path,h);return {ok:true,path}}
+    case 'allow':{const h=await hDir(a.path);return {ok:await hPerm(h,true)}}
+    case 'where':{const h=await hDir(a.path),np=await hAskPath(h.name,a.path);if(!np||np===a.path)return {ok:true,cancel:true};await hSet(np,h);return {ok:true,path:np}}
+    case 'list':{let h;try{h=await hDir(a.path)}catch(e){return {ok:true,files:[],unknown:true}}
+      if(!await hPerm(h,false))return {ok:true,files:[],needsPerm:true};
+      const files=[];
+      try{const walk=async(d,pre)=>{for await(const [nm,x] of d.entries()){if(files.length>=500)return;if(nm.startsWith('.')||nm.startsWith('~$'))continue;
+          if(x.kind==='directory')await walk(x,pre+nm+BSL);else{const f=await x.getFile();files.push({rel:pre+nm,size:f.size,t:f.lastModified})}}};
+        await walk(h,'')}catch(e){if(e&&e.name==='NotFoundError')return {ok:true,files:[],missing:true};throw e}
+      files.sort((x,y)=>y.t-x.t);const p2=v=>String(v).padStart(2,'0');
+      files.forEach(f=>{const d=new Date(f.t);f.mtime=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`});
+      return {ok:true,files}}
+    case 'openfile':{let d=await hDir(a.folder);if(!await hPerm(d,true))throw new Error('the browser was not allowed to open the folder');
+      const parts=a.rel.split(BSL),nm=parts.pop();for(const part of parts)d=await d.getDirectoryHandle(part);
+      const f=await (await d.getFileHandle(nm)).getFile(),u=URL.createObjectURL(f);
+      if(/\.(pdf|png|jpe?g|gif|webp|svg|txt)$/i.test(nm))window.open(u,'_blank');else{const l=document.createElement('a');l.href=u;l.download=nm;l.click()}
+      setTimeout(()=>URL.revokeObjectURL(u),60000);return {ok:true}}
+    case 'pickdraw':case 'adddocs':{const draw=op==='pickdraw',h=await hDir(a.path);if(!await hPerm(h,true))throw new Error('the browser was not allowed to use the job folder');
+      const exts=String(a.filter||'').split(',').filter(Boolean);
+      const fhs=await showOpenFilePicker({multiple:true,id:draw?'lq-draw':'lq-docs',startIn:draw?h:'downloads',
+        ...(draw&&exts.length?{types:[{description:'Drawings',accept:{'application/octet-stream':exts}}]}:{})});
+      const dest=!draw&&a.sub?await h.getDirectoryHandle(a.sub,{create:true}):h,files=[];
+      for(const fh of fhs){const file=await fh.getFile();
+        if(await hInside(h,fh))files.push({name:file.name,file,copied:false});
+        else{const r=await hWrite(dest,file);files.push({name:r.name,file,copied:r.copied})}}
+      return {ok:true,files}}
+    case 'save':{const h=await hDir(a.path);if(!await hPerm(h,true))throw new Error('the browser was not allowed to use the job folder');
+      const r=await hWrite(h,a.file);return {ok:true,...r}}
+    default:throw new Error('That cannot be done in a browser.')}}
+
+function wfRootLoad(){fsCall('root').then(r=>{if(!r||!r.ok)return;wfRoot=r.path;const el=$('#wfroot');if(el)el.textContent=wfRoot||'Not chosen yet';$$('[data-wf]').forEach(el=>{if(!wfRecs(el.dataset.wf).folder)wfRedraw(el)})})}
+if(FSH)wfRootLoad();
+if(FSH==='fsa')fsCall('top').then(r=>{if(r&&r.ok)wfTop=r.path;fsCall('upgrade').then(u=>{if(u&&u.n)$$('[data-wf]').forEach(wfRedraw)})});
+/* key: 'draft' (the quote being edited), 'quote:<id>', 'job:<id>' or 'inv:<id>'. Gives every record that shares the folder. */
+function wfRecs(key){const [k,id]=String(key).split(':');let q=null,j=null,v=null;
+  if(k==='draft')q=S.draft;
+  else if(k==='quote')q=S.quotes.find(x=>x.id===id)||null;
+  else if(k==='job'){j=S.jobs.find(x=>x.id===id)||null;q=j&&S.quotes.find(x=>x.id===j.quoteId)||null}
+  else if(k==='inv'){v=S.invoices.find(x=>x.id===id)||null;q=v&&v.quoteId&&S.quotes.find(x=>x.id===v.quoteId)||null;
+    j=v&&(S.jobs.find(x=>v.jobNo&&x.no===v.jobNo)||(q&&S.jobs.find(x=>x.quoteId===q.id)))||null}
+  const qid=q&&q.id,recs=[...new Set([q,qid&&S.quotes.find(x=>x.id===qid),qid&&S.draft&&S.draft.id===qid&&S.draft,j,
+    ...(qid?S.jobs.filter(x=>x.quoteId===qid):[]),...(qid?S.invoices.filter(x=>x.quoteId===qid):[]),v].filter(Boolean))];
+  const folder=[v,j,q,...recs].filter(Boolean).map(r=>r.folder).find(Boolean)||'';
+  return {recs,folder,q,j,v}}
+function wfName(w){const no=w.q?w.q.no||S.set.nextQuote:w.j?w.j.quoteNo||w.j.no:w.v?w.v.no:'',
+    who=w.q?w.q.company:w.j?w.j.customer:w.v?w.v.cust&&w.v.cust.company:'';
+  return [no,who&&!isCash(who)?who:''].filter(Boolean).join(' ').replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().replace(/[. ]+$/,'')||'Job'}
+function wfSet(key,path){wfRecs(key).recs.forEach(r=>r.folder=path);save()}
+/* The folder, made now if this job has none yet. A new quote takes its number here so the folder can be named. */
+async function wfEnsure(key){let w=wfRecs(key);if(w.folder)return w.folder;if(!FSH)return '';
+  let numbered=false;if(w.q&&!w.q.no){w.q.no=takeNo('nextQuote');numbered=true;save();w=wfRecs(key)}
+  const r=await fsCall('mkjob',{name:wfName(w)});
+  if(!r||r.cancel)return '';
+  if(!r.ok){toast('The job folder could not be made'+(r.error?': '+r.error:'')+'. Check the jobs folder in Settings.');return ''}
+  wfSet(key,r.path);if(numbered&&view==='quote')renderQuote();return r.path}
+const fmtBytes=b=>b<1024?b+' B':b<1048576?Math.round(b/1024)+' KB':(b/1048576).toFixed(1)+' MB';
+const WFK_SVG=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+/* Documents in a type's subfolder get that type's own icon and label, so a PO and a payment don't look alike. */
+const WF_KIND={'Purchase orders':['k-po','Purchase order',WFK_SVG('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 12h6M9 16h4"/>')],
+  'Payments':['k-pay','Payment',WFK_SVG('<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11"/>')],
+  'Customer files':['k-cf','Customer file',WFK_SVG('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>')],
+  'Correspondence':['k-mail','Email / letter',WFK_SVG('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')]};
+const wfFileRow=x=>{const i=x.rel.search(/[\\/]/),dir=i>0?x.rel.slice(0,i):'',k=WF_KIND[dir],nm=k?x.rel.slice(i+1):x.rel;
+  return `<button type="button" class="wf-file" data-wfa="file" data-rel="${esc(x.rel)}" title="Open ${esc(x.rel)}">${k?`<span class="ic k ${k[0]}">${k[2]}</span>`:`<span class="ic">${wfIcon(x.rel)}</span>`}<span class="nm">${k?`<span class="tag ${k[0]}">${k[1]}</span>`:''}${esc(nm)}</span><span class="sz">${esc(x.mtime)} · ${fmtBytes(x.size)}</span></button>`};
+const wfIcon=nm=>{const x=(nm.split('.').pop()||'').toLowerCase();return x==='pdf'?'📕':DRAW_EXT.split(',').includes('.'+x)?'📐':/^(png|jpe?g|gif|bmp|webp|heic)$/.test(x)?'🖼':/^(xlsx?|csv)$/.test(x)?'📊':/^(docx?|rtf|txt)$/.test(x)?'📝':/^(eml|msg)$/.test(x)?'✉':'📄'};
+/* The folder box. The folder icon is a button that opens the folder window to choose where the job's files go;
+ * beside it the folder's path. Then: open it, add documents by type, and the files in it.
+ * o.strip: one line only (step 2). o.cat: the document type picked to start with. o.hint: a line above the path. */
+function wfPanel(key,o={}){const w=wfRecs(key),f=w.folder,nm=wfName(w);
+  if(!FSH)return o.strip?'':`<div class="wf"><div class="wf-h">${WFI}<b>Job folder</b></div>
+    <label class="f">Where this job's drawings and documents are kept<input data-wfin="${esc(key)}" value="${esc(f)}" placeholder="for example D:${BSL}Jobs${BSL}${esc(nm)}"></label>
+    <div class="sub">Printed on the job sheet. In the desktop app, or in Chrome or Edge, click a folder icon to choose the folder; drawings are copied into it and documents can be added.</div></div>`;
+  const where=f?esc(f):wfRoot?`Not chosen yet. Click the folder icon to choose one, or it is made as <b>${esc(wfRoot+BSL+nm)}</b> when you add drawings or documents.`
+    :`Not chosen yet. Click the folder icon to choose where this job's drawings and documents go.`;
+  const pick=`<button type="button" class="wf-pick" data-wfa="pick" title="Choose the job folder${f?' (now '+esc(f)+')':''}" aria-label="Choose the job folder">${WFI}</button>`,
+    row=`<div class="wf-row">${pick}<div class="wf-path mono" data-wfa="pick" role="button" tabindex="-1" style="cursor:pointer" title="${esc(f||'Choose the job folder')}">${where}</div></div>`,
+    btns=f?'<button type="button" class="btn sm ghost" data-wfa="copy" title="Copy the location, to paste into File Explorer\'s address bar">⧉ Copy location</button>'+(FSH==='desk'?'<button type="button" class="btn sm" data-wfa="open">Open folder</button>':(!isFullPath(f)&&!wfTop?`<button type="button" class="btn sm" data-wfa="top" title="Choose the top folder that holds all your customers' folders, such as Laserfold. Done once.">${WFI} Show full location</button>`:`<button type="button" class="btn sm${isFullPath(f)?' ghost':''}" data-wfa="where" title="Paste the location from File Explorer's address bar">✎ ${isFullPath(f)?'Correct location':'Set full location'}</button>`)):(wfRoot?'<button type="button" class="btn sm ghost" data-wfa="make">Create folder</button>':'');
+  if(o.strip)return `<div class="wf strip" data-wf="${esc(key)}"><span>Job folder</span>${row}${btns}</div>`;
+  const cat=o.cat!=null?o.cat:'Purchase orders';
+  return `<div class="wf" data-wf="${esc(key)}" data-cat="${esc(cat)}"${o.only?' data-only="1"':''}>
+    <div class="wf-h"><b>Job folder</b><span class="sp"></span>${btns}</div>
+    ${o.hint?`<div class="sub">${esc(o.hint)}</div>`:''}
+    ${row}${o.only?'</div>':`
+    <div class="wf-add"><select data-wfcat aria-label="Document type">${WF_CATS.map(([v,t])=>`<option value="${esc(v)}" ${v===cat?'selected':''}>${esc(t)}</option>`).join('')}</select><button type="button" class="btn sm primary" data-wfa="docs">+ Add documents…</button></div>
+    <div class="wf-list" data-wflist>${f?'<div class="sub">Reading the folder…</div>':''}</div></div>`}`}
+async function wfFill(root){if(!FSH||!root)return;
+  for(const el of root.querySelectorAll('[data-wf]')){const box=el.querySelector('[data-wflist]'),w=wfRecs(el.dataset.wf);if(!box||!w.folder)continue;
+    const r=await fsCall('list',{path:w.folder});if(!r||!el.isConnected)continue;
+    box.innerHTML=!r.ok?`<div class="sub">${esc(r.error||'The folder could not be read.')}</div>`
+      :r.unknown?'<div class="sub">This browser has not been given this folder. Click the folder icon and choose it to see and add its files.</div>'
+      :r.needsPerm?'<div class="sub"><button type="button" class="btn sm" data-wfa="allow">Allow access to this folder</button> The browser asks once per visit before Lumen Quote can read the folder.</div>'
+      :r.missing?'<div class="sub">This folder is not there: it was moved or renamed, or its drive is not connected. <button type="button" class="linkbtn" data-wfa="remake">Make it again</button> or click the folder icon to choose another.</div>'
+      :r.files.length?r.files.map(wfFileRow).join('')
+      :'<div class="sub">Nothing in the folder yet.</div>'}}
+function wfRedraw(el){const t=document.createElement('div'),sel=el.querySelector('[data-wfcat]');
+  t.innerHTML=wfPanel(el.dataset.wf,{strip:el.classList.contains('strip'),only:!!el.dataset.only,cat:sel?sel.value:el.dataset.cat});const n=t.firstElementChild;el.replaceWith(n);wfFill(n.parentNode)}
+const wfRefresh=key=>$$('[data-wf]').filter(x=>x.dataset.wf===key).forEach(wfRedraw);
+/* Add drawings: the file window opens in the job folder; drawings picked anywhere else are copied in. */
+async function pickDrawings(i){const folder=await wfEnsure('draft');if(!folder)return;
+  const r=await fsCall('pickdraw',{path:folder,filter:DRAW_EXT});if(!r||r.cancel)return;
+  if(!r.ok){toast('The drawings could not be opened: '+r.error);return}
+  const bytes=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);return u};
+  const c=r.files.filter(x=>x.copied).length;
+  await useDrawings(i,r.files.map(x=>x.file||new File([bytes(x.data)],x.name)),c?`${c===1?'It was':c+' were'} copied into the job folder.`:'');
+  wfFill(main)}
+/* Dropped drawings: a copy is kept in the job folder unless the same file is already there. Gives a note for the toast. */
+async function wfKeepDropped(files){files=files.filter(f=>DRAW_EXT.split(',').includes('.'+(f.name.split('.').pop()||'').toLowerCase()));if(!files.length)return '';
+  const folder=await wfEnsure('draft');if(!folder)return '';let c=0;
+  for(const f of files){const args={path:folder,name:f.name};
+    if(FSH==='fsa')args.file=f;else args.data=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=()=>res('');fr.readAsDataURL(f)});
+    const r=await fsCall('save',args);if(r&&r.ok&&r.copied)c++}
+  return c?`${c===1?'A copy is':c+' copies are'} in the job folder.`:''}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-wfa]');if(!b)return;e.preventDefault();const a=b.dataset.wfa;
+  if(a==='drawings'){pickDrawings(+b.dataset.i);return}
+  const el=b.closest('[data-wf]');if(!el)return;const key=el.dataset.wf,w=wfRecs(key);
+  if(a==='make'){if(await wfEnsure(key))wfRefresh(key);return}
+  if(a==='remake'){const r=await fsCall('mkdir',{path:w.folder});if(r&&!r.ok)toast(r.error);else wfRefresh(key);return}
+  if(a==='copy'){try{await navigator.clipboard.writeText(w.folder);toast('Copied '+w.folder+'. Paste it into File Explorer\'s address bar to open the folder.')}catch(e){prompt('Copy this location (Ctrl+C):',w.folder)}return}
+  if(a==='top'){toast('Choose your work folder: the top folder that holds all your customers\' folders, such as Laserfold.');
+    const r=await fsCall('top-pick');if(r&&r.ok&&!r.cancel){wfTop=r.path;const n=wfRecs(key).folder;
+      $$('[data-wf]').forEach(wfRedraw);toast(isFullPath(n)?'This job folder is '+n+'.':'Work folder set to '+r.path+'. This job folder is not inside it: use Set full location.')}
+    else if(r&&!r.ok)toast(r.error);return}
+  if(a==='where'){const r=await fsCall('where',{path:w.folder});if(r&&r.ok&&r.path){wfSet(key,r.path);wfRefresh(key);toast('Location set to '+r.path+'.')}else if(r&&!r.ok)toast(r.error);return}
+  if(a==='allow'){const r=await fsCall('allow',{path:w.folder});if(r&&!r.ok&&r.error)toast(r.error);wfRefresh(key);return}
+  if(a==='open'){fsCall('open',{path:w.folder});return}
+  if(a==='pick'){const r=await fsCall('pick',{path:w.folder});
+    if(r&&r.ok&&r.path){wfSet(key,r.path);wfRefresh(key);toast('Job folder set to '+r.path+'.')}else if(r&&!r.ok)toast('The folder could not be used: '+r.error);return}
+  if(a==='file'){const r=await fsCall('openfile',{path:w.folder+BSL+b.dataset.rel,folder:w.folder,rel:b.dataset.rel});if(r&&!r.ok)toast(r.error);return}
+  if(a==='docs'){const sel=el.querySelector('[data-wfcat]'),cat=sel?sel.value:'',folder=await wfEnsure(key);if(!folder)return;
+    const r=await fsCall('adddocs',{path:folder,sub:cat});if(!r||r.cancel)return;if(!r.ok){toast('The documents could not be added: '+r.error);return}
+    const n=r.files.length,c=r.files.filter(x=>x.copied).length;
+    toast(`${n} document${n===1?'':'s'} ${c<n?`in the job folder (${c} copied in)`:'copied into the job folder'}${cat?', under '+cat:''}.`);
+    wfRefresh(key)}});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.wfin;if(k!==undefined)wfSet(k,e.target.value.trim())});
 
 /* ================= drawer ================= */
 function closeDrawer(){$('#drawer-root').innerHTML=''}
@@ -2524,7 +2923,7 @@ main.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(d.lk==='mat'){const i=+t.closest('.line').dataset.i,l=S.draft.lines[i],m=matById(t.value);l.mat=t.value;l.t=m&&m.rows.length?(rowOf(m,l.t)||m.rows[0]).t:0;
     if(m&&!m.rows.length){l.basis='customer';if(!n(l.engMin)){l.engMin=n(l.cutMin)||2;l.cutMin=0}}save();reLine(i);renderTotals();return}
   if(d.lk==='t'){const i=+t.closest('.line').dataset.i;S.draft.lines[i].t=parseFloat(t.value)||0;save();reLine(i);renderTotals();return}
-  if(d.qstatus){setQuoteStatus(d.qstatus,t.value);renderQuotes();updateCounts();return}
+  if(d.qstatus){qStatusChange(d.qstatus,t.value);return}
   if(d.jstatus){const j=S.jobs.find(x=>x.id===d.jstatus);if(j){j.status=t.value;save();renderJobs();updateCounts()}return}
   if(d.s&&t.type==='checkbox'){setPath(S.set,d.s,t.checked);save();renderMR();return}
   if(['currency','taxName','lang','bizIdName','taxIdName','bankCode','gst'].includes(d.s)){if(d.s==='currency')S.set.currency=t.value.trim().toUpperCase();save();renderSettings();updateCounts();return}
@@ -2536,12 +2935,11 @@ main.addEventListener('click',e=>{
   const pr=!b&&e.target.closest('.prow');if(pr&&!e.target.closest('input,label,button')){qsel=+pr.dataset.i;renderPreview();return}
   if(!b){const tr=e.target.closest('tr.row');if(!tr||e.target.closest('select,input,button'))return;
     if(tr.dataset.qid){const r=S.quotes.find(x=>x.id===tr.dataset.qid);if(r){S.draft=structuredClone(r);qstep=r.status==='Draft'?2:4;save();show('quote')}}
-    else if(tr.dataset.jid)openJob(tr.dataset.jid);
     else if(tr.dataset.cid){const c=custById(tr.dataset.cid);if(c)custForm(c,()=>render())}return}
   const a=b.dataset.act,id=b.dataset.id,line=b.closest('.line'),i=line?+line.dataset.i:-1,q=S.draft;
   const qrec=()=>S.quotes.find(x=>x.id===id);
   switch(a){
-    case 'new-quote':if(view==='quote'&&q&&q.lines.some(l=>n(l.cutMin)||n(l.engMin))&&!q.id&&!confirm('Start a new quote? This one has not been saved.'))return;newDraft();qstep=1;show('quote');break;
+    case 'new-quote':{const go=()=>{newDraft();qstep=1;show('quote')};if(view==='quote'&&quoteUnsaved()){draftPrompt(go);return}go();break}
     case 'add-line':{const last=q.lines[q.lines.length-1],nl=blankLine();if(last){nl.mat=last.mat;nl.t=last.t;nl.basis=last.basis}q.lines.push(nl);qsel=q.lines.length-1;save();reLines();$$('.line').pop().scrollIntoView({behavior:'smooth',block:'center'});break}
     case 'dup-line':opOpen=null;q.lines.splice(i+1,0,structuredClone(q.lines[i]));save();reLines();break;
     case 'del-line':opOpen=null;if(q.lines.length===1){q.lines=[blankLine()]}else q.lines.splice(i,1);save();reLines();break;
@@ -2552,7 +2950,7 @@ main.addEventListener('click',e=>{
     case 'lmore':q.lines[i].more=!q.lines[i].more;save();reLine(i);break;
     case 'lbd':q.lines[i].bd=!q.lines[i].bd;save();refreshLine(i);break;
     case 'sz':{const l=q.lines[i];l.sz=b.dataset.b;save();reLine(i);renderTotals();
-      const el=$(`.line[data-i="${i}"]`);if(l.sz==='manual'){const f=el.querySelector('[data-lk=L]');if(f)f.focus()}else if(!l.file)el.querySelector('[data-drawing]').click();break}
+      const el=$(`.line[data-i="${i}"]`);if(l.sz==='manual'){const f=el.querySelector('[data-lk=L]');if(f)f.focus()}else if(!l.file){if(FSH)pickDrawings(i);else el.querySelector('[data-drawing]').click()}break}
     case 'tb':q.lines[i].timeBasis=b.dataset.b;save();reLine(i);renderTotals();break;
     case 'set-margin':{const m=n($('#tm').value),c=quoteCalc(q);if(c.cost<=0){toast('Add material or laser time first.');return}if(m>=95){toast('Pick a margin under 95%.');return}
       const s=solveFor(q,c.cost/(1-m/100));if(!s){toast('Nothing to mark up yet.');return}q[s.key]=s.val;save();renderQuote();toast(`${s.key==='procMk'?'Processing':'Material'} markup set to ${s.val}% for a ${pc(m)} margin.`);break}
@@ -2573,24 +2971,31 @@ main.addEventListener('click',e=>{
     case 'task-clear':S.tasks=S.tasks.filter(t=>!t.done);save();renderQuotes();break;
     case 'task-del':S.tasks=S.tasks.filter(t=>t.id!==id);save();renderQuotes();break;
     case 'print-quote':{const r=saveQuote(true);if(r){renderQuote();printDoc(quoteDoc(r),'Quote '+r.no)}break}
-    case 'pdf-quote':createPdf();break;
-    case 'to-job':{const r=saveQuote(true);if(!r)return;const {job,existed}=makeJob(r);toast(existed?`Job ${job.no} already exists for this quote.`:`Job ${job.no} created.`);show('jobs');openJob(job.id);break}
+    case 'pdf-quote':createPdf();renderTotals();break;
+    case 'to-job':{const r=saveQuote(true);if(!r)return;const {job,existed,synced}=makeJob(r);toast(synced?`Done. Job ${job.no} and its job sheet are updated with the changes to ${r.no}.`:existed?`Job ${job.no} already exists for this quote.`:`Job ${job.no} created.`);show('jobs');openJob(job.id);break}
     case 'to-invoice':{const r=saveQuote(true);if(!r)return;const ex=S.invoices.find(x=>x.quoteId===r.id);if(ex&&!confirm(`Invoice ${ex.no} already exists for this quote. Make another one?`)){renderQuote();return}
       const inv=makeInvoice(r);toast('Invoice '+inv.no+' created.');show('invoices');break}
     case 'q-print':{const r=qrec();if(r)printDoc(quoteDoc(r),'Quote '+r.no);break}
-    case 'q-job':{const r=qrec();if(!r)return;const {job,existed}=makeJob(r);toast(existed?`Job ${job.no} already exists.`:`Job ${job.no} created.`);show('jobs');openJob(job.id);break}
+    case 'q-job':{const r=qrec();if(!r)return;const ex=S.jobs.find(x=>x.quoteId===r.id);if(ex){const {synced}=makeJob(r);toast(synced?`Done. Job ${ex.no} and its job sheet are updated with the changes to ${r.no}.`:`Job ${ex.no} already exists.`);show('jobs');openJob(ex.id);break}
+      show('jobs');acceptDialog(r,()=>renderJobs());break}
     case 'q-inv':{const r=qrec();if(!r)return;const ex=S.invoices.find(x=>x.quoteId===r.id);if(ex&&!confirm(`Invoice ${ex.no} already exists for this quote. Make another one?`))return;const inv=makeInvoice(r);toast('Invoice '+inv.no+' created.');show('invoices');break}
-    case 'q-dup':{const r=qrec();if(!r)return;S.draft={...structuredClone(r),id:null,no:'',status:'Draft',date:today()};qstep=2;save();show('quote');toast('Copied. Save it to give it a new number.');break}
+    case 'q-dup':{const r=qrec();if(!r)return;S.draft={...structuredClone(r),id:null,no:'',status:'Draft',date:today(),folder:''};qstep=2;save();show('quote');toast('Copied. Save it to give it a new number.');break}
     case 'q-del':{const r=qrec();if(r&&confirm(`Delete quote ${r.no}? Jobs and invoices made from it stay.`)){S.quotes=S.quotes.filter(x=>x.id!==id);if(S.draft&&S.draft.id===id)S.draft.id=null;save();renderQuotes();updateCounts()}break}
-    case 'j-print':{const j=S.jobs.find(x=>x.id===id);if(j)printDoc(jobDoc(j),'Job sheet '+j.no);break}
+    case 'j-print':openJob(id);break
     case 'q-report':{const pr=perRange();printDoc(reportDoc(pr),'Sales report '+(qMonths==='lm'||qMonths==='tm'?pr.name:fmtDate(pr.from)+' to '+fmtDate(pr.to)));break}
     case 'j-pack':{const j=S.jobs.find(x=>x.id===id);if(j)printDoc(packDoc(j),'Packing slip '+j.no);break}
+    case 'j-make':{const r=qrec();if(!r)return;acceptDialog(r,()=>renderJobs());break}
+    case 'j-make-all':{const w=acceptedNoJob();w.forEach(r=>makeJob(r));renderJobs();updateCounts();toast(`${w.length} jobs created.`);break}
     case 'j-inv':{const j=S.jobs.find(x=>x.id===id);if(j)jobInvoice(j);break}
-    case 'j-del':{const j=S.jobs.find(x=>x.id===id);if(j&&confirm(`Delete job ${j.no}?`)){S.jobs=S.jobs.filter(x=>x.id!==id);save();renderJobs();updateCounts()}break}
+    case 'j-del':{const j=S.jobs.find(x=>x.id===id),q=j&&S.quotes.find(x=>x.id===j.quoteId);if(j&&confirm(`Delete job ${j.no}?`+(q&&q.status==='Accepted'?`\n\nQuote ${q.no} stays accepted and is listed under “Accepted, no job yet”, so a new job can be made from it.`:''))){S.jobs=S.jobs.filter(x=>x.id!==id);save();renderJobs();updateCounts()}break}
     case 'i-new':newInvoiceMenu();break;
     case 'i-edit':{const v=S.invoices.find(x=>x.id===id);if(!v)return;if(v.paid&&!confirm(`Invoice ${v.no} is marked paid. Edit it anyway?`))return;quickInvoice(id);break}
     case 'i-print':{const v=S.invoices.find(x=>x.id===id);if(v)printDoc(invoiceDoc(v),'Invoice '+v.no);break}
-    case 'i-paid':{const v=S.invoices.find(x=>x.id===id);if(v){v.paid=!v.paid;v.paidDate=v.paid?today():'';save();renderInvoices();updateCounts()}break}
+    case 'i-paid':{const v=S.invoices.find(x=>x.id===id);if(v){v.paid=!v.paid;v.paidDate=v.paid?today():'';save();renderInvoices();updateCounts();toast(v.paid?`Invoice ${v.no} marked paid`:`Invoice ${v.no} marked unpaid`)}break}
+    case 'wftop-pick':case 'wftop-reset':fsCall(a==='wftop-pick'?'top-pick':'top-reset').then(r=>{if(r&&r.ok&&!r.cancel){wfTop=r.path;const el=$('#wftop');if(el)el.textContent=wfTop||'Not chosen yet';
+      if(r.fixed)toast(r.fixed+' job folder'+(r.fixed>1?'s':'')+' now show'+(r.fixed>1?'':'s')+' the full location.')}else if(r&&!r.ok)toast('Could not use that folder: '+r.error)});break;
+    case 'wfroot-pick':case 'wfroot-reset':case 'wfroot-where':fsCall(a==='wfroot-pick'?'root-pick':a==='wfroot-where'?'root-where':'root-reset').then(r=>{if(r&&r.ok&&!r.cancel){wfRoot=r.path;const el=$('#wfroot');if(el)el.textContent=wfRoot||'Not chosen yet'}});break;
+    case 'wfroot-open':fsCall('open',{path:wfRoot});break;
     case 'i-del':{const v=S.invoices.find(x=>x.id===id);if(v&&confirm(`Delete invoice ${v.no}? Its number will not be reused.`)){S.invoices=S.invoices.filter(x=>x.id!==id);save();renderInvoices();updateCounts()}break}
     case 'mat-sel':matSel=b.dataset.id;renderMatList();renderMatEditor();break;
     case 'mat-new':newMaterial({name:b.dataset.name||''});break;
@@ -2605,6 +3010,7 @@ main.addEventListener('click',e=>{
     case 'disc-add':S.set.discounts.push([0,0,0]);save();renderSettings();break;
     case 'disc-del':S.set.discounts.splice(+b.dataset.i,1);save();renderSettings();break;
     case 'xlsx':openExport();break;
+    case 'mat-xlsx':matExport();break;
     case 'licence':showLicence();break;
     case 'mr-mode':S.set.machine.mode=b.dataset.b;save();renderSettings();updateCounts();break;
     case 'logo-del':delete S.set.biz.logo;save();renderSettings();updateSetBar();toast('Logo removed. Press Save changes to keep this.');break;

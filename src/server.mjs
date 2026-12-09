@@ -162,7 +162,7 @@ async function workspace(request, response, account) {
     await scope(client, workshop.id);
     if (!editing) {
       return { state: await readWorkspace(client, workshop.id), revision: workshop.revision, csrf: account.csrf,
-        access, email: account.email, workshop: workshop.name };
+        access, email: account.email, workshop: workshop.name, workshopId: workshop.id };
     }
     if (request.headers['if-match'] !== workshop.revision) {
       if (BigInt(workshop.revision) === BigInt(request.headers['if-match']) + 1n && workshop.last_write_hash === writeHash) {

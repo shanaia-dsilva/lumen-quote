@@ -45,6 +45,11 @@ test('legacy markup and stylesheet are preserved; workbench script compiles', as
   assert.doesNotThrow(() => new Function(workbenchJS));
 });
 
+test('hosted job folders use workshop-scoped browser handles', () => {
+  assert.ok(workbenchJS.includes("indexedDB.open('lumen-quote-folders:'+window.lumenCloud.initial.workshopId"));
+  assert.ok(!workbenchJS.includes("webHost.postMessage('fs|"));
+});
+
 const state = () => ({
   set: { biz: {}, machine: {}, discounts: [], gst: 10, operatorHr: 30, attend: 100, rush: 20 },
   draft: null, cats: null, view: 'quote', mats: [], quotes: [], jobs: [], invoices: [], customers: [], tasks: []

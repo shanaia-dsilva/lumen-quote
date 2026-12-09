@@ -426,6 +426,13 @@ class MainForm : Form
         try
         {
             var state = ask ? await Script("typeof closeState==='function'?closeState():''") : null;
+            if (state == "\"job\"" && ask)
+            {
+                MessageBox.Show(this, "Accept or cancel the job before closing Lumen Quote.", Program.AppName,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                flushed = false;
+                return;
+            }
             if (state == "\"settings\"")
             {
                 var r = MessageBox.Show(this, "Close Lumen Quote?\n\nYou have settings changes that are not saved. Save them before closing?",
