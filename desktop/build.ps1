@@ -50,7 +50,7 @@ if (@($need | Where-Object { -not (Test-Path (Join-Path $lib $_)) }).Count) {
     Remove-Item $tmp -Recurse -Force
 }
 
-# App icon: navy tile, "LQ" lettering, orange laser line. Delete app.ico to redraw it. PNG frames packed into an .ico.
+# App icon: navy tile, "IL" lettering, orange laser line. Delete app.ico to redraw it. PNG frames packed into an .ico.
 $ico = Join-Path $here 'app.ico'
 if (-not (Test-Path $ico)) {
     Add-Type -AssemblyName System.Drawing
@@ -68,7 +68,7 @@ if (-not (Test-Path $ico)) {
         $g.DrawLine($pen, [single]($n * 0.16), [single]($n * 0.80), [single]($n * 0.84), [single]($n * 0.80))
         $fmt = New-Object System.Drawing.StringFormat; $fmt.Alignment = 'Center'; $fmt.LineAlignment = 'Center'
         $font = New-Object System.Drawing.Font 'Segoe UI', ([single]($n * 0.42)), ([System.Drawing.FontStyle]::Bold), ([System.Drawing.GraphicsUnit]::Pixel)
-        $g.DrawString('LQ', $font, [System.Drawing.Brushes]::White, (New-Object System.Drawing.RectangleF 0, ([single]($n * -0.04)), $n, $n), $fmt)
+        $g.DrawString('IL', $font, [System.Drawing.Brushes]::White, (New-Object System.Drawing.RectangleF 0, ([single]($n * -0.04)), $n, $n), $fmt)
         $g.Dispose()
         $ms = New-Object System.IO.MemoryStream; $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
         , @($n, $ms.ToArray())
@@ -103,7 +103,7 @@ Sign-Release $exe
 "Built $exe ($([Math]::Round((Get-Item $exe).Length / 1KB)) KB)"
 
 # Installer: one file carrying the app, for this laptop or any other Windows PC.
-$setup = Join-Path $dist 'Lumen Quote Setup.exe'
+$setup = Join-Path $dist 'Ida Lume Setup.exe'
 & $csc '/nologo' '/target:winexe' '/platform:anycpu' '/optimize+' "/out:$setup" "/win32icon:$ico" `
     '/reference:System.Windows.Forms.dll' "/resource:$exe,app.exe" (Join-Path $here 'Setup.cs') $release
 if ($LASTEXITCODE) { throw "Setup build failed" }

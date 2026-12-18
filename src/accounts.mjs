@@ -26,7 +26,7 @@ export function accounts(config, db) {
       payload = { from: config.emailFrom, to: [to], subject, text, html };
     } else if (config.localInbox) {
       url = config.localInbox + '/api/v1/send';
-      payload = { From: { Name: 'Lumen Quote', Email: 'accounts@lumen.test' }, To: [{ Email: to }],
+      payload = { From: { Name: 'Ida Lume', Email: 'accounts@lumen.test' }, To: [{ Email: to }],
         Subject: subject, Text: text, HTML: html };
     } else {
       throw new Problem(503, 'Email is unavailable right now. Please try again later.');
@@ -50,7 +50,7 @@ export function accounts(config, db) {
     [digest(value), purpose, email]);
     if (!result.rowCount) return;
     try {
-      await mail(email, purpose === 'verify' ? 'Finish setting up your Lumen Quote workshop' : 'Reset your Lumen Quote password',
+      await mail(email, purpose === 'verify' ? 'Finish setting up your Ida Lume workshop' : 'Reset your Ida Lume password',
         config.origin + '/' + purpose + '?token=' + value);
     } catch (error) {
       await db.pool.query('DELETE FROM account_tokens WHERE digest=$1', [digest(value)]);
@@ -100,7 +100,7 @@ export function accounts(config, db) {
         await client.query('UPDATE accounts SET password_hash=$2,verified_at=now() WHERE id=$1', [id, passwordHash]);
         await client.query(`INSERT INTO workshops(id,owner_id,name,approved_at)
           VALUES($1,$2,$3,CASE WHEN $4 THEN NULL ELSE now() END)
-          ON CONFLICT(owner_id) DO UPDATE SET name=excluded.name`, [randomUUID(), id, workshop, config.requireApproval]);
+          ON CONFLICT(owner_id) DO UPDATE SET name=excluded.name`, [randomUUID(), id, workshop, Boolean(config.stripeKey) || config.requireApproval]);
         await client.query('INSERT INTO terms_acceptances(account_id,version) VALUES($1,$2) ON CONFLICT DO NOTHING',
           [id, config.tosVersion]);
       } else {

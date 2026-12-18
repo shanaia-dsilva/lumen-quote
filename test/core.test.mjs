@@ -6,6 +6,15 @@ import { configuration } from '../src/config.mjs';
 import { hashPassword, stripeSignature, verifyPassword } from '../src/security.mjs';
 import { calculateQuote, workbenchHTML, workbenchJS } from '../src/ui.mjs';
 import { validateState } from '../src/workspace.mjs';
+import { amountInMinorUnits } from '../src/workshop-admin.mjs';
+
+test('operator transfer amounts use the currency precision without floating-point rounding', () => {
+  assert.equal(amountInMinorUnits('29.09', 'AUD'), '2909');
+  assert.equal(amountInMinorUnits('29', 'JPY'), '29');
+  assert.equal(amountInMinorUnits('12.345', 'KWD'), '12345');
+  assert.throws(() => amountInMinorUnits('29.001', 'AUD'), /decimal places/);
+  assert.throws(() => amountInMinorUnits('29', 'ABC'), /valid amount and currency/);
+});
 
 test('password hashing is salted and rejects the wrong password', async () => {
   const hash = await hashPassword('a memorable test password');
@@ -37,10 +46,11 @@ test('email capture is limited to loopback and Resend takes precedence', () => {
   assert.throws(() => configuration({ LOCAL_INBOX_URL: 'http://example.com:8025' }), /loopback HTTP origin/);
 });
 
-test('legacy markup and stylesheet are preserved; workbench script compiles', async () => {
+test('workbench rebrands legacy markup without changing its layout and the script compiles', async () => {
   const legacy = await readFile(new URL('../public/original.html', import.meta.url), 'utf8');
   const originalMarkup = legacy.split('<script>')[0];
-  assert.ok(workbenchHTML.startsWith(originalMarkup));
+  assert.ok(workbenchHTML.startsWith(originalMarkup.replaceAll('Lumen Quote', 'Ida Lume').replace('<b>LQ</b></div>', '<b>IL</b></div>')));
+  assert.match(workbenchHTML, /<title>Ida Lume<\/title>/);
   assert.ok(!workbenchJS.includes('LIC_DEMO'));
   assert.doesNotThrow(() => new Function(workbenchJS));
 });

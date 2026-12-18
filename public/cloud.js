@@ -107,6 +107,6 @@
       status.append(link);
     } else notice('', 'clear');
   } catch {
-    notice('Lumen Quote could not reach the workspace. Reload to try again.', 'error');
+    notice('Ida Lume could not reach the workspace. Reload to try again.', 'error');
   }
 })();

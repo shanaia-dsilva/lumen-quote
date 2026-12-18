@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 const legacy = readFileSync(new URL('../public/original.html', import.meta.url), 'utf8');
 const start = legacy.indexOf('<script>');
 const end = legacy.lastIndexOf('</script>');
-export const workbenchHTML = legacy.slice(0, start) +
+const markup = legacy.slice(0, start).replaceAll('Lumen Quote', 'Ida Lume').replace('<b>LQ</b></div>', '<b>IL</b></div>');
+export const workbenchHTML = markup +
   '<link rel="stylesheet" href="/assets/cloud.css"><script src="/assets/cloud.js" defer></script>' + legacy.slice(end + 9);
 
 let script = legacy.slice(start + 8, end);
@@ -64,7 +65,7 @@ change("    if(webHost&&path)wfEnsure('draft').then(f=>f&&fsCall('copyin',{path:
 change("if(/\\.(pdf|png|jpe?g|gif|webp|svg|txt)$/i.test(nm))window.open(u,'_blank');",
   "if(!webHost&&/\\.(pdf|png|jpe?g|gif|webp|txt)$/i.test(nm))window.open(u,'_blank','noopener,noreferrer');");
 change("Printed on the job sheet. In the desktop app, or in Chrome or Edge, click a folder icon to choose the folder; drawings are copied into it and documents can be added.",
-  "Printed on the job sheet. Open Lumen Quote in Chrome or Edge to select a local folder and add documents.");
+  "Printed on the job sheet. Open Ida Lume in Chrome or Edge to select a local folder and add documents.");
 
 // The acceptance drawer can be open across autosave ticks. Only commit its new
 // job and status change after the customer confirms acceptance.
@@ -80,7 +81,7 @@ for (const name of ['TX()', 's[0]', 'i.qty', 'l.qty', 'j.status']) {
   // These values originate in workshop records, including records imported from older builds.
   script = script.replaceAll('${' + name + '}', '${esc(' + name + ')}');
 }
-export const workbenchJS = script + '\nwindow.lumenCloud.closeSave = persistNow;\n';
+export const workbenchJS = script.replace(/Lumen Quote(?! Backups)/g, 'Ida Lume') + '\nwindow.lumenCloud.closeSave = persistNow;\n';
 const pricingStart = script.indexOf('const matById=');
 const pricingEnd = script.indexOf('/* Change one markup', pricingStart);
 if (pricingStart < 0 || pricingEnd < 0) throw new Error('Pricing source missing');

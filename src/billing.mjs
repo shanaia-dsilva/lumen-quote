@@ -4,21 +4,32 @@ import { Problem } from './workspace.mjs';
 const idOf = value => typeof value === 'string' ? value : value?.id;
 const subscriptionOf = invoice => idOf(invoice.parent?.subscription_details?.subscription || invoice.subscription);
 const priceOf = line => idOf(line.pricing?.price_details?.price || line.price);
-const activeStatuses = ['active', 'trialing', 'past_due', 'unpaid', 'paused', 'incomplete'];
+export const activeStatuses = ['active', 'trialing', 'past_due', 'unpaid', 'paused', 'incomplete'];
+export const trialDays = 7;
 const date = unix => new Date(unix * 1000);
 const week = 7 * 24 * 60 * 60 * 1000;
 
-export async function accessFor(client, workshop) {
-  if (!workshop.approved_at) return { read: false, write: false, download: false, label: 'Awaiting workshop approval' };
+export async function accessFor(client, workshop, config) {
   if (workshop.suspended_at) return { read: false, write: false, download: false, label: 'Suspended. Contact support.' };
+  if (!workshop.approved_at && !config.stripeKey) {
+    return { read: false, write: false, download: false, label: 'Awaiting workshop approval' };
+  }
   const result = await client.query(
     `SELECT ends_at FROM billing_periods
      WHERE workshop_id=$1 AND starts_at<=now() AND revoked_at IS NULL ORDER BY ends_at DESC LIMIT 1`, [workshop.id]);
   const end = result.rows[0]?.ends_at;
-  if (end && +end > Date.now()) return { read: true, write: true, download: true, label: 'Active', until: end };
+  if (workshop.approved_at && end && +end > Date.now()) {
+    return { read: true, write: true, download: true, label: 'Active', until: end };
+  }
+  if (config.stripeKey) {
+    const trial = (await client.query(`SELECT trial_ends_at FROM subscriptions
+      WHERE workshop_id=$1 AND status='trialing' AND trial_ends_at>now()
+      ORDER BY trial_ends_at LIMIT 1`, [workshop.id])).rows[0];
+    if (trial) return { read: true, write: true, download: true, label: 'Free trial', until: trial.trial_ends_at };
+  }
   const renewal = await client.query(
     "SELECT 1 FROM subscriptions WHERE workshop_id=$1 AND status='past_due' LIMIT 1", [workshop.id]);
-  if (end && renewal.rowCount && +end + week > Date.now()) {
+  if (workshop.approved_at && end && renewal.rowCount && +end + week > Date.now()) {
     return { read: true, write: true, download: true, label: 'Renewal grace period', until: new Date(+end + week) };
   }
   if (workshop.revision !== '0' || end) {
@@ -40,7 +51,7 @@ export function billing(config, db, stripeTransport = fetch) {
   }
 
   async function checkout(workshop, email) {
-    if (!config.stripeKey || !workshop.approved_at || workshop.suspended_at) throw new Problem(403, 'Checkout is unavailable.');
+    if (!config.stripeKey || workshop.suspended_at) throw new Problem(403, 'Checkout is unavailable.');
     await db.pool.query(`INSERT INTO billing_customers(workshop_id,checkout_intent,checkout_started_at) VALUES ($1,$2,now())
       ON CONFLICT(workshop_id) DO UPDATE SET checkout_intent=$2,checkout_started_at=now()
       WHERE billing_customers.checkout_intent IS NULL OR billing_customers.checkout_started_at < now()-interval '23 hours'`,
@@ -60,11 +71,15 @@ export function billing(config, db, stripeTransport = fetch) {
       if (subscriptions.has_more || subscriptions.data.some(item => activeStatuses.includes(item.status))) {
         throw new Problem(409, 'This workshop already has a subscription. Use Manage billing.');
       }
+      const firstSubscription = subscriptions.data.length === 0 && !(await client.query(
+        'SELECT 1 FROM subscriptions WHERE workshop_id=$1 LIMIT 1', [workshop.id])).rowCount;
+      const trial = firstSubscription ? { 'subscription_data[trial_period_days]': String(trialDays) } : {};
       const session = await stripe('checkout/sessions', {
         mode: 'subscription', customer: row.stripe_customer, client_reference_id: workshop.id,
+        'payment_method_types[0]': 'card', payment_method_collection: 'always',
         'line_items[0][price]': config.stripePrice, 'line_items[0][quantity]': '1',
         'subscription_data[metadata][workshop_id]': workshop.id,
-        success_url: config.origin + '/portal?checkout=complete', cancel_url: config.origin + '/portal'
+        success_url: config.origin + '/billing?checkout=complete', cancel_url: config.origin + '/billing', ...trial
       }, 'checkout-' + workshop.id + '-' + row.checkout_intent);
       await client.query('UPDATE billing_customers SET checkout_id=$2,checkout_intent=NULL,checkout_started_at=NULL WHERE workshop_id=$1', [workshop.id, session.id]);
       return session.url;
@@ -75,16 +90,28 @@ export function billing(config, db, stripeTransport = fetch) {
     const customer = (await db.pool.query('SELECT stripe_customer FROM billing_customers WHERE workshop_id=$1', [workshop.id])).rows[0];
     if (!config.stripeKey || !customer?.stripe_customer) throw new Problem(404, 'Billing account unavailable.');
     return (await stripe('billing_portal/sessions', {
-      customer: customer.stripe_customer, return_url: config.origin + '/portal'
+      customer: customer.stripe_customer, return_url: config.origin + '/billing'
     })).url;
   }
 
   async function trackSubscription(client, subscription) {
-    const workshop = (await client.query('SELECT workshop_id FROM billing_customers WHERE stripe_customer=$1',
-      [idOf(subscription.customer)])).rows[0]?.workshop_id;
+    const customer = (await client.query('SELECT workshop_id,checkout_id FROM billing_customers WHERE stripe_customer=$1',
+      [idOf(subscription.customer)])).rows[0];
+    const workshop = customer?.workshop_id;
     if (!workshop) return null;
-    await client.query(`INSERT INTO subscriptions(provider_id,workshop_id,status) VALUES ($1,$2,$3)
-      ON CONFLICT(provider_id) DO UPDATE SET status=$3,updated_at=now()`, [subscription.id, workshop, subscription.status]);
+    let trialEnd = null;
+    if (subscription.status === 'trialing' && subscription.metadata?.workshop_id === workshop &&
+      subscription.items?.data?.some(item => priceOf(item) === config.stripePrice) && customer.checkout_id &&
+      Number.isInteger(subscription.trial_start) && Number.isInteger(subscription.trial_end) &&
+      subscription.trial_end > subscription.trial_start) {
+      const checkout = await stripe('checkout/sessions/' + encodeURIComponent(customer.checkout_id));
+      if (checkout.status === 'complete' && checkout.mode === 'subscription' && idOf(checkout.subscription) === subscription.id) {
+        trialEnd = date(Math.min(subscription.trial_end, subscription.trial_start + trialDays * 86400));
+      }
+    }
+    await client.query(`INSERT INTO subscriptions(provider_id,workshop_id,status,trial_ends_at) VALUES ($1,$2,$3,$4)
+      ON CONFLICT(provider_id) DO UPDATE SET status=$3,trial_ends_at=LEAST(subscriptions.trial_ends_at,$4),updated_at=now()
+      WHERE subscriptions.workshop_id=$2`, [subscription.id, workshop, subscription.status, trialEnd]);
     return workshop;
   }
 
@@ -113,18 +140,25 @@ export function billing(config, db, stripeTransport = fetch) {
       await client.query('INSERT INTO stripe_payment_holds(payment_intent,reason) VALUES($1,$2) ON CONFLICT DO NOTHING',
         [paymentIntent, 'charge requires refund or dispute review']);
     }
-    await client.query(`INSERT INTO billing_periods(source,reference,workshop_id,subscription_id,
+    const period = await client.query(`INSERT INTO billing_periods(source,reference,workshop_id,subscription_id,
       starts_at,ends_at,amount_minor,currency,payment_intent,revoked_at)
       VALUES ('stripe',$1,$2,$3,$4,$5,$6,$7,$8,
         CASE WHEN EXISTS (SELECT 1 FROM stripe_payment_holds WHERE payment_intent=$8) THEN now() END)
-      ON CONFLICT (source,reference) DO NOTHING`,
+      ON CONFLICT (source,reference) DO NOTHING RETURNING revoked_at`,
     [invoice.id, workshop, subscriptionID, date(line.period.start), date(line.period.end),
       invoice.amount_paid, invoice.currency.toUpperCase(), paymentIntent]);
+    if (period.rows[0]?.revoked_at === null) {
+      await client.query('UPDATE workshops SET approved_at=now() WHERE id=$1 AND approved_at IS NULL', [workshop]);
+    }
   }
 
   async function applyEvent(client, event) {
     const object = event.data.object;
     if (event.type.startsWith('invoice.')) return trackInvoice(client, object.id);
+    if (event.type === 'checkout.session.completed' && object.mode === 'subscription' && idOf(object.subscription)) {
+      await trackSubscription(client, await stripe('subscriptions/' + encodeURIComponent(idOf(object.subscription))));
+      return;
+    }
     if (event.type.startsWith('customer.subscription.')) {
       await trackSubscription(client, await stripe('subscriptions/' + encodeURIComponent(object.id)));
       return;

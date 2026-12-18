@@ -3,10 +3,11 @@ import { createReadStream } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { pipeline } from 'node:stream/promises';
 import { accounts, normalizeEmail } from './accounts.mjs';
-import { accessFor, billing } from './billing.mjs';
+import { accessFor, activeStatuses, billing } from './billing.mjs';
 import { configuration } from './config.mjs';
 import { database } from './db.mjs';
 import { verifyInvoices } from './invoices.mjs';
+import { operatorRoutes } from './operator-routes.mjs';
 import * as pages from './pages.mjs';
 import { constantEqual, digest, limiter, stripeSignature } from './security.mjs';
 import { calculateQuote, workbenchHTML, workbenchJS } from './ui.mjs';
@@ -14,6 +15,7 @@ import { Problem, readWorkspace, saveWorkspace, scope, validateState } from './w
 
 const config = configuration();
 const db = database(config.database);
+const adminDB = config.operatorDatabase ? database(config.operatorDatabase) : db;
 const identity = accounts(config, db);
 const processor = billing(config, db);
 const allowedIP = limiter(40, 15 * 60 * 1000);
@@ -26,7 +28,7 @@ for (const name of ['portal.css', 'cloud.css', 'cloud.js', 'auth.js', 'workshop-
 assets.set('/assets/workbench.js', workbenchJS);
 assets.set('/favicon.ico', await readFile(new URL('../public/favicon.ico', import.meta.url)));
 
-const eventTypes = new Set(['invoice.paid', 'invoice.payment_failed', 'invoice.payment_action_required',
+const eventTypes = new Set(['checkout.session.completed', 'invoice.paid', 'invoice.payment_failed', 'invoice.payment_action_required',
   'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted',
   'charge.refunded', 'charge.dispute.created']);
 const appCSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; frame-src blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'";
@@ -50,7 +52,13 @@ function send(response, status, value, type = 'text/html; charset=utf-8') {
 const json = (response, status, value) => send(response, status, JSON.stringify(value), 'application/json; charset=utf-8');
 const redirect = (response, location) => { response.writeHead(303, { Location: location }); response.end(); };
 const host = new URL(config.origin).host;
-const installer = () => stat(config.installer).then(file => file.isFile() ? file : null).catch(() => null);
+async function installer() {
+  for (const path of [config.installer, config.legacyInstaller].filter(Boolean)) {
+    const file = await stat(path).catch(() => null);
+    if (file?.isFile()) return { path, size: file.size };
+  }
+  return null;
+}
 
 async function body(request, limit) {
   if (Number(request.headers['content-length']) > limit) { request.resume(); throw new Problem(413, 'Request too large.'); }
@@ -73,11 +81,13 @@ async function fields(request) {
 function csrf(account, supplied) {
   if (!constantEqual(account.csrf, supplied)) throw new Problem(403, 'Reload this page and try again.');
 }
-function checkAccountRate(request, form) {
+function checkAccountRate(request, form, group = 'account') {
   const ip = process.env.TRUST_CADDY_IP === '1' ? request.headers['x-real-ip'] || request.socket.remoteAddress : request.socket.remoteAddress;
   const key = normalizeEmail(form.email).slice(0, 254);
-  if (!allowedIP(ip) || (key && !allowedAccount(key))) throw new Problem(429, 'Too many attempts. Try again later.');
+  if (!allowedIP(group + ':' + ip) || (key && !allowedAccount(group + ':' + key))) throw new Problem(429, 'Too many attempts. Try again later.');
 }
+
+const routeOperator = config.operatorPortal && operatorRoutes(config, adminDB, { send, redirect, fields, csrf, checkAccountRate });
 
 async function linkPage(response, purpose, token, fields = {}, status = 200) {
   const email = await identity.linkRecipient(token, purpose);
@@ -157,7 +167,7 @@ async function workspace(request, response, account) {
   const result = await db.transaction(async client => {
     const workshop = (await client.query('SELECT * FROM workshops WHERE id=$1 AND owner_id=$2 FOR ' +
       (editing ? 'UPDATE' : 'SHARE'), [account.id, account.account_id])).rows[0];
-    const access = await accessFor(client, workshop);
+    const access = await accessFor(client, workshop, config);
     if (!access[editing ? 'write' : 'read']) throw new Problem(403, access.label);
     await scope(client, workshop.id);
     if (!editing) {
@@ -208,9 +218,13 @@ async function route(request, response) {
     return send(response, 200, assets.get(path), types[path.split('.').at(-1)]);
   }
   if (['POST', 'PUT'].includes(method) && request.headers.origin !== config.origin) throw new Problem(403, 'Request origin rejected.');
+  if (path === '/admin' || path.startsWith('/admin/')) {
+    if (!routeOperator) throw new Problem(404, 'This page does not exist.');
+    return routeOperator(request, response, url);
+  }
   if (method === 'GET') {
     if (path === '/') return send(response, 200, pages.landing());
-    if (path === '/login') return send(response, 200, pages.login());
+    if (path === '/login') return (await identity.session(request)) ? redirect(response, '/portal') : send(response, 200, pages.login());
     if (path === '/register') return send(response, 200, pages.register());
     if (path === '/forgot' || path === '/resend') return send(response, 200, pages.requestLink(path));
     if (path === '/verify' || path === '/reset') return linkPage(response, path.slice(1), url.searchParams.get('token'));
@@ -221,7 +235,7 @@ async function route(request, response) {
   const account = await identity.session(request);
   if (!account) {
     if (path.startsWith('/api/')) throw new Problem(401, 'Sign in again to access the workspace.');
-    if (['/portal', '/app', '/download', '/billing/checkout', '/billing/portal', '/terms', '/logout'].includes(path)) {
+    if (['/portal', '/app', '/download', '/billing', '/billing/checkout', '/billing/portal', '/terms', '/logout'].includes(path)) {
       return redirect(response, '/login');
     }
     throw new Problem(404, 'This page does not exist.');
@@ -246,29 +260,39 @@ async function route(request, response) {
     return workspace(request, response, account);
   }
   if (method === 'GET' && path === '/portal') {
-    const access = await accessFor(db.pool, account);
-    const billingState = (await db.pool.query(`SELECT stripe_customer,
-      EXISTS(SELECT 1 FROM subscriptions WHERE workshop_id=$1 AND status IN ('active','trialing','past_due','unpaid','paused','incomplete')) AS active
-      FROM billing_customers WHERE workshop_id=$1`, [account.id])).rows[0];
+    if (account.current_terms && url.searchParams.get('checkout') === 'complete') {
+      return redirect(response, '/billing?checkout=complete');
+    }
+    const access = await accessFor(db.pool, account, config);
     return send(response, 200, pages.portal(config, account, access, {
-      stripeCustomer: billingState?.stripe_customer, activeStripe: billingState?.active,
-      installerReady: access.download && Boolean(await installer()), returned: url.searchParams.has('checkout')
+      installerReady: access.download && Boolean(await installer())
     }));
   }
   if (!account.current_terms) return redirect(response, '/portal');
+  if (method === 'GET' && path === '/billing') {
+    const access = await accessFor(db.pool, account, config);
+    const billingState = (await db.pool.query(`SELECT
+      (SELECT stripe_customer FROM billing_customers WHERE workshop_id=$1) AS stripe_customer,
+      EXISTS(SELECT 1 FROM subscriptions WHERE workshop_id=$1 AND status=ANY($2::text[])) AS active,
+      EXISTS(SELECT 1 FROM subscriptions WHERE workshop_id=$1) AS has_subscribed`, [account.id, activeStatuses])).rows[0];
+    return send(response, 200, pages.billing(config, account, access, {
+      stripeCustomer: billingState.stripe_customer, activeStripe: billingState.active, hasSubscribed: billingState.has_subscribed,
+      returned: url.searchParams.get('checkout') === 'complete'
+    }));
+  }
   if (method === 'GET' && path === '/app') {
-    const access = await accessFor(db.pool, account);
+    const access = await accessFor(db.pool, account, config);
     if (!access.read) return redirect(response, '/portal');
     headers(response, appCSP);
     return send(response, 200, workbenchHTML);
   }
   if (method === 'GET' && path === '/download') {
-    if (!(await accessFor(db.pool, account)).download) throw new Problem(403, 'A paid subscription is required.');
+    if (!(await accessFor(db.pool, account, config)).download) throw new Problem(403, 'An active trial or subscription is required.');
     const file = await installer();
     if (!file) throw new Problem(404, 'The Windows installer is not published yet.');
     response.writeHead(200, { 'Content-Type': 'application/octet-stream', 'Content-Length': file.size,
-      'Content-Disposition': 'attachment; filename="Lumen Quote Setup.exe"' });
-    await pipeline(createReadStream(config.installer), response);
+      'Content-Disposition': 'attachment; filename="Ida Lume Setup.exe"' });
+    await pipeline(createReadStream(file.path), response);
     return;
   }
   if (method === 'POST' && ['/billing/checkout', '/billing/portal'].includes(path)) {
@@ -291,12 +315,12 @@ const server = createServer((request, response) => {
     const message = error instanceof Problem ? error.message :
       status === 409 ? 'A record or document number is already in use.' : 'The service could not complete the request.';
     if (request.url.startsWith('/api/') || request.url.startsWith('/webhooks/')) return json(response, status, { error: message });
-    return send(response, status, pages.message('Lumen Quote', message, '/portal', 'Return to account'));
+    return send(response, status, pages.message('Ida Lume', message, '/portal', 'Return to account'));
   });
 });
 server.requestTimeout = 30000;
 server.headersTimeout = 10000;
-server.listen(config.port, config.bind, () => console.log('Lumen Quote listening at', config.origin));
+server.listen(config.port, config.bind, () => console.log('Ida Lume listening at', config.origin));
 let working = false;
 const events = setInterval(async () => {
   if (working) return;
@@ -308,9 +332,14 @@ const events = setInterval(async () => {
 const cleanup = setInterval(() => {
   db.pool.query(`DELETE FROM sessions WHERE expires_at<=now();
     DELETE FROM account_tokens WHERE expires_at<=now();`).catch(error => console.error('Session cleanup failed', error.code || error.name));
+  if (routeOperator) adminDB.pool.query(`DELETE FROM operator_sessions WHERE expires_at<=now();
+    DELETE FROM operator_setup_tokens WHERE expires_at<=now();`).catch(error => console.error('Admin session cleanup failed', error.code || error.name));
 }, 3600000);
 for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
   clearInterval(events);
   clearInterval(cleanup);
-  server.close(() => void db.pool.end());
+  server.close(() => {
+    void db.pool.end();
+    if (adminDB !== db) void adminDB.pool.end();
+  });
 });

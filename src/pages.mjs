@@ -1,22 +1,23 @@
 import { escape as e } from './security.mjs';
+import { trialDays } from './billing.mjs';
 
 function document(title, body, auth = false) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#13272a"><title>${e(title)} · Lumen Quote</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/portal.css">${auth ? '<script src="/assets/auth.js" defer></script>' : ''}</head><body>${body}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#13272a"><title>${e(title)} · Ida Lume</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/portal.css">${auth ? '<script src="/assets/auth.js" defer></script>' : ''}</head><body>${body}</body></html>`;
 }
 
-const brand = '<a href="/" class="brand"><span class="brand-mark" aria-hidden="true">LQ</span> Lumen Quote</a>';
+const brand = '<a href="/" class="brand"><span class="brand-mark" aria-hidden="true">IL</span> Ida Lume</a>';
 const nav = link => `<header><div class="nav">${brand}${link}</div></header>`;
 const signInLink = '<a href="/login" class="nav-link">Sign in</a>';
 const signupLink = '<a href="/register" class="nav-link">Create account</a>';
 
-export function page(title, body) {
-  return document(title, `${nav('')}<main class="portal-panel"><h1>${e(title)}</h1>${body}</main>`);
+export function page(title, body, { wide = false } = {}) {
+  return document(title, `${nav('')}<main class="portal-panel${wide ? ' operator-panel' : ''}"><h1>${e(title)}</h1>${body}</main>`);
 }
 
 function authPage(title, intro, body, link = signInLink, error = '') {
   const alert = error ? `<p class="form-error" role="alert">${e(error)}</p>` : '';
   return document(title, `${nav(link)}<main class="auth-layout">
-    <aside class="product" aria-label="About Lumen Quote">
+    <aside class="product" aria-label="About Ida Lume">
       <div class="product-intro"><p class="product-label">For laser cutting workshops</p>
         <h2>From drawing to invoice.</h2>
         <p>Price work using your material, machine and labour costs. Keep quotes, jobs and invoices together as each order moves through your shop.</p>
@@ -50,15 +51,15 @@ export const landing = () => authPage('Quoting for laser workshops',
   'Build a quote from your drawings, track the job, and send the invoice from one workshop workspace.',
   '<div class="actions"><a class="button" href="/register">Create an account</a></div>');
 export const register = ({ email = '', error = '' } = {}) => authPage('Set up your workshop',
-  'Start with your email. We’ll send you a link to finish setting up your workspace.',
+  'Enter your email to get a setup link. The link takes you to the page where you name your workshop and choose a password.',
   form('/register', emailInput(email), 'Continue with email') +
   '<p class="auth-note">Already have a workshop? <a href="/login">Sign in</a></p>', signInLink, error);
 export const login = ({ email = '', error = '' } = {}) => authPage('Sign in to your workshop',
   'Pick up your quotes, jobs and invoices where you left off.',
   form('/login', emailInput(email, 'username') + passwordInput(true) +
   '<a class="reset-link" href="/forgot">Forgot your password?</a>', 'Sign in') +
-  '<p class="auth-note">New to Lumen Quote? <a href="/register">Create an account</a></p>' +
-  '<p class="auth-note"><a href="/resend">Resend setup link</a></p>', signupLink, error);
+  '<p class="auth-note">New to Ida Lume? <a href="/register">Create an account</a></p>' +
+  '<p class="auth-note">Still setting up your workshop? <a href="/resend">Send a new setup link</a></p>', signupLink, error);
 
 export function requestLink(path, { email = '', error = '' } = {}) {
   const reset = path === '/forgot';
@@ -89,7 +90,7 @@ export function consumeLink(config, purpose, token, email, { workshop = '', erro
       { value: workshop, extra: 'maxlength="120"' })) + passwordInput() +
     (reset ? '' : `<label class="check"><input type="checkbox" required name="terms" value="yes"> <span>I accept the ${terms(config)}.</span></label>`);
   return authPage(reset ? 'Choose a new password' : 'Create your workshop',
-    reset ? 'Set a new password for your Lumen Quote account.' : 'Name your workshop and choose the password you’ll use to sign in.',
+    reset ? 'Set a new password for your Ida Lume account.' : 'Name your workshop and choose the password you’ll use to sign in.',
     form('/' + purpose, fields, reset ? 'Save password' : 'Create workshop'), signInLink, error);
 }
 
@@ -101,24 +102,44 @@ export function expiredLink(purpose) {
 
 export const message = (title, detail, href = '/login', label = 'Sign in') =>
   page(title, `<p>${e(detail)}</p><p><a href="${href}">${label}</a></p>`);
-export function portal(config, account, access, options) {
-  const csrf = hidden('csrf', account.csrf);
+function accessStatus(access) {
   const date = access.until ? new Date(access.until).toISOString().slice(0, 10) : '';
-  const status = `<p class="state">${e(access.label)}${date ? ' · Access through ' + date + ' UTC' : ''}</p>`;
-  const checkout = config.stripeKey && !options.activeStripe && account.approved_at && !account.suspended_at
-    ? form('/billing/checkout', csrf, 'Subscribe monthly') : '';
-  const manage = config.stripeKey && options.stripeCustomer
-    ? form('/billing/portal', csrf, 'Manage billing') : '';
-  const pending = options.returned ? '<p>Payment confirmation can take a moment. <a href="/portal?checkout=complete">Refresh status</a>.</p>' : '';
-  const manual = config.manual && account.approved_at && !account.suspended_at
-    ? `<p>For bank-transfer billing, contact support and include workshop reference <code>${e(account.id)}</code>.</p>` : '';
+  return `<p class="state">${e(access.label)}${date ? ' · Access through ' + date + ' UTC' : ''}</p>`;
+}
+
+export function portal(config, account, access, { installerReady }) {
+  const csrf = hidden('csrf', account.csrf);
   const download = access.download
-    ? options.installerReady ? '<a class="button" href="/download">Download for Windows</a>' : '<p>The Windows installer is being prepared.</p>'
+    ? installerReady ? '<a class="button" href="/download">Download for Windows</a>' : '<p>The Windows installer is being prepared.</p>'
     : '';
   const entry = access.read ? '<a class="button secondary" href="/app">Open workspace</a>' : '';
+  const paymentLink = '<a class="button secondary" href="/billing">Billing and payments</a>';
   const accept = form('/terms', csrf + `<label class="check"><input type="checkbox" name="terms" required value="yes"> I accept the updated <span>${terms(config)}</span>.</label>`, 'Accept updated terms');
   return page(account.name,
-    `<p class="account">${e(account.email)}</p>${status}${account.current_terms
-      ? pending + '<div class="actions">' + download + entry + checkout + manage + '</div>' + manual : accept}` +
+    `<p class="account">${e(account.email)}</p>${accessStatus(access)}${account.current_terms
+      ? '<div class="actions">' + download + entry + paymentLink + '</div>' : accept}` +
     form('/logout', csrf, 'Sign out'));
+}
+
+export function billing(config, account, access, { stripeCustomer, activeStripe, hasSubscribed, returned }) {
+  const csrf = hidden('csrf', account.csrf);
+  const canCheckout = config.stripeKey && !account.suspended_at && !activeStripe;
+  const offer = canCheckout && !hasSubscribed
+    ? `<p>Try Ida Lume free for ${trialDays} days. Add a card in Stripe Checkout. Your monthly subscription starts when the trial ends unless you cancel first.</p>` : '';
+  const checkout = canCheckout
+    ? form('/billing/checkout', csrf, hasSubscribed ? 'Subscribe monthly' : `Start ${trialDays}-day free trial`) : '';
+  const manage = config.stripeKey && stripeCustomer
+    ? form('/billing/portal', csrf, 'Manage billing') : '';
+  const testMode = (checkout || manage) && /^(sk|rk)_test_/.test(config.stripeKey)
+    ? '<p>Stripe test mode uses test cards and simulates payments.</p>' : '';
+  const confirmation = returned && config.stripeKey && !access.write && !account.suspended_at
+    ? '<p>Stripe confirmation can take a moment. <a href="/billing?checkout=complete">Refresh status</a>.</p>' : '';
+  const manual = config.manual && account.approved_at && !account.suspended_at
+    ? `<p>For bank-transfer billing, contact support and include workshop reference <code>${e(account.id)}</code>. Access updates after your transfer is confirmed.</p>` : '';
+  const unavailable = !account.suspended_at && !config.stripeKey && !config.manual
+    ? '<p>Payment options are unavailable. Contact support for help with your subscription.</p>' : '';
+  const status = offer && !access.read ? { label: 'Free trial available' } : access;
+  return page('Billing and payments',
+    `<p class="account">${e(account.name)}</p>${accessStatus(status)}${offer}${testMode}${confirmation}` +
+    `<div class="actions">${checkout}${manage}</div>${manual}${unavailable}<p><a href="/portal">Back to account</a></p>`);
 }

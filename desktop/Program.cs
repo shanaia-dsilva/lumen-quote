@@ -1,4 +1,4 @@
-// Lumen Quote desktop app (formerly CO2 Cultist)
+// Ida Lume desktop app (formerly CO2 Cultist)
 // Copyright (c) 2026 IDA. All rights reserved.
 //
 // A Windows host for the SaaS workspace using Microsoft Edge WebView2.
@@ -18,9 +18,9 @@ using System.Windows.Forms;
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-[assembly: AssemblyTitle("Lumen Quote")]
+[assembly: AssemblyTitle("Ida Lume")]
 [assembly: AssemblyDescription("CO2 laser quoting, jobs and invoicing")]
-[assembly: AssemblyProduct("Lumen Quote")]
+[assembly: AssemblyProduct("Ida Lume")]
 [assembly: AssemblyCompany("IDA")]
 [assembly: AssemblyCopyright("© 2026 IDA. All rights reserved.")]
 [assembly: AssemblyVersion(LumenRelease.Version)]
@@ -28,7 +28,7 @@ using Microsoft.Web.WebView2.WinForms;
 
 static class Program
 {
-    public const string AppName = "Lumen Quote";
+    public const string AppName = "Ida Lume";
     public static readonly Uri Service = new Uri(LumenRelease.Origin);
     public static bool IsService(string value)
     {
@@ -141,14 +141,14 @@ class MainForm : Form
         catch (WebView2RuntimeNotFoundException)
         {
             if (MessageBox.Show(this,
-                    "Lumen Quote needs the Microsoft Edge WebView2 Runtime, which is missing on this computer.\n\nOpen the Microsoft download page now?",
+                    "Ida Lume needs the Microsoft Edge WebView2 Runtime, which is missing on this computer.\n\nOpen the Microsoft download page now?",
                     Program.AppName, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
                 Program.OpenExternal("https://developer.microsoft.com/microsoft-edge/webview2/");
             flushed = true; Close(); return;
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, "Lumen Quote could not start:\n\n" + ex.Message, Program.AppName,
+            MessageBox.Show(this, "Ida Lume could not start:\n\n" + ex.Message, Program.AppName,
                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             flushed = true; Close(); return;
         }
@@ -204,7 +204,7 @@ class MainForm : Form
                 {
                     dlg.FileName = name;
                     dlg.Filter = ext == "xlsx" ? "Excel workbook (*.xlsx)|*.xlsx"
-                               : ext == "json" ? "Lumen Quote backup (*.json)|*.json"
+                               : ext == "json" ? "Ida Lume backup (*.json)|*.json"
                                : ext == "" ? "All files (*.*)|*.*"
                                : ext.ToUpperInvariant() + " file (*." + ext + ")|*." + ext + "|All files (*.*)|*.*";
                     dlg.OverwritePrompt = true;
@@ -248,7 +248,7 @@ class MainForm : Form
         if (msg == "bkdir-pick")
         {
             string d;
-            if (PickDir("Choose the folder where Lumen Quote backups are saved. A USB drive or a cloud-synced folder (OneDrive, Dropbox) keeps them safe if this computer fails.", BackupDir(), out d)) WriteDir(backupDirFile, d);
+            if (PickDir("Choose the folder where Ida Lume backups are saved. A USB drive or a cloud-synced folder (OneDrive, Dropbox) keeps them safe if this computer fails.", BackupDir(), out d)) WriteDir(backupDirFile, d);
             cw.PostWebMessageAsString("bkdir|" + BackupDir()); return;
         }
         if (msg == "bkdir-reset") { WriteDir(backupDirFile, null); cw.PostWebMessageAsString("bkdir|" + BackupDir()); return; }
@@ -347,7 +347,7 @@ class MainForm : Form
     {
         var dir = BackupDir();
         Directory.CreateDirectory(dir);
-        var stem = (auto ? "Lumen Quote auto-backup " : "Lumen Quote backup ") + DateTime.Now.ToString("yyyy-MM-dd HHmm");
+        var stem = (auto ? "Lumen Quote auto-backup " : "Ida Lume backup ") + DateTime.Now.ToString("yyyy-MM-dd HHmm");
         var path = Path.Combine(dir, stem + ".json");
         for (int i = 2; File.Exists(path); i++) path = Path.Combine(dir, stem + " (" + i + ").json");
         File.WriteAllText(path, json, new System.Text.UTF8Encoding(false));
@@ -428,14 +428,14 @@ class MainForm : Form
             var state = ask ? await Script("typeof closeState==='function'?closeState():''") : null;
             if (state == "\"job\"" && ask)
             {
-                MessageBox.Show(this, "Accept or cancel the job before closing Lumen Quote.", Program.AppName,
+                MessageBox.Show(this, "Accept or cancel the job before closing Ida Lume.", Program.AppName,
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 flushed = false;
                 return;
             }
             if (state == "\"settings\"")
             {
-                var r = MessageBox.Show(this, "Close Lumen Quote?\n\nYou have settings changes that are not saved. Save them before closing?",
+                var r = MessageBox.Show(this, "Close Ida Lume?\n\nYou have settings changes that are not saved. Save them before closing?",
                     Program.AppName, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning);
                 if (r == DialogResult.Cancel) { flushed = false; return; }
                 if (r == DialogResult.Yes) await Script("settingsCommit()");
@@ -443,8 +443,8 @@ class MainForm : Form
             else if (ask)
             {
                 var text = state == "\"preview\""
-                    ? "Close Lumen Quote?\n\nThe document in the print preview has not been printed or saved as a PDF, and will be closed.\n\nLumen Quote will try to finish saving your changes."
-                    : "Close Lumen Quote?\n\nLumen Quote will try to finish saving your changes.";
+                    ? "Close Ida Lume?\n\nThe document in the print preview has not been printed or saved as a PDF, and will be closed.\n\nIda Lume will try to finish saving your changes."
+                    : "Close Ida Lume?\n\nIda Lume will try to finish saving your changes.";
                 if (MessageBox.Show(this, text, Program.AppName, MessageBoxButtons.OKCancel,
                         state == "\"preview\"" ? MessageBoxIcon.Warning : MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.OK)
                 { flushed = false; return; }

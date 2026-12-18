@@ -1,8 +1,8 @@
-// Lumen Quote installer
+// Ida Lume installer
 // Copyright (c) 2026 IDA. All rights reserved.
 //
-// One file that carries "Lumen Quote.exe" inside it. Installs for the current Windows user only
-// (no administrator rights): %LOCALAPPDATA%\Programs\Lumen Quote, Start menu and desktop shortcuts,
+// One file that carries the Ida Lume desktop app. Installs for the current Windows user only
+// (no administrator rights), with Start menu and desktop shortcuts,
 // and an entry in Settings > Apps so it can be uninstalled. Run again to update.
 // Saved quotes live in %LOCALAPPDATA%\CO2 Cultist and are never touched by install, update or uninstall.
 // The installed copy of this file is "Uninstall.exe"; it uninstalls when run with /uninstall.
@@ -14,8 +14,8 @@ using System.Reflection;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyTitle("Lumen Quote Setup")]
-[assembly: AssemblyProduct("Lumen Quote")]
+[assembly: AssemblyTitle("Ida Lume Setup")]
+[assembly: AssemblyProduct("Ida Lume")]
 [assembly: AssemblyCompany("IDA")]
 [assembly: AssemblyCopyright("© 2026 IDA. All rights reserved.")]
 [assembly: AssemblyVersion("1.0.0.0")]
@@ -23,13 +23,15 @@ using Microsoft.Win32;
 
 static class Setup
 {
-    const string App = "Lumen Quote SaaS";
+    const string App = "Ida Lume";
+    // Keep the install and executable names stable for in-place upgrades.
+    const string InstalledName = "Lumen Quote SaaS";
     const string Version = LumenRelease.Version;
     const string Publisher = "IDA";
     const string UninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\LumenQuoteSaaS";
 
-    static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", App);
-    static readonly string Exe = Path.Combine(Dir, App + ".exe");
+    static readonly string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", InstalledName);
+    static readonly string Exe = Path.Combine(Dir, InstalledName + ".exe");
     static readonly string Uninstaller = Path.Combine(Dir, "Uninstall.exe");
     static readonly string StartLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Programs), App + ".lnk");
     static readonly string DesktopLink = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), App + ".lnk");
@@ -113,7 +115,7 @@ static class Setup
     // The program file cannot be replaced or removed while it is open.
     static bool CloseRunning(bool quiet)
     {
-        while (Process.GetProcessesByName(App).Length > 0)
+        while (Process.GetProcessesByName(InstalledName).Length > 0)
         {
             if (quiet) return false;
             if (MessageBox.Show(App + " is open. Close it, then press Retry.", App + " Setup",
@@ -132,5 +134,12 @@ static class Setup
         t.InvokeMember("IconLocation", BindingFlags.SetProperty, null, lnk, new object[] { Exe + ",0" });
         t.InvokeMember("Description", BindingFlags.SetProperty, null, lnk, new object[] { "CO2 laser quoting, jobs and invoicing" });
         t.InvokeMember("Save", BindingFlags.InvokeMethod, null, lnk, null);
+        var oldPath = Path.Combine(Path.GetDirectoryName(path), InstalledName + ".lnk");
+        if (File.Exists(oldPath))
+        {
+            var oldLink = shell.GetType().InvokeMember("CreateShortcut", BindingFlags.InvokeMethod, null, shell, new object[] { oldPath });
+            var oldTarget = oldLink.GetType().InvokeMember("TargetPath", BindingFlags.GetProperty, null, oldLink, null) as string;
+            if (string.Equals(oldTarget, Exe, StringComparison.OrdinalIgnoreCase)) File.Delete(oldPath);
+        }
     }
 }
