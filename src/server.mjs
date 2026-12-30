@@ -3,7 +3,7 @@ import { createReadStream } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { pipeline } from 'node:stream/promises';
 import { accounts, normalizeEmail } from './accounts.mjs';
-import { accessFor, activeStatuses, billing } from './billing.mjs';
+import { accessFor, billing, checkoutReturnPath, subscriptionPath } from './billing.mjs';
 import { configuration } from './config.mjs';
 import { database } from './db.mjs';
 import { verifyInvoices } from './invoices.mjs';
@@ -102,7 +102,7 @@ async function submitAccountForm(request, response, path) {
     checkAccountRate(request, isLink ? {} : form);
     if (path === '/login') {
       response.setHeader('Set-Cookie', await identity.login(form));
-      return redirect(response, '/portal');
+      return redirect(response, form.next === 'app' ? '/app' : '/portal');
     }
     if (isLink) {
       const sessionCookie = await identity.consume(form, path.slice(1));
@@ -124,7 +124,7 @@ async function submitAccountForm(request, response, path) {
       if (error.status === 410) return send(response, 410, pages.expiredLink(path.slice(1)));
       return linkPage(response, path.slice(1), form.token, values, error.status);
     }
-    const screen = path === '/login' ? pages.login(values) : path === '/register' ? pages.register(values) : pages.requestLink(path, values);
+    const screen = path === '/login' ? pages.login({ ...values, openApp: form.next === 'app' }) : path === '/register' ? pages.register(values) : pages.requestLink(path, values);
     return send(response, error.status, screen);
   }
 }
@@ -224,7 +224,10 @@ async function route(request, response) {
   }
   if (method === 'GET') {
     if (path === '/') return send(response, 200, pages.landing());
-    if (path === '/login') return (await identity.session(request)) ? redirect(response, '/portal') : send(response, 200, pages.login());
+    if (path === '/login') {
+      const openApp = url.searchParams.get('next') === 'app';
+      return (await identity.session(request)) ? redirect(response, openApp ? '/app' : '/portal') : send(response, 200, pages.login({ openApp }));
+    }
     if (path === '/register') return send(response, 200, pages.register());
     if (path === '/forgot' || path === '/resend') return send(response, 200, pages.requestLink(path));
     if (path === '/verify' || path === '/reset') return linkPage(response, path.slice(1), url.searchParams.get('token'));
@@ -235,7 +238,8 @@ async function route(request, response) {
   const account = await identity.session(request);
   if (!account) {
     if (path.startsWith('/api/')) throw new Problem(401, 'Sign in again to access the workspace.');
-    if (['/portal', '/app', '/download', '/billing', '/billing/checkout', '/billing/portal', '/terms', '/logout'].includes(path)) {
+    if (path === '/app') return redirect(response, '/login?next=app');
+    if (['/portal', '/preview', '/download', '/billing', '/billing/checkout', '/billing/portal', '/billing/cancel', '/terms', '/logout'].includes(path)) {
       return redirect(response, '/login');
     }
     throw new Problem(404, 'This page does not exist.');
@@ -259,30 +263,25 @@ async function route(request, response) {
     if (!account.current_terms) throw new Problem(403, 'Accept the updated terms in the account portal.');
     return workspace(request, response, account);
   }
+  const checkoutReturned = method === 'GET' && url.searchParams.get('checkout') === 'complete';
+  if (checkoutReturned && account.current_terms && ['/billing', '/preview'].includes(path)) {
+    return redirect(response, checkoutReturnPath);
+  }
   if (method === 'GET' && path === '/portal') {
-    if (account.current_terms && url.searchParams.get('checkout') === 'complete') {
-      return redirect(response, '/billing?checkout=complete');
-    }
     const access = await accessFor(db.pool, account, config);
+    if (checkoutReturned && account.current_terms && config.stripeKey && !account.suspended_at) {
+      return access.write ? redirect(response, '/portal') : send(response, 200, pages.checkoutPending());
+    }
+    const billingState = account.current_terms && config.stripeKey ? await processor.portalState(account) : {};
     return send(response, 200, pages.portal(config, account, access, {
-      installerReady: access.download && Boolean(await installer())
+      ...billingState, desktop: url.searchParams.get('desktop') === '1', installerReady: access.download && Boolean(await installer())
     }));
   }
   if (!account.current_terms) return redirect(response, '/portal');
-  if (method === 'GET' && path === '/billing') {
+  if (method === 'GET' && path === '/billing') return redirect(response, subscriptionPath);
+  if (method === 'GET' && ['/app', '/preview'].includes(path)) {
     const access = await accessFor(db.pool, account, config);
-    const billingState = (await db.pool.query(`SELECT
-      (SELECT stripe_customer FROM billing_customers WHERE workshop_id=$1) AS stripe_customer,
-      EXISTS(SELECT 1 FROM subscriptions WHERE workshop_id=$1 AND status=ANY($2::text[])) AS active,
-      EXISTS(SELECT 1 FROM subscriptions WHERE workshop_id=$1) AS has_subscribed`, [account.id, activeStatuses])).rows[0];
-    return send(response, 200, pages.billing(config, account, access, {
-      stripeCustomer: billingState.stripe_customer, activeStripe: billingState.active, hasSubscribed: billingState.has_subscribed,
-      returned: url.searchParams.get('checkout') === 'complete'
-    }));
-  }
-  if (method === 'GET' && path === '/app') {
-    const access = await accessFor(db.pool, account, config);
-    if (!access.read) return redirect(response, '/portal');
+    if (!access.read) return redirect(response, path === '/app' ? '/portal?desktop=1' : '/portal');
     headers(response, appCSP);
     return send(response, 200, workbenchHTML);
   }
@@ -295,11 +294,11 @@ async function route(request, response) {
     await pipeline(createReadStream(file.path), response);
     return;
   }
-  if (method === 'POST' && ['/billing/checkout', '/billing/portal'].includes(path)) {
+  if (method === 'POST' && ['/billing/checkout', '/billing/portal', '/billing/cancel'].includes(path)) {
     const form = await fields(request);
     csrf(account, form.csrf);
     if (!allowedCheckout(account.id)) throw new Problem(429, 'Try again in a minute.');
-    const target = path === '/billing/checkout' ? await processor.checkout(account, account.email) : await processor.portal(account);
+    const target = path === '/billing/checkout' ? await processor.checkout(account, account.email) : await processor.portal(account, path === '/billing/cancel');
     const destination = new URL(target);
     if (destination.protocol !== 'https:' || !['checkout.stripe.com', 'billing.stripe.com'].includes(destination.hostname)) throw new Problem(502, 'Billing returned an unexpected address.');
     return redirect(response, destination.href);

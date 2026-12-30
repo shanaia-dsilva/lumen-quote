@@ -2,7 +2,7 @@ export const recordKinds = ['customers', 'mats', 'quotes', 'jobs', 'invoices', '
 const recordID = /^[\w.-]{1,96}$/;
 const object = value => value && typeof value === 'object' && !Array.isArray(value);
 const documents = new Set(['quotes', 'jobs', 'invoices']);
-const validViews = new Set(['quote', 'quotes', 'jobs', 'invoices', 'customers', 'materials', 'settings']);
+const validViews = new Set(['home', 'quote', 'quotes', 'jobs', 'invoices', 'customers', 'materials', 'settings']);
 export class Problem extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }

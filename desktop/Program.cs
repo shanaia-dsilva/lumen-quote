@@ -38,7 +38,9 @@ static class Program
     }
     public static bool IsWorkbench(string value)
     {
-        return IsService(value) && new Uri(value).AbsolutePath == "/app";
+        if (!IsService(value)) return false;
+        var path = new Uri(value).AbsolutePath;
+        return path == "/app" || path == "/preview";
     }
     public static readonly string Root = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Lumen Quote SaaS");

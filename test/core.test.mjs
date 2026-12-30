@@ -49,7 +49,8 @@ test('email capture is limited to loopback and Resend takes precedence', () => {
 test('workbench rebrands legacy markup without changing its layout and the script compiles', async () => {
   const legacy = await readFile(new URL('../public/original.html', import.meta.url), 'utf8');
   const originalMarkup = legacy.split('<script>')[0];
-  assert.ok(workbenchHTML.startsWith(originalMarkup.replaceAll('Lumen Quote', 'Ida Lume').replace('<b>LQ</b></div>', '<b>IL</b></div>')));
+  assert.ok(workbenchHTML.startsWith(originalMarkup.replaceAll('Lumen Quote, part of IDA', 'Ida Lume')
+    .replaceAll('Lumen Quote', 'Ida Lume').replace('<b>LQ</b><i', '<b>LUME</b><i')));
   assert.match(workbenchHTML, /<title>Ida Lume<\/title>/);
   assert.ok(!workbenchJS.includes('LIC_DEMO'));
   assert.doesNotThrow(() => new Function(workbenchJS));
@@ -57,6 +58,7 @@ test('workbench rebrands legacy markup without changing its layout and the scrip
 
 test('hosted job folders use workshop-scoped browser handles', () => {
   assert.ok(workbenchJS.includes("indexedDB.open('lumen-quote-folders:'+window.lumenCloud.initial.workshopId"));
+  assert.ok(workbenchJS.includes("indexedDB.open('lumen-quote-drawings:'+window.lumenCloud.initial.workshopId"));
   assert.ok(!workbenchJS.includes("webHost.postMessage('fs|"));
 });
 
@@ -76,6 +78,7 @@ test('shared calculator keeps the same quote pricing formula', () => {
 
 test('workspace validation rejects unsafe image attributes, duplicate document IDs, and bad totals', () => {
   assert.ok(validateState(state()));
+  assert.ok(validateState({ ...state(), view: 'home' }));
   const image = state();
   image.set.biz.logo = 'data:image/png;base64,a" onload="anything';
   assert.throws(() => validateState(image), { status: 422 });

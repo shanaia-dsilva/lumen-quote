@@ -132,6 +132,61 @@ button:hover, .button:hover { background: #163533 }
 .account { color: var(--muted) }
 code { overflow-wrap: anywhere }
 
+.customer-account { width: min(1072px, calc(100% - 64px)); margin: clamp(34px, 7vh, 82px) auto 48px }
+.account-heading { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 28px; margin-bottom: 25px }
+.account-heading h1 { margin: 0; font-size: clamp(2.35rem, 5vw, 3.65rem); letter-spacing: -.059em }
+.account-identity { display: grid; text-align: right; min-width: 0; overflow-wrap: anywhere }
+.account-identity strong { font-size: .96rem }
+.account-identity span { color: var(--muted); font-size: .85rem }
+.nav form:has(.account-signout) { margin: 0 }
+.account-signout { background: transparent; color: var(--brand); border-color: var(--border); min-height: 38px; padding: 6px 13px; font-size: .86rem }
+.account-signout:hover { background: #e8ede7 }
+.account-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; align-items: stretch }
+.account-download, .account-subscription { border-radius: 18px; overflow: hidden; padding: clamp(25px, 3.25vw, 39px) }
+.account-download {
+  display: flex;
+  min-height: 328px;
+  align-items: flex-end;
+  color: #fff;
+  background:
+    linear-gradient(90deg, #102424fa 0%, #102424ec 34%, #1024245e 100%),
+    #182e2d url('/assets/workshop-laser.jpg') 67% center / cover no-repeat;
+}
+.download-copy { width: 100% }
+.account-platform { margin: 0 0 14px; color: #ffcf95; font-size: .8rem; font-weight: 680 }
+.account-download h2 { font-size: clamp(2.1rem, 4vw, 3.15rem); line-height: .98; letter-spacing: -.057em; margin: 0 0 15px; max-width: 12ch }
+.account-download h2 + p { color: #e4ece7; font-size: .94rem; margin: 0; max-width: 31ch }
+.download-action { margin-top: 23px }
+.account-download-button { background: #ffc483; color: #271a0d; gap: 12px; min-height: 46px }
+.account-download-button:hover { background: #ffd4a8 }
+.account-download-note { margin: 0; color: #eff3ee; border: 1px solid #ffffff51; border-radius: 8px; padding: 9px 13px; background: #10242486; width: fit-content; font-size: .86rem }
+.account-subscription { background: #fff; border: 1px solid #dae2db; box-shadow: 0 6px 22px #192e3009 }
+.subscription-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; justify-content: space-between }
+.account-subscription h2 { margin: 0; font-size: 1.58rem; letter-spacing: -.047em; line-height: 1.1 }
+.account-sandbox { color: #586762; background: #f1f4ef; padding: 3px 8px; border-radius: 99px; font-size: .7rem; font-weight: 660 }
+.subscription-state { display: grid; gap: 4px; margin: 20px 0 14px; padding: 12px 14px; background: #edf3ee; border-radius: 9px; color: #233f35; font-size: .9rem }
+.subscription-state span { color: #435e52; font-size: .82rem }
+.account-subscription p, .account-transfer { color: var(--muted); font-size: .87rem; margin: 0 0 14px }
+.subscription-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 11px }
+.subscription-actions form { margin: 0 }
+.subscription-actions button { font-size: .86rem; min-height: 42px; padding: 8px 12px }
+.subscription-actions .account-cancel { color: #8b342a; background: transparent; text-decoration: underline; text-underline-offset: 3px }
+.subscription-actions .account-cancel:hover { background: #fff3ef }
+.account-transfer { margin: 11px 0 0 }
+.account-transfer summary { cursor: pointer; padding-block: 5px; font-weight: 610 }
+.account-transfer p { margin: 4px 0 0 }
+.account-preview-links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 17px; font-size: .83rem }
+.account-preview-links a { color: var(--muted) }
+.account-terms { max-width: 620px }
+
+@media (max-width: 760px) {
+  .customer-account { width: calc(100% - 34px); margin-top: 32px }
+  .account-heading { align-items: flex-start; flex-direction: column; margin-bottom: 18px }
+  .account-identity { text-align: left }
+  .account-grid { grid-template-columns: minmax(0, 1fr); gap: 14px }
+  .account-download { min-height: 278px; background-position: center, 69% center }
+}
+
 @media (max-width: 760px) {
   header { padding: 12px 17px }
   .auth-layout { width: calc(100% - 30px); grid-template-columns: minmax(0, 1fr); margin: 18px auto 30px; min-height: 0; border-radius: 17px }

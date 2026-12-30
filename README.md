@@ -1,6 +1,6 @@
 # Ida Lume SaaS
 
-This folder is the deployable SaaS edition of Ida Lume. Its workbench comes from Co2-Laser's `quote-workflow-updates` branch at commit `e22c8db54875299b97df1ed9846813476bc762b8`. This update includes Create and Update quote, the Modified quote status, job acceptance and progress, job folders, and materials Excel import and export. `public/original.html` is a byte-for-byte copy of the upstream HTML. `src/ui.mjs` integrates it with the SaaS workspace when the server starts.
+This folder is the deployable SaaS edition of Ida Lume. Its workbench comes from Co2-Laser's `quote-workflow-updates` branch at commit `b8c8710a372f0d889da9b9468f79bbe65dd3de37`. This update adds the Home summary, a separate Quotes page, job priority controls, and the Laser Cutting list. `public/original.html` is a byte-for-byte copy of the upstream HTML. `src/ui.mjs` integrates it with the SaaS workspace when the server starts.
 
 ## Run a local demo
 
@@ -69,7 +69,7 @@ Use an eligible Stripe account and its test mode first. If your business cannot 
    ```sh
    stripe listen --all-snapshot --forward-to http://localhost:3000/webhooks/stripe
    ```
-4. Register and verify a fresh workshop. Open **Billing and payments**, choose **Start 7-day free trial**, and complete hosted Checkout with a Stripe test card. Refresh billing after the webhook arrives. Verify **Free trial** and workbench access. Confirm the zero-value invoice leaves approval pending and creates no paid period.
+4. Register and verify a fresh workshop. Under **Subscription** on **Your account**, choose **Start 7-day free trial** and complete hosted Checkout with a Stripe test card. Verify the account shows **Free trial** once the webhook arrives. Confirm the zero-value invoice leaves approval pending and creates no paid period. Use **Manage billing** for invoices and payment details, or **Cancel plan** to open the Stripe confirmation screen.
 5. To test the first payment without waiting a week, end the trial on that same subscription in the sandbox. Verify the first paid invoice switches the workshop to **Active** and approves it automatically. Test a failed first payment, a renewal, a cancellation, and a refund. Replay a webhook and confirm the same invoice creates just one paid period. Inspect delays with `npm run admin -- billing-queue`.
 6. Turn off manual transfers in production if using Stripe exclusively. If keeping transfers, reconcile the money in the bank first, then use `record-transfer`. For a reversal, use `npm run admin -- revoke-transfer EMAIL REFERENCE "Reason"` with `OPERATOR_NAME` set. Manual transfer access does not auto-renew. Arrange reminders and confirm each new transfer.
 

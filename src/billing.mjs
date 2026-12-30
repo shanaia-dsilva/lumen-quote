@@ -5,7 +5,10 @@ const idOf = value => typeof value === 'string' ? value : value?.id;
 const subscriptionOf = invoice => idOf(invoice.parent?.subscription_details?.subscription || invoice.subscription);
 const priceOf = line => idOf(line.pricing?.price_details?.price || line.price);
 export const activeStatuses = ['active', 'trialing', 'past_due', 'unpaid', 'paused', 'incomplete'];
+const cancelableStatuses = new Set(['active', 'trialing', 'past_due', 'unpaid']);
 export const trialDays = 7;
+export const checkoutReturnPath = '/portal?checkout=complete';
+export const subscriptionPath = '/portal#subscription';
 const date = unix => new Date(unix * 1000);
 const week = 7 * 24 * 60 * 60 * 1000;
 
@@ -79,19 +82,40 @@ export function billing(config, db, stripeTransport = fetch) {
         'payment_method_types[0]': 'card', payment_method_collection: 'always',
         'line_items[0][price]': config.stripePrice, 'line_items[0][quantity]': '1',
         'subscription_data[metadata][workshop_id]': workshop.id,
-        success_url: config.origin + '/billing?checkout=complete', cancel_url: config.origin + '/billing', ...trial
+        success_url: config.origin + checkoutReturnPath, cancel_url: config.origin + subscriptionPath, ...trial
       }, 'checkout-' + workshop.id + '-' + row.checkout_intent);
       await client.query('UPDATE billing_customers SET checkout_id=$2,checkout_intent=NULL,checkout_started_at=NULL WHERE workshop_id=$1', [workshop.id, session.id]);
       return session.url;
     });
   }
 
-  async function portal(workshop) {
-    const customer = (await db.pool.query('SELECT stripe_customer FROM billing_customers WHERE workshop_id=$1', [workshop.id])).rows[0];
-    if (!config.stripeKey || !customer?.stripe_customer) throw new Problem(404, 'Billing account unavailable.');
-    return (await stripe('billing_portal/sessions', {
-      customer: customer.stripe_customer, return_url: config.origin + '/billing'
-    })).url;
+  async function portalState(workshop) {
+    const { rows } = await db.pool.query(`SELECT b.stripe_customer,s.provider_id,s.status
+      FROM workshops w LEFT JOIN billing_customers b ON b.workshop_id=w.id
+      LEFT JOIN subscriptions s ON s.workshop_id=w.id WHERE w.id=$1`, [workshop.id]);
+    const active = rows.filter(row => activeStatuses.includes(row.status));
+    return {
+      stripeCustomer: rows[0]?.stripe_customer, activeStripe: active.length > 0,
+      hasSubscribed: rows.some(row => row.provider_id),
+      cancelableSubscription: active.length === 1 && cancelableStatuses.has(active[0].status) ? active[0].provider_id : null
+    };
+  }
+
+  async function portal(workshop, cancel = false) {
+    if (!config.stripeKey) throw new Problem(404, 'Billing account unavailable.');
+    const { stripeCustomer, cancelableSubscription } = await portalState(workshop);
+    if (!stripeCustomer) throw new Problem(404, 'Billing account unavailable.');
+    const returnURL = config.origin + subscriptionPath;
+    const fields = { customer: stripeCustomer, return_url: returnURL };
+    if (cancel && cancelableSubscription) {
+      Object.assign(fields, {
+        'flow_data[type]': 'subscription_cancel',
+        'flow_data[subscription_cancel][subscription]': cancelableSubscription,
+        'flow_data[after_completion][type]': 'redirect',
+        'flow_data[after_completion][redirect][return_url]': returnURL
+      });
+    }
+    return (await stripe('billing_portal/sessions', fields)).url;
   }
 
   async function trackSubscription(client, subscription) {
@@ -195,5 +219,5 @@ export function billing(config, db, stripeTransport = fetch) {
       }
     });
   }
-  return { checkout, portal, processEvents };
+  return { checkout, portal, portalState, processEvents };
 }

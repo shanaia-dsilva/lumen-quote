@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 const legacy = readFileSync(new URL('../public/original.html', import.meta.url), 'utf8');
 const start = legacy.indexOf('<script>');
 const end = legacy.lastIndexOf('</script>');
-const markup = legacy.slice(0, start).replaceAll('Lumen Quote', 'Ida Lume').replace('<b>LQ</b></div>', '<b>IL</b></div>');
+const markup = legacy.slice(0, start).replaceAll('Lumen Quote, part of IDA', 'Ida Lume').replaceAll('Lumen Quote', 'Ida Lume')
+  .replace('<b>LQ</b><i', '<b>LUME</b><i');
 export const workbenchHTML = markup +
   '<link rel="stylesheet" href="/assets/cloud.css"><script src="/assets/cloud.js" defer></script>' + legacy.slice(end + 9);
 
@@ -56,6 +57,7 @@ change("const userTag=()=>String(S.set.user||(S.set.licence&&S.set.licence.name)
 change("const FSH=webHost?'desk':window.showDirectoryPicker&&window.showOpenFilePicker&&window.indexedDB?'fsa':'';",
   "const FSH=window.showDirectoryPicker&&window.showOpenFilePicker&&window.indexedDB?'fsa':'';");
 change("indexedDB.open('lumen-quote-folders',1)", "indexedDB.open('lumen-quote-folders:'+window.lumenCloud.initial.workshopId,1)");
+change("indexedDB.open('lumen-quote-drawings',1)", "indexedDB.open('lumen-quote-drawings:'+window.lumenCloud.initial.workshopId,1)");
 change("return new Promise(res=>{if(!webHost){res(null);return}const rid=++wfN;wfCb[rid]=res;webHost.postMessage('fs|'+JSON.stringify({...args,op,rid}))})}",
   "return Promise.resolve({ok:false,error:'Use Chrome or Edge to select and manage local job folders.'})}");
 change("let wfRoot='',wfTop='',wfN=0;const wfCb={};", "let wfRoot='',wfTop='';");
@@ -66,6 +68,15 @@ change("if(/\\.(pdf|png|jpe?g|gif|webp|svg|txt)$/i.test(nm))window.open(u,'_blan
   "if(!webHost&&/\\.(pdf|png|jpe?g|gif|webp|txt)$/i.test(nm))window.open(u,'_blank','noopener,noreferrer');");
 change("Printed on the job sheet. In the desktop app, or in Chrome or Edge, click a folder icon to choose the folder; drawings are copied into it and documents can be added.",
   "Printed on the job sheet. Open Ida Lume in Chrome or Edge to select a local folder and add documents.");
+
+// Material names are user-supplied. Group them without inherited object keys.
+change('grp=a=>{const G={};', 'grp=a=>{const G=Object.create(null);');
+change('G[x.mat]||(G[x.mat]={})', 'G[x.mat]||(G[x.mat]=Object.create(null))');
+change("+', ex '+TX()", "+', ex '+esc(TX())");
+change("'ex '+TX()", "'ex '+esc(TX())");
+change('return isNaN(d)?s:d.toLocaleDateString', "return isNaN(d)?'—':d.toLocaleDateString");
+change("function lcCsv(its){const q=v=>{v=String(v??'');",
+  "function lcCsv(its){const q=v=>{const text=typeof v==='string';v=String(v??'');if(text&&/^[\\s]*[=+@-]|^[\\t\\r\\n]/.test(v))v=\"'\"+v;");
 
 // The acceptance drawer can be open across autosave ticks. Only commit its new
 // job and status change after the customer confirms acceptance.

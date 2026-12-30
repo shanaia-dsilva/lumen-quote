@@ -137,9 +137,10 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 var(--f-body)}
 .wrap{display:grid;grid-template-columns:96px minmax(0,1fr);min-height:100vh}
 .side{background:var(--panel);border-right:1px solid var(--line);padding:20px 0 16px;display:flex;flex-direction:column;align-items:center;gap:22px;position:sticky;top:0;height:100vh;z-index:30}
-.brand{position:relative;display:flex;align-items:center;justify-content:center;width:46px;height:46px;background:#18212e;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
-.brand b{font:800 17px/1 var(--f-display);letter-spacing:.02em;color:#fff;margin-top:-4px}
-.brand::after{content:"";position:absolute;left:9px;right:9px;bottom:9px;height:2px;border-radius:2px;background:var(--laser)}
+.brand{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;width:48px;height:56px;background:#18212e;border-radius:12px;box-shadow:0 0 0 1px var(--line)}
+.brand b{font:800 17px/1 var(--f-display);letter-spacing:.02em;color:#fff}
+.brand i{display:block;width:30px;height:2px;border-radius:2px;background:var(--laser);margin:5px 0 4px}
+.brand small{font:700 8px/1 var(--f-display);letter-spacing:.22em;margin-right:-.22em;color:#aab6c6}
 nav{display:flex;flex-direction:column;align-items:center;gap:6px}
 nav button{all:unset;cursor:pointer;position:relative;width:76px;padding:10px 0 8px;border-radius:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:5px;transition:background .15s,color .15s}
 nav svg,.infobtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -227,6 +228,25 @@ tbody tr.row:hover td{background:var(--soft)}
 .pill.Invoiced{background:var(--accent-soft);color:var(--accent)}
 .pill.Modified,select.pillsel.Modified{background:#fdf1dc;color:#a86412;border-color:#f0c987}
 select.pillsel{width:auto;padding:3px 8px;font-size:12px;font-weight:600;border-radius:99px}
+.jtabs{max-width:320px;margin:2px 0 14px}
+.lc-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.lc-grid{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,2.2fr);gap:14px;align-items:start;margin-top:14px}
+@media (max-width:1100px){.lc-grid{grid-template-columns:1fr}}
+.lc-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.lc-card{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.lc-card h3{margin:0;padding:8px 10px;font-size:13px;text-align:center;color:var(--accent);border-bottom:1px solid var(--line)}
+.lc-card table th,.lc-card table td{padding:5px 8px;font-size:12px}
+.lc-card tr.pick{cursor:pointer}.lc-card tr.pick:hover td{background:var(--soft)}.lc-card tr.on td{background:var(--accent-soft);font-weight:600}
+.lc-mini{display:flex;gap:6px;flex-wrap:wrap}.lc-mini div{background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:5px 10px;font-size:11px}.lc-mini b{display:block;font:600 15px/1.3 var(--f-mono)}
+.lc-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;justify-content:space-between}
+.lc-bar label.f{min-width:150px}
+#lclist td{vertical-align:top}#lclist .fn{font-size:12px;word-break:break-all}#lclist .loc{font-size:11.5px;color:var(--muted);word-break:break-all;max-width:220px}
+.lc-st{all:unset;cursor:pointer}
+.jprio{white-space:nowrap}.jprio b{display:inline-block;min-width:22px;font-variant-numeric:tabular-nums}
+.jmv{border:1px solid var(--line);background:#fff;border-radius:6px;width:24px;height:24px;padding:0;margin-left:2px;cursor:pointer;font-size:11px;line-height:1;color:var(--muted)}
+.jmv:hover:not(:disabled){color:var(--ink,#111);border-color:#aab}.jmv:disabled{opacity:.3;cursor:default}
+tr.jrow.open{cursor:grab}tr.jrow.drag td{opacity:.4}tr.jrow.dropb td{box-shadow:inset 0 -2px 0 #3b6fe0}tr.jrow.dropt td{box-shadow:inset 0 2px 0 #3b6fe0}
+tr.jrow.closed td{color:var(--muted)}tr.jsep td{padding:14px 10px 6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:transparent}
 .empty{padding:28px 10px;text-align:center;color:var(--muted);white-space:normal}
 /* quotes dashboard */
 .qfilt{flex-wrap:nowrap}.qfilt button{white-space:nowrap}
@@ -267,6 +287,13 @@ select.pillsel{width:auto;padding:3px 8px;font-size:12px;font-weight:600;border-
 .lg2{display:flex;gap:16px;align-items:center;font-size:12px;color:var(--muted);margin-bottom:4px}
 .lg2 span{display:flex;align-items:center;gap:6px}.lg2 i{width:10px;height:10px;border-radius:2px;display:inline-block}.lg2 em{font-style:normal;margin-left:auto}
 .qd .empty{padding:34px 16px}
+.hgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.hcard .qkp{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hkp div.alert b{color:var(--bad)}
+.hlist td{padding:9px 14px;border-bottom:1px solid var(--line)}.hlist tr:last-child td{border-bottom:0}
+.hlist .empty{padding:26px 16px;text-align:center}
+.hmore{padding:8px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media (max-width:1240px){.hgrid{grid-template-columns:1fr}}
 .tasks{padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-height:340px}
 .task-add{display:flex;gap:8px}
 .tasks ul{list-style:none;margin:0 0 6px;padding:0;display:flex;flex-direction:column}
@@ -692,10 +719,11 @@ table.mtab tbody tr:last-child td{border-bottom:0}
 <body>
 <div class="wrap">
   <div class="side">
-    <div class="brand" title="Lumen Quote · CO2 laser quoting"><b>LQ</b></div>
+    <div class="brand" title="Lumen Quote, part of IDA · CO2 laser quoting"><b>LQ</b><i aria-hidden="true"></i><small>IDA</small></div>
     <!-- Icon rail: icon over a short label; aria-label carries the full name. Icons are inline so the desktop app works offline. -->
     <nav id="nav">
-      <button data-v="quotes" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg><span class="lb">Home</span><span class="count" id="c-quotes"></span></button>
+      <button data-v="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg><span class="lb">Home</span></button>
+      <button data-v="quotes" aria-label="Quotes"><svg viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3H10M12 17v1m0-8v1"/></svg><span class="lb">Quotes</span><span class="count" id="c-quotes"></span></button>
       <button data-v="jobs" aria-label="Jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 12v.01M3 13a20 20 0 0 0 18 0"/></svg><span class="lb">Jobs</span><span class="count" id="c-jobs"></span></button>
       <button data-v="invoices" aria-label="Invoices"><svg viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM9 7h1M9 13h6M13 17h2"/></svg><span class="lb">Invoices</span><span class="count" id="c-inv"></span></button>
       <button data-v="settings" data-tab="home" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M10.3 4.3c.4-1.8 3-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.9.5 1.9 3.1 0 3.6a1.7 1.7 0 0 0-1 2.5c.9 1.6-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1.1c-.4 1.8-3 1.8-3.4 0a1.7 1.7 0 0 0-2.6-1.1c-1.5.9-3.3-.8-2.4-2.4a1.7 1.7 0 0 0-1-2.5c-1.9-.5-1.9-3.1 0-3.6a1.7 1.7 0 0 0 1-2.5c-.9-1.6.9-3.3 2.4-2.4a1.7 1.7 0 0 0 2.6-1.1z"/><circle cx="12" cy="12" r="3"/></svg><span class="lb">Settings</span></button>
@@ -933,7 +961,7 @@ function lbText(x,withEng=true){const r=x.row,e=x.m&&x.m.eng,o=[];
 
 /* ================= views ================= */
 const main=$('#main');
-let view=S.view||'quotes';
+let view=S.view||'home';
 /* Settings has a home tab and two tabs in the rail, with Material library and Customers listed under it too.
  * Leaving the settings pages with unsaved edits asks first. */
 function show(v,tab){
@@ -973,7 +1001,7 @@ $('#setbar').onclick=e=>{const b=e.target.closest('[data-sb]');if(!b)return;
   updateSetBar()};
 let sbT;['input','change','click'].forEach(t=>document.addEventListener(t,()=>{clearTimeout(sbT);sbT=setTimeout(updateSetBar,0)}));
 addEventListener('beforeunload',e=>{if(settingsDirty()){e.preventDefault();e.returnValue=''}});
-function render(){({quote:renderQuote,quotes:renderQuotes,jobs:renderJobs,invoices:renderInvoices,customers:renderCustomers,materials:renderMaterials,settings:renderSettings}[view]||renderQuote)();updateCounts();window.scrollTo(0,0);if(typeof LICENCE!=='undefined'&&!licenceOK()&&!$('#veil.locked'))licenceGate()}
+function render(){({home:renderHome,quote:renderQuote,quotes:renderQuotes,jobs:renderJobs,invoices:renderInvoices,customers:renderCustomers,materials:renderMaterials,settings:renderSettings}[view]||renderQuote)();updateCounts();window.scrollTo(0,0);if(typeof LICENCE!=='undefined'&&!licenceOK()&&!$('#veil.locked'))licenceGate()}
 function updateCounts(){
   const pend=S.quotes.filter(q=>q.status==='Pending'||q.status==='Modified').length,open=S.jobs.filter(j=>!['Finished','Delivered'].includes(j.status)).length,unpaid=S.invoices.filter(i=>!i.paid),over=unpaid.some(i=>i.due<today());
   $('#c-quotes').textContent=pend||'';$('#c-jobs').textContent=open||'';const ci=$('#c-inv');ci.textContent=unpaid.length||'';ci.classList.toggle('hot',over);
@@ -1509,9 +1537,14 @@ function psSize(text){const k=25.4/72,box=s=>{const v=s.trim().split(/\s+/).map(
   for(const key of ['ArtBox','TrimBox','CropBox','MediaBox']){const m=text.match(new RegExp('/'+key+'\\s*\\[([^\\]]+)\\]'));
     if(m){const b=box(m[1]);if(b&&b.x1>b.x0)return boxMM(b,k,`size of the ${key==='ArtBox'?'artwork box':'page'}; check it matches the part`)}}
   throw new Error('No size found in this file. Save it as SVG or DXF, or type the dimensions.')}
+/* The original drawing files, kept in this browser (IndexedDB) by the line's drawing id, so the laser cutting list
+ * can download them later for cutting. Only the file name, size and preview picture are kept with the quote itself. */
+const drDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('lumen-quote-drawings',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function drIdb(mode,fn){const db=await drDB();return new Promise((res,rej)=>{const t=db.transaction('f',mode),q=fn(t.objectStore('f'));t.oncomplete=()=>{db.close();res(q&&q.result)};t.onerror=()=>rej(t.error)})}
+const drPut=(k,v)=>drIdb('readwrite',s=>s.put(v,k)),drGet=k=>k?drIdb('readonly',s=>s.get(k)).catch(()=>null):Promise.resolve(null);
 /* Reads one drawing into a line: size, the note on how it was measured, and a preview picture. */
 function useDrawing(l,file){
-  return drawingSize(file).then(async r=>{const ext=(file.name.split('.').pop()||'').toLowerCase();l.did=uid();
+  return drawingSize(file).then(async r=>{const ext=(file.name.split('.').pop()||'').toLowerCase();l.did=uid();drPut(l.did,{name:file.name,blob:file}).catch(()=>{});
     /* Shapes are kept in mm (y up) so the sketch tools measure and resize in real units. */
     const k=r.k||1,mm=r.polys?r.polys.map(p=>p.map(([x,y])=>[x*k,y*k])):null;l.gaps=mm?skOpenEnds(mm).length:0;l.edited=false;
     drawMem.set(l.did,{polys:mm,flip:r.flip,svgUrl:r.svg?URL.createObjectURL(new Blob([r.svg],{type:'image/svg+xml'})):'',pdf:ext==='pdf'?URL.createObjectURL(new Blob([file],{type:'application/pdf'})):''});
@@ -1737,7 +1770,7 @@ function qStatusChange(id,st){const r=S.quotes.find(x=>x.id===id);if(!r)return;
 function syncJob(j,rec){Object.assign(j,{quoteNo:rec.no,customer:rec.company||'Cash sale',contact:rec.contact,phone:rec.phone,ref:rec.ref,folder:j.folder||rec.folder||''},jobLines(rec));save()}
 function jobLines(rec){const c=quoteCalc(rec);
   return {laserMin:c.laserMin,lines:rec.lines.map((l,i)=>{const x=c.lines[i];return {desc:lineDesc(l,x),mat:x.m?x.m.name:'',t:x.row?x.row.t:'',qty:x.qty,size:l.basis==='area'?fmtSize(l.L,l.W):l.basis==='sheets'?n(l.sheets)+' sheet(s)':'Customer material',
-      lb:lbText(x,n(l.engMin)>0),cutMin:n(l.cutMin),engMin:n(l.engMin),per:l.timeBasis!=='job',laserMin:x.laserMin,extra:l.extraDesc||'',done:false}})}}
+      file:l.file||'',did:l.did||'',lb:lbText(x,n(l.engMin)>0),cutMin:n(l.cutMin),engMin:n(l.engMin),per:l.timeBasis!=='job',laserMin:x.laserMin,extra:l.extraDesc||'',done:false}})}}
 /* Accepting a quote opens its job window, where the due date, PO number, workshop notes and the PO file are set.
  * "Accept job" confirms it. Cancel (or Close) removes the new job and puts the quote back as it was.
  * The job is made when the window opens so the folder, PO and job sheet work in it. after() runs when the window closes. */
@@ -1910,15 +1943,48 @@ function renderQuotes(){
       <div class="panel">${search('q-search',qSearch)}<div class="qdt-wrap"><table class="qdt"><thead><tr><th class="rm"></th><th>Date</th><th>Quote no.</th><th>Company</th><th class="num" title="Excluding ${TX()}">Amount</th><th>Status</th><th>Created by</th></tr></thead><tbody>${doneRows}</tbody></table></div></div></section>`:''}
     ${qFilter!=='done'?`<section class="qd list">${head('cont','Drafts to finish')}
       <div class="panel">${search('d-search',dSearch)}<div class="qdt-wrap"><table class="qdt"><thead><tr><th class="rm"></th><th>Date</th><th>Quote no.</th><th>Company</th><th class="num" title="Excluding ${TX()}">Amount</th><th>Last saved</th><th>Created by</th></tr></thead><tbody>${incRows}</tbody></table></div></div></section>`:''}
-    <section class="qd">${head('stats','Sales performance',`<label class="qd-per">Show<select id="q-months">${PERIODS.map(([v,t])=>`<option value="${v}" ${qMonths===v?'selected':''}>${t}</option>`).join('')}</select></label><button type="button" class="btn sm" data-act="q-report">Report</button>`)}
-      <div class="panel">${quoteStats()}</div></section>
-    <section class="qd">${head('tasks','Tasks')}<div class="panel">${tasksHTML()}</div></section>
   </div>`;
   const keep=(id,set)=>{const el=$('#'+id);if(el)el.oninput=e=>{set(e.target.value);const p=e.target.selectionStart;renderQuotes();const s=$('#'+id);s.focus();s.setSelectionRange(p,p)}};
-  keep('q-search',v=>qSearch=v);keep('d-search',v=>dSearch=v);
-  $('#q-months').onchange=e=>{qMonths=e.target.value;renderQuotes()};
+  keep('q-search',v=>qSearch=v);keep('d-search',v=>dSearch=v)}
+
+/* Home: a summary card each for Quotes, Jobs and Invoices (click one to open that page),
+ * with Sales performance and Tasks underneath. */
+const HI={
+  job:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="9" width="24" height="18" rx="2.5"/><path d="M11 9V6.5A2.5 2.5 0 0 1 13.5 4h5A2.5 2.5 0 0 1 21 6.5V9M16 16v.01M4 17a26 26 0 0 0 24 0"/></svg>',
+  inv:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h13l6 6v20H7z"/><path d="M20 3v6h6"/><path d="M11 9h3M11 16h10M11 20.5h10M17 25h4"/></svg>'};
+function renderHome(){
+  const td=today(),m0=td.slice(0,7),sumBy=(L,k)=>L.reduce((s,x)=>s+n(x[k]),0);
+  const done=S.quotes.filter(q=>q.status!=='Draft'),drafts=S.quotes.filter(q=>q.status==='Draft'),pend=done.filter(q=>q.status==='Pending'||q.status==='Modified'),qMon=done.filter(q=>String(q.date||'').startsWith(m0));
+  const lad=jobLadder(),open=lad.open,late=open.filter(j=>j.due<td),wait=acceptedNoJob();
+  const unpaid=S.invoices.filter(i=>!i.paid),over=unpaid.filter(i=>i.due<td),iMon=S.invoices.filter(i=>String(i.date||'').startsWith(m0));
+  const k=(l,v,s,alert)=>`<div${alert?' class="alert"':''}><span>${l}</span><b>${v}</b><em>${s}</em></div>`;
+  const card=(v,ic,t,kp,rows,empty,more)=>`<section class="qd hcard">
+      <div class="qd-h"><span class="qd-ic" aria-hidden="true">${ic}</span><h2>${t}</h2><span class="sp"></span><button type="button" class="btn sm" data-act="go" data-b="${v}">Open ${t.toLowerCase()} →</button></div>
+      <div class="panel"><div class="qkp hkp">${kp}</div>
+      <table class="qdt hlist"><tbody>${rows||`<tr><td class="empty">${empty}</td></tr>`}</tbody></table>${more?`<div class="hmore">${more}</div>`:''}</div></section>`;
+  const recent=[...done].sort(byNewest).slice(0,5);
+  const qRows=recent.map(q=>`<tr class="row" data-qid="${q.id}"><td class="mono">${esc(q.no)}</td><td class="tw">${esc(q.company||'Cash sale')}</td><td class="num">${money(q.net)}</td><td><span class="pill ${esc(q.status)}">${esc(stLabel(q.status))}</span></td></tr>`).join('');
+  const jRows=open.slice(0,5).map(j=>`<tr class="row" data-go="jobs"><td class="mono">${esc(j.no)}</td><td class="tw">${esc(j.customer)}</td><td>${j.due<td?`<span class="pill Overdue">${fmtDate(j.due)}</span>`:fmtDate(j.due)}</td><td><span class="pill ${esc(j.status)}">${esc(j.status)}</span></td></tr>`).join('');
+  const iRows=[...unpaid].sort((a,b)=>String(a.due||'').localeCompare(String(b.due||''))).slice(0,5).map(i=>{const st=i.due<td?'Overdue':'Unpaid';
+    return `<tr class="row" data-go="invoices"><td class="mono">${esc(i.no)}</td><td class="tw">${esc(i.cust.company)}</td><td class="num">${money(i.total)}</td><td><span class="pill ${st}">${fmtDate(i.due)}</span></td></tr>`}).join('');
+  const nm=(c,w)=>c+' '+w+(c===1?'':'s');
+  main.innerHTML=`<div class="head"><div><h1>Home</h1><div class="sub">A summary of your quotes, jobs and invoices. Click a card's button or a row to open it.</div></div></div>
+  <div class="hgrid">
+    ${card('quotes',QI.quote,'Quotes',k('Waiting on customer',money(sumBy(pend,'net')),nm(pend.length,'quote')+' pending')+k('Drafts to finish',drafts.length,drafts.length?'saved to finish later':'none')+k('Quoted this month',money(sumBy(qMon,'net')),nm(qMon.length,'quote')+', ex '+TX()),
+      qRows,'No completed quotes yet.',done.length>5?`Latest 5 of ${done.length}`:'')}
+    ${card('jobs',HI.job,'Jobs',k('Open jobs',open.length,fmtMin(sumBy(open,'laserMin'))+' laser time')+k('Overdue',late.length,late.length?'past their due date':'all on time',late.length)+k('Accepted, no job',wait.length,wait.length?'need a job made':'none waiting',wait.length),
+      jRows,'No open jobs.',open.length>5?`Top 5 of ${open.length} in cutting order`:open.length?'In cutting order':'')}
+    ${card('invoices',HI.inv,'Invoices',k('Owed to you',money(sumBy(unpaid,'total')),nm(unpaid.length,'unpaid invoice'))+k('Overdue',money(sumBy(over,'total')),nm(over.length,'invoice'),over.length)+k('Invoiced this month',money(sumBy(iMon,'net')),'ex '+TX()),
+      iRows,'Nothing owed. Every invoice is paid.',unpaid.length>5?`Next 5 of ${unpaid.length} due`:unpaid.length?'Unpaid, soonest due first':'')}
+  </div>
+  <div class="qdash all hbottom">
+    <section class="qd"><div class="qd-h"><span class="qd-ic" aria-hidden="true">${QI.stats}</span><h2>Sales performance</h2><span class="sp"></span><label class="qd-per">Show<select id="q-months">${PERIODS.map(([v,t])=>`<option value="${v}" ${qMonths===v?'selected':''}>${t}</option>`).join('')}</select></label><button type="button" class="btn sm" data-act="q-report">Report</button></div>
+      <div class="panel">${quoteStats()}</div></section>
+    <section class="qd"><div class="qd-h"><span class="qd-ic" aria-hidden="true">${QI.tasks}</span><h2>Tasks</h2></div><div class="panel">${tasksHTML()}</div></section>
+  </div>`;
+  $('#q-months').onchange=e=>{qMonths=e.target.value;renderHome()};
   const ti=$('#task-in');ti.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addTask()}};
-  main.querySelectorAll('[data-task]').forEach(c=>c.onchange=()=>{const t=S.tasks.find(x=>x.id===c.dataset.task);if(t){t.done=c.checked;t.doneAt=c.checked?today():'';save();renderQuotes()}})}
+  main.querySelectorAll('[data-task]').forEach(c=>c.onchange=()=>{const t=S.tasks.find(x=>x.id===c.dataset.task);if(t){t.done=c.checked;t.doneAt=c.checked?today():'';save();renderHome()}})}
 
 /* Monthly value of completed quotes against the ones won, as an SVG bar chart. */
 function quoteStats(){
@@ -1950,7 +2016,7 @@ function tasksHTML(){const open=S.tasks.filter(t=>!t.done),done=S.tasks.filter(t
     <div class="task-dh"><h3>Completed tasks</h3>${done.length?'<button type="button" class="linkbtn" data-act="task-clear">Clear completed</button>':''}</div>
     <ul>${done.length?done.map(row).join(''):'<li class="none">Ticked tasks move here.</li>'}</ul></div>`}
 function addTask(){const el=$('#task-in'),t=el?el.value.trim():'';if(!t){if(el)el.focus();return}
-  S.tasks.unshift({id:uid(),text:t,done:false,at:today()});save();renderQuotes();$('#task-in').focus()}
+  S.tasks.unshift({id:uid(),text:t,done:false,at:today()});save();renderHome();$('#task-in').focus()}
 
 /* Small action menu beside each quote row. */
 function quoteMenu(btn){closeMenus();const q=S.quotes.find(x=>x.id===btn.dataset.id);if(!q)return;
@@ -1969,20 +2035,141 @@ document.addEventListener('click',e=>{if(!e.target.closest('[data-act=q-menu]'))
 addEventListener('scroll',closeMenus,true);addEventListener('resize',closeMenus);
 
 /* ---------- jobs ---------- */
+/* Job board ladder: open jobs (Queued, Cutting) carry prio 1..n, 1 = cut first. A new or reopened job is slotted
+ * in by due date; ▲ ▼, "to top" and drag move it by hand. Finished and Delivered jobs drop off the ladder and sink
+ * below it, most recently finished first. Runs before every render, so every status path is covered. */
+const jobOpen=j=>!['Finished','Delivered'].includes(j.status);
+function jobLadder(){const open=S.jobs.filter(jobOpen),ranked=open.filter(j=>j.prio>0).sort((a,b)=>a.prio-b.prio);
+  open.filter(j=>!(j.prio>0)).sort((a,b)=>(a.due||'').localeCompare(b.due||'')||String(a.no).localeCompare(String(b.no))).forEach(j=>{
+    const at=ranked.findIndex(x=>(x.due||'')>(j.due||''));ranked.splice(at<0?ranked.length:at,0,j)});
+  let ch=false;ranked.forEach((j,i)=>{if(j.prio!==i+1){j.prio=i+1;ch=true}if(j.doneAt){delete j.doneAt;ch=true}});
+  const done=S.jobs.filter(j=>!jobOpen(j));done.forEach(j=>{if(j.prio){delete j.prio;ch=true}if(!j.doneAt){j.doneAt=Date.now();ch=true}});
+  done.sort((a,b)=>(b.doneAt-a.doneAt)||String(b.no).localeCompare(String(a.no)));
+  if(ch)save();return {open:ranked,done}}
+function jobMove(id,to){const {open}=jobLadder(),i=open.findIndex(j=>j.id===id);if(i<0)return;
+  const [j]=open.splice(i,1);open.splice(Math.max(0,Math.min(open.length,to)),0,j);open.forEach((x,k)=>x.prio=k+1);save();renderJobs()}
+/* ---------- laser cutting list ----------
+ * Every line of every open job, in job-board order, grouped by material and thickness. Pick one to list its files;
+ * tick files to download them together (a ZIP of the original drawings) or lay them out as one DXF, and mark them done.
+ * "Booked until" and "late" run the to-cut lines through the laser in board order, S.set.lcDay hours a working day. */
+let jtab='board',lcSel={mat:'',t:''},lcShowDone=false;const lcTick=new Set();
+const jobTabs=()=>`<div class="seg jtabs"><button type="button" data-act="j-tab" data-b="board" aria-pressed="${jtab==='board'}">Job board</button><button type="button" data-act="j-tab" data-b="laser" aria-pressed="${jtab==='laser'}">Laser cutting</button></div>`;
+const lcDay=()=>Math.max(1,n(S.set.lcDay)||8);
+function workDay(k){const d=new Date(today()+'T00:00');while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);
+  while(k>0){d.setDate(d.getDate()+1);if(d.getDay()!==0&&d.getDay()!==6)k--}return ymd(d)}
+function jlSrc(j,i){const l=j.lines[i]||{};if(l.file||l.did)return {file:l.file||'',did:l.did||''};
+  const q=S.quotes.find(x=>x.id===j.quoteId),ql=q&&q.lines[i];return {file:ql&&ql.file||'',did:ql&&ql.did||''}}
+function lcItems(){const {open}=jobLadder(),out=[];let cum=0;
+  open.forEach(j=>j.lines.forEach((l,i)=>{const it={j,i,l,key:j.id+':'+i,mat:l.mat||'(no material)',t:l.t===''||l.t==null?'':+l.t,qty:n(l.qty),min:n(l.laserMin),...jlSrc(j,i)};
+    if(!l.done){cum+=it.min;it.end=workDay(Math.floor(cum/60/lcDay()-1e-9));it.late=!!j.due&&it.end>j.due}out.push(it)}));return out}
+const lcThk=t=>t===''?'–':fmtL(t);
+function lcLineDone(j,i,v){const l=j.lines[i];if(!l)return;l.done=v;
+  if(j.lines.every(x=>x.done)){if(['Queued','Cutting'].includes(j.status))j.status='Finished'}
+  else if(v&&j.status==='Queued')j.status='Cutting';else if(!v&&j.status==='Finished')j.status='Cutting'}
+function renderLaser(){const all=lcItems(),todo=all.filter(x=>!x.l.done),grp=a=>{const G={};a.forEach(x=>{const g=G[x.mat]||(G[x.mat]={});const r=g[x.t]||(g[x.t]={t:x.t,files:0,qty:0,min:0});r.files++;r.qty+=x.qty;r.min+=x.min});return G};
+  /* Cards count what is left to cut; with Show done, the pickers also offer materials whose lines are all done. */
+  const groups=grp(todo),pick=lcShowDone?grp(all):groups,keysOf=G=>Object.keys(G).sort((a,b)=>a.localeCompare(b)),mats=keysOf(groups),pmats=keysOf(pick),
+    byT=(a,b)=>(a.t===''?-1:a.t)-(b.t===''?-1:b.t),thks=m=>Object.values(groups[m]||{}).sort(byT),pthks=m=>Object.values(pick[m]||{}).sort(byT);
+  if(!pick[lcSel.mat]||!pick[lcSel.mat][lcSel.t]){const m=pick[lcSel.mat]?lcSel.mat:pmats[0]||'';lcSel={mat:m,t:m?pthks(m)[0].t:''}}
+  const list=all.filter(x=>x.mat===lcSel.mat&&x.t===lcSel.t&&(lcShowDone||!x.l.done)).sort((a,b)=>(a.l.done?1:0)-(b.l.done?1:0));
+  const keys=new Set(list.map(x=>x.key));[...lcTick].forEach(k=>{if(!keys.has(k))lcTick.delete(k)});
+  const sel=list.filter(x=>!x.l.done),tot=todo.reduce((s,x)=>s+x.min,0),last=todo.length?todo[todo.length-1].end:'',late=todo.filter(x=>x.late).length,
+    jobsN=new Set(todo.map(x=>x.j.id)).size,ticked=list.filter(x=>lcTick.has(x.key)).length,sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+  main.innerHTML=`<div class="head"><div><h1>Jobs</h1><div class="sub">Laser cutting, live from open jobs in job-board order. Pick a material and thickness to list the files to cut, tick them, then download them together and mark them done.</div></div>
+    <div class="toolbar"><button class="btn" data-act="lc-csv" ${list.length?'':'disabled'}>Download CSV</button></div></div>${jobTabs()}
+  <div class="lc-top">
+    <div class="kpi"><span>Active jobs</span><b>${jobsN}</b><em>${todo.length} file${todo.length===1?'':'s'} to cut</em></div>
+    <div class="kpi"><span>Total qty</span><b>${sum(todo,x=>x.qty)}</b><em>parts</em></div>
+    <div class="kpi"><span>Laser hours</span><b>${tot?fmtMin(tot):'0 min'}</b><em>${(tot/60/lcDay()).toFixed(1)} days at <input type="number" min="1" max="24" step="0.5" data-lc="day" value="${lcDay()}" style="width:58px;padding:1px 4px;font-size:12px"> h</em></div>
+    <div class="kpi"><span>Booked until</span><b>${last?fmtDate(last):'Free now'}</b><em>finish of the last file</em></div>
+    <div class="kpi ${late?'alert':''}"><span>Files late</span><b>${late}</b><em>planned after the job's due date</em></div>
+  </div>
+  <div class="lc-grid">
+    <div class="lc-cards">${mats.length?mats.map(m=>`<div class="lc-card"><h3>${esc(m)}</h3><table><thead><tr><th>Thk</th><th class="num">Files</th><th class="num">Units</th><th class="num">Cut time</th></tr></thead><tbody>
+      ${thks(m).map(r=>`<tr class="pick ${m===lcSel.mat&&r.t===lcSel.t?'on':''}" data-act="lc-pick" data-m="${esc(m)}" data-t="${r.t}"><td>${lcThk(r.t)}</td><td class="num">${r.files}</td><td class="num">${r.qty}</td><td class="num">${fmtMin(r.min)}</td></tr>`).join('')}
+      </tbody></table></div>`).join(''):'<div class="panel empty">Nothing to cut. Lines of open jobs appear here until they are marked done.</div>'}</div>
+    <div class="panel">
+      <div class="lc-bar">
+        <div class="toolbar" style="align-items:end"><label class="f">Material<select data-lc="mat">${(pmats.length?pmats:['']).map(m=>`<option ${m===lcSel.mat?'selected':''}>${esc(m)}</option>`).join('')}</select></label>
+          <label class="f">Thickness<select data-lc="t">${pthks(lcSel.mat).map(r=>`<option value="${r.t}" ${r.t===lcSel.t?'selected':''}>${lcThk(r.t)}</option>`).join('')}</select></label></div>
+        <div class="lc-mini"><div>Active jobs<b>${new Set(sel.map(x=>x.j.id)).size}</b></div><div>Line items<b>${sel.length}</b></div><div>Total qty<b>${sum(sel,x=>x.qty)}</b></div><div>Cut time<b>${fmtMin(sum(sel,x=>x.min))||'0 min'}</b></div></div>
+      </div>
+      <div class="toolbar" style="margin:12px 0 4px"><span class="sub" style="margin-right:auto">${ticked} of ${list.length} ticked</span>
+        <label class="sub" style="display:flex;gap:6px;align-items:center"><input type="checkbox" data-lc="showdone" ${lcShowDone?'checked':''}> Show done</label>
+        <button class="btn sm" data-act="lc-done" ${ticked?'':'disabled'}>Mark done</button>
+        <button class="btn sm" data-act="lc-zip" ${ticked?'':'disabled'} title="One ZIP with the original drawing of each ticked line, named job, quantity and file">Download files</button>
+        <button class="btn sm primary" data-act="lc-dxf" ${ticked?'':'disabled'} title="All ticked parts, each repeated for its quantity, laid out in rows on sheets in one DXF (bounding boxes, not true-shape nesting)">Lay out as one DXF</button>
+        <label class="sub" style="display:flex;gap:4px;align-items:center">Sheet <input data-lc="sheet" value="${esc(S.set.lcSheet||'2440x1220')}" style="width:96px;padding:4px 6px;font-size:12px" title="Sheet length × width in mm, for Lay out as one DXF"></label></div>
+      <div class="scroll"><table id="lclist"><thead><tr><th><input type="checkbox" data-lc="all" ${sel.length&&sel.every(x=>lcTick.has(x.key))?'checked':''} ${sel.length?'':'disabled'}></th><th>Job #</th><th>Customer</th><th>Customer ref</th><th>File</th><th class="num">Qty</th><th>File location</th><th>Laser due</th><th class="num">Time</th><th>Cutting status</th></tr></thead><tbody>
+      ${list.length?list.map(x=>`<tr class="${x.l.done?'done-line':''}"><td><input type="checkbox" data-lc="tick" data-k="${x.key}" ${lcTick.has(x.key)?'checked':''} ${x.l.done?'disabled':''}></td>
+        <td class="mono">${esc(x.j.no)}</td><td class="tw">${esc(x.j.customer)}</td><td>${esc(x.j.ref||'')}</td>
+        <td class="fn">${x.file?esc(x.file):'<span class="sub">no drawing</span>'}<div class="sub">${esc(x.l.desc||'')}${x.l.size?' · '+esc(x.l.size):''}</div></td>
+        <td class="num">${x.qty}</td><td class="loc">${esc(x.j.folder||'')}</td>
+        <td>${x.l.done?fmtDate(x.j.due):x.late?`<span class="pill Overdue" title="Planned to finish ${fmtDate(x.end)}">${fmtDate(x.j.due)}</span>`:fmtDate(x.j.due)}</td><td class="num">${fmtMin(x.min)}</td>
+        <td><button class="lc-st" data-act="lc-toggle" data-k="${x.key}" title="Click to mark ${x.l.done?'not done':'done'}"><span class="pill ${x.l.done?'Finished':'Queued'}">${x.l.done?'Done':'To cut'}</span></button></td></tr>`).join('')
+        :`<tr><td colspan="10" class="empty">${mats.length?'Nothing to cut in '+esc(lcSel.mat)+' '+lcThk(lcSel.t)+'.':'Nothing to cut.'}</td></tr>`}
+      </tbody></table></div>
+    </div>
+  </div>`}
+const lcFind=k=>{const [jid,i]=String(k).split(':'),j=S.jobs.find(x=>x.id===jid);return j&&{j,i:+i}};
+const lcTicked=()=>lcItems().filter(x=>lcTick.has(x.key)&&!x.l.done);
+const safeName=s=>String(s).replace(/[\\/:*?"<>|]+/g,'_').replace(/\s+/g,' ').trim();
+const lcName=()=>safeName(`${lcSel.mat} ${lcSel.t===''?'':lcSel.t+'mm'}`.trim())+' '+today();
+/* A line's drawing file: the copy kept in this browser, otherwise the file of that name in the job's folder (or a folder
+ * inside it), read through the desktop app or Chrome/Edge folder access. The copy found in the folder is then kept too. */
+async function lcFile(x){const f=await drGet(x.did);if(f&&f.blob)return f;
+  if(!x.file||!x.j.folder||!FSH)return null;
+  const r=await fsCall('readfile',{path:x.j.folder,name:x.file});if(!r||!r.ok||r.missing)return null;
+  let blob=r.blob;if(!blob&&r.data){const b=atob(r.data),u=new Uint8Array(b.length);for(let k=0;k<b.length;k++)u[k]=b.charCodeAt(k);blob=new Blob([u])}
+  if(!blob)return null;const out={name:r.name||x.file,blob};if(x.did)drPut(x.did,out).catch(()=>{});return out}
+async function lcZip(){const its=lcTicked();if(!its.length)return;const files=[],missing=[],used=new Set(),enc=new TextEncoder();
+  toast(`Collecting ${its.length} drawing${its.length===1?'':'s'}…`);
+  for(const x of its){const f=await lcFile(x);if(!f){missing.push(x);continue}
+    let nm=safeName(`${x.j.no} x${x.qty} ${f.name||x.file}`),k=2;while(used.has(nm.toLowerCase()))nm=nm.replace(/(\.[^.]*)?$/,m=>` (${k++})`+m);used.add(nm.toLowerCase());
+    files.push({name:nm,data:new Uint8Array(await f.blob.arrayBuffer())})}
+  files.push({name:'cut list.csv',data:enc.encode('\ufeff'+lcCsv(its))});
+  if(missing.length)files.push({name:'missing drawings.txt',data:enc.encode('These drawings were not found. A line needs a drawing file name and a job folder that holds that file (or a folder inside it):\r\n\r\n'+missing.map(x=>`${x.j.no}  x${x.qty}  ${x.file||'(no drawing: '+(x.l.desc||'line')+')'}  ${x.j.folder||'(no job folder set)'}`).join('\r\n'))});
+  download(new Blob([zipStore(files)],{type:'application/zip'}),lcName()+'.zip');
+  toast(`${its.length-missing.length} of ${its.length} drawings downloaded.`+(missing.length?` ${missing.length} not found: listed in "missing drawings.txt".`:''))}
+function lcCsv(its){const q=v=>{v=String(v??'');return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  return [['Job','Customer','Customer ref','Material','Thickness','File','Line','Size','Qty','File location','Due','Laser min','Status'],
+    ...its.map(x=>[x.j.no,x.j.customer,x.j.ref||'',x.mat,x.t,x.file,x.l.desc,x.l.size||'',x.qty,x.j.folder||'',x.j.due,Math.round(x.min*10)/10,x.l.done?'Done':'To cut'])].map(r=>r.map(q).join(',')).join('\r\n')}
+/* Shapes in mm, y up: the drawing in memory (keeps sketch edits made this session) or the stored file read again. */
+async function lcPolys(x){const g=x.did&&drawMem.get(x.did);if(g&&g.polys&&g.polys.length)return g.polys;
+  const f=await lcFile(x);if(!f)return null;const ext=(String(f.name).split('.').pop()||'').toLowerCase();if(!['dxf','lbrn','lbrn2','plt','hpgl'].includes(ext))return null;
+  try{const r=await drawingSize(new File([f.blob],f.name)),k=r.k||1;return r.polys&&r.polys.map(p=>p.map(([a,b])=>[a*k,b*k]))}catch(e){return null}}
+/* Rows of parts on sheets by bounding box, largest first, 5 mm apart and 10 mm in from the edge; sheets side by side. */
+async function lcDxf(){const its=lcTicked();if(!its.length)return;const m=String(S.set.lcSheet||'2440x1220').match(/([\d.]+)\s*[x×*]\s*([\d.]+)/i),SL=m?+m[1]:2440,SW=m?+m[2]:1220,G=5,E=10;
+  const parts=[],skip=[];
+  for(const x of its){const P=await lcPolys(x);if(!P||!P.length){skip.push(x);continue}const b=bbox();P.forEach(p=>p.forEach(([a,c])=>b.add(a,c)));
+    const w=b.x1-b.x0,h=b.y1-b.y0,norm=P.map(p=>p.map(([a,c])=>[a-b.x0,c-b.y0]));for(let k=0;k<Math.max(1,Math.round(x.qty));k++)parts.push({w,h,P:norm,x})}
+  if(!parts.length){toast('None of the ticked lines has a stored DXF, LBRN or PLT drawing to lay out. Use Download files instead.');return}
+  parts.sort((a,b)=>b.h-a.h||b.w-a.w);let sh=0,cx=E,cy=E,rowH=0;const out=[];
+  for(const p of parts){if(cx>E&&cx+p.w>SL-E){cx=E;cy+=rowH+G;rowH=0}if(cy>E&&cy+p.h>SW-E){sh++;cx=E;cy=E;rowH=0}
+    const ox=sh*(SL+200)+cx,oy=cy;p.P.forEach(poly=>out.push(poly.map(([a,c])=>[a+ox,c+oy])));cx+=p.w+G;rowH=Math.max(rowH,p.h)}
+  const f6=v=>(Math.round(v*1e4)/1e4).toString(),L=['0','SECTION','2','HEADER','9','$INSUNITS','70','4','0','ENDSEC','0','SECTION','2','ENTITIES'];
+  const pl=(pts,layer,col)=>{const cl=pts.length>2&&Math.hypot(pts[0][0]-pts[pts.length-1][0],pts[0][1]-pts[pts.length-1][1])<1e-3,v=cl?pts.slice(0,-1):pts;
+    L.push('0','POLYLINE','8',layer,'62',col,'66','1','70',cl?'1':'0','10','0','20','0','30','0');v.forEach(([a,c])=>L.push('0','VERTEX','8',layer,'10',f6(a),'20',f6(c),'30','0'));L.push('0','SEQEND','8',layer)};
+  for(let k=0;k<=sh;k++){const x0=k*(SL+200);pl([[x0,0],[x0+SL,0],[x0+SL,SW],[x0,SW],[x0,0]],'SHEET_NOCUT','8')}
+  out.forEach(p=>pl(p,'CUT','7'));L.push('0','ENDSEC','0','EOF');
+  download(new Blob([L.join('\r\n')+'\r\n'],{type:'application/dxf'}),lcName()+'.dxf');
+  toast(`${parts.length} part${parts.length===1?'':'s'} on ${sh+1} sheet${sh?'s':''} of ${SL}×${SW}.`+(skip.length?` ${skip.length} line${skip.length===1?'':'s'} left out (no stored DXF/LBRN/PLT drawing).`:'')+' The sheet outline is on layer SHEET_NOCUT.')}
 const acceptedNoJob=()=>S.quotes.filter(q=>q.status==='Accepted'&&!S.jobs.some(j=>j.quoteId===q.id));
-function renderJobs(){const list=S.jobs,open=list.filter(j=>!['Finished','Delivered'].includes(j.status)),late=open.filter(j=>j.due<today()),wait=acceptedNoJob();
-  main.innerHTML=`<div class="head"><div><h1>Jobs</h1><div class="sub">Accepted quotes become jobs. The job sheet gives the operator the cut settings, sizes and times for each line.</div></div></div>
+function renderJobs(){if(jtab==='laser'){renderLaser();return}const lad=jobLadder(),list=[...lad.open,...lad.done],open=lad.open,late=open.filter(j=>j.due<today()),wait=acceptedNoJob();
+  main.innerHTML=`<div class="head"><div><h1>Jobs</h1><div class="sub">Accepted quotes become jobs. Open jobs are listed in cutting order, top first: use ⤒ ▲ ▼ or drag a row to change priority. Finished jobs drop to the bottom.</div></div></div>${jobTabs()}
   <div class="kpis"><div class="kpi"><span>Open jobs</span><b>${open.length}</b></div><div class="kpi"><span>Laser time queued</span><b>${fmtMin(open.reduce((s,j)=>s+n(j.laserMin),0))}</b></div><div class="kpi ${late.length?'alert':''}"><span>Overdue</span><b>${late.length}</b></div></div>
   ${wait.length?`<div class="panel scroll"><h2>Accepted, no job yet</h2><div class="sub">These quotes are accepted but have no job, so they are not in the list below. Create the job to schedule and cut them.</div>
     <table style="margin-top:10px"><thead><tr><th>Quote</th><th>Date</th><th>Customer</th><th class="num">Amount ex ${esc(TX())}</th><th></th></tr></thead><tbody>
     ${wait.map(q=>`<tr><td class="mono">${esc(q.no)}</td><td>${fmtDate(q.date)}</td><td class="tw">${esc(q.company||'Cash sale')}</td><td class="num mono">${money(n(q.net))}</td>
       <td><div class="toolbar" style="flex-wrap:nowrap;justify-content:flex-end">${wait.length>1&&q===wait[0]?'<button class="btn sm" data-act="j-make-all">Create all '+wait.length+'</button>':''}<button class="btn sm primary" data-act="j-make" data-id="${q.id}">Create job</button></div></td></tr>`).join('')}
     </tbody></table></div>`:''}
-  <div class="panel scroll"><table><thead><tr><th>Job</th><th>Quote</th><th>Customer</th><th>Due</th><th>Laser time</th><th>Lines done</th><th>Status</th><th></th></tr></thead><tbody>
-  ${list.length?list.map(j=>{const d=j.lines.filter(l=>l.done).length,od=j.due<today()&&!['Finished','Delivered'].includes(j.status);return `<tr class="jrow" data-jid="${j.id}"><td class="mono">${esc(j.no)}</td><td class="mono">${esc(j.quoteNo)}</td><td class="tw">${esc(j.customer)}</td><td>${od?'<span class="pill Overdue">'+fmtDate(j.due)+'</span>':fmtDate(j.due)}</td><td>${fmtMin(j.laserMin)}</td><td>${d} / ${j.lines.length}</td>
+  <div class="panel scroll"><table id="jboard"><thead><tr><th>Priority</th><th>Job</th><th>Quote</th><th>Customer</th><th>Due</th><th>Laser time</th><th>Lines done</th><th>Status</th><th></th></tr></thead><tbody>
+  ${list.length?list.map((j,ix)=>{const d=j.lines.filter(l=>l.done).length,op=jobOpen(j),od=j.due<today()&&op,N=open.length;
+    const pr=op?`<td class="jprio"><b>${j.prio}</b><button class="jmv" data-act="j-top" data-id="${j.id}" title="Move to top" ${ix?'':'disabled'}>⤒</button><button class="jmv" data-act="j-up" data-id="${j.id}" title="Move up" ${ix?'':'disabled'}>▲</button><button class="jmv" data-act="j-down" data-id="${j.id}" title="Move down" ${ix<N-1?'':'disabled'}>▼</button></td>`:'<td class="jprio">–</td>';
+    return `${!op&&ix===N?`<tr class="jsep"><td colspan="9">Finished and delivered</td></tr>`:''}<tr class="jrow ${op?'open':'closed'}" data-jid="${j.id}" ${op?'draggable="true"':''}>${pr}<td class="mono">${esc(j.no)}</td><td class="mono">${esc(j.quoteNo)}</td><td class="tw">${esc(j.customer)}</td><td>${od?'<span class="pill Overdue">'+fmtDate(j.due)+'</span>':fmtDate(j.due)}</td><td>${fmtMin(j.laserMin)}</td><td>${d} / ${j.lines.length}</td>
     <td><select class="pillsel" data-jstatus="${j.id}">${['Queued','Cutting','Finished','Delivered'].map(s=>`<option ${j.status===s?'selected':''}>${s}</option>`).join('')}</select></td>
     <td><div class="toolbar" style="flex-wrap:nowrap"><button class="btn sm" data-act="j-print" data-id="${j.id}">Job sheet</button><button class="btn sm" data-act="j-pack" data-id="${j.id}">Packing slip</button><button class="btn sm" data-act="j-inv" data-id="${j.id}">Invoice</button><button class="btn sm ghost danger" data-act="j-del" data-id="${j.id}">Delete</button></div></td></tr>`}).join('')
-    :'<tr><td colspan="8" class="empty">No jobs yet. Set a quote’s status to Accepted, or use “Accept → job” in its ⋮ menu.</td></tr>'}
+    :'<tr><td colspan="9" class="empty">No jobs yet. Set a quote’s status to Accepted, or use “Accept → job” in its ⋮ menu.</td></tr>'}
   </tbody></table></div>`}
 function openJob(id,o={}){const j=S.jobs.find(x=>x.id===id);if(!j)return;const acc=o.accepted;
   drawer(`<div class="dh"><div><h2>${acc?'Accept ':''}Job ${esc(j.no)} · ${esc(j.customer)}</h2><div class="sub">From quote ${esc(j.quoteNo)} · ${fmtMin(j.laserMin)} laser time</div></div>${acc?'':'<button class="btn ghost" id="d-close">Close</button>'}</div>
@@ -2745,6 +2932,11 @@ async function fsaCall(op,a){
       const f=await (await d.getFileHandle(nm)).getFile(),u=URL.createObjectURL(f);
       if(/\.(pdf|png|jpe?g|gif|webp|svg|txt)$/i.test(nm))window.open(u,'_blank');else{const l=document.createElement('a');l.href=u;l.download=nm;l.click()}
       setTimeout(()=>URL.revokeObjectURL(u),60000);return {ok:true}}
+    case 'readfile':{const h=await hDir(a.path);if(!await hPerm(h,false)&&!await hPerm(h,true))throw new Error('the browser was not allowed to read the job folder');
+      const want=String(a.name).toLowerCase(),find=async(d,depth)=>{const subs=[];
+        for await(const [nm,x] of d.entries()){if(x.kind==='file'&&nm.toLowerCase()===want)return x;if(x.kind==='directory'&&depth<4&&!nm.startsWith('.'))subs.push(x)}
+        for(const sd of subs){const f=await find(sd,depth+1);if(f)return f}return null};
+      const fh=await find(h,0);if(!fh)return {ok:true,missing:true};const f=await fh.getFile();return {ok:true,name:f.name,blob:f}}
     case 'pickdraw':case 'adddocs':{const draw=op==='pickdraw',h=await hDir(a.path);if(!await hPerm(h,true))throw new Error('the browser was not allowed to use the job folder');
       const exts=String(a.filter||'').split(',').filter(Boolean);
       const fhs=await showOpenFilePicker({multiple:true,id:draw?'lq-draw':'lq-docs',startIn:draw?h:'downloads',
@@ -2917,6 +3109,12 @@ main.addEventListener('input',e=>{const t=e.target,d=t.dataset;
   if(d.s!==undefined){setPath(S.set,d.s,num?n(t.value):t.value);save();renderMR();return}
   if(d.d!==undefined){const [i,j]=d.d.split(',').map(Number);S.set.discounts[i][j]=n(t.value);save();return}});
 main.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.lc){const v=d.lc;
+    if(v==='mat')lcSel={mat:t.value,t:null};else if(v==='t')lcSel.t=t.value===''?'':+t.value;
+    else if(v==='tick'){t.checked?lcTick.add(d.k):lcTick.delete(d.k)}
+    else if(v==='all'){lcItems().filter(x=>x.mat===lcSel.mat&&x.t===lcSel.t&&!x.l.done).forEach(x=>t.checked?lcTick.add(x.key):lcTick.delete(x.key))}
+    else if(v==='showdone')lcShowDone=t.checked;else if(v==='day')S.set.lcDay=Math.max(1,n(t.value)||8);else if(v==='sheet')S.set.lcSheet=t.value.trim();
+    if(v==='day'||v==='sheet')save();renderLaser();return}
   if(t.id==='cust-in')return;
   if(d.drawing!==undefined){const ln=t.closest('.line');useDrawings(ln?+ln.dataset.i:-1,t.files);t.value='';return}
   if(d.q==='rush'){S.draft.rush=t.checked;save();renderTotals();return}
@@ -2928,12 +3126,21 @@ main.addEventListener('change',e=>{const t=e.target,d=t.dataset;
   if(d.s&&t.type==='checkbox'){setPath(S.set,d.s,t.checked);save();renderMR();return}
   if(['currency','taxName','lang','bizIdName','taxIdName','bankCode','gst'].includes(d.s)){if(d.s==='currency')S.set.currency=t.value.trim().toUpperCase();save();renderSettings();updateCounts();return}
   if(d.s==='procMk'||d.s==='operatorHr'||d.s==='attend')updateCounts()});
+/* Drag an open job row up or down the ladder. */
+let jDrag=null;const jRowAt=e=>{const tr=e.target.closest&&e.target.closest('#jboard tr.jrow.open');return tr&&tr.dataset.jid!==jDrag?tr:null};
+const jClr=()=>$$('#jboard tr.dropt,#jboard tr.dropb').forEach(t=>t.classList.remove('dropt','dropb'));
+main.addEventListener('dragstart',e=>{const tr=e.target.closest&&e.target.closest('#jboard tr.jrow.open');if(!tr)return;jDrag=tr.dataset.jid;tr.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',jDrag)});
+main.addEventListener('dragover',e=>{if(!jDrag)return;const tr=jRowAt(e);jClr();if(!tr)return;e.preventDefault();const r=tr.getBoundingClientRect();tr.classList.add(e.clientY<r.top+r.height/2?'dropt':'dropb')});
+main.addEventListener('drop',e=>{if(!jDrag)return;const tr=jRowAt(e);if(!tr)return;e.preventDefault();const below=tr.classList.contains('dropb'),id=jDrag;jDrag=null;
+  const o=jobLadder().open.filter(j=>j.id!==id);let k=o.findIndex(j=>j.id===tr.dataset.jid)+(below?1:0);jobMove(id,k)});
+main.addEventListener('dragend',()=>{jDrag=null;jClr();$$('#jboard tr.drag').forEach(t=>t.classList.remove('drag'))});
 main.addEventListener('focusin',e=>{const pr=e.target.closest('.prow');if(pr&&+pr.dataset.i!==qsel){qsel=+pr.dataset.i;renderPreview()}});
 main.addEventListener('click',e=>{
   if(e.target.closest('.cbox'))return;
   const b=e.target.closest('[data-act]');
   const pr=!b&&e.target.closest('.prow');if(pr&&!e.target.closest('input,label,button')){qsel=+pr.dataset.i;renderPreview();return}
   if(!b){const tr=e.target.closest('tr.row');if(!tr||e.target.closest('select,input,button'))return;
+    if(tr.dataset.go){show(tr.dataset.go);return}
     if(tr.dataset.qid){const r=S.quotes.find(x=>x.id===tr.dataset.qid);if(r){S.draft=structuredClone(r);qstep=r.status==='Draft'?2:4;save();show('quote')}}
     else if(tr.dataset.cid){const c=custById(tr.dataset.cid);if(c)custForm(c,()=>render())}return}
   const a=b.dataset.act,id=b.dataset.id,line=b.closest('.line'),i=line?+line.dataset.i:-1,q=S.draft;
@@ -2962,14 +3169,15 @@ main.addEventListener('click',e=>{
     case 'analysis':openAnalysis();break;
     case 'save-quote':if(saveQuote())renderQuote();break;
     case 'save-draft':if(saveQuote(false,true))renderQuote();break;
+    case 'go':show(b.dataset.b);break;
     case 'qfilter':qFilter=b.dataset.b;renderQuotes();break;
     case 'q-refresh':renderQuotes();toast('Quote list refreshed.');break;
     case 'q-menu':quoteMenu(b);break;
     case 'q-open':{const r=qrec();if(r){S.draft=structuredClone(r);qstep=r.status==='Draft'?2:4;save();show('quote')}break}
     case 'q-mark':{const r=qrec();if(!r)return;setQuoteStatus(id,b.dataset.b);toast(`${r.no} marked ${b.dataset.b==='Draft'?'incomplete':'complete'}.`);renderQuotes();updateCounts();break}
     case 'task-add':addTask();break;
-    case 'task-clear':S.tasks=S.tasks.filter(t=>!t.done);save();renderQuotes();break;
-    case 'task-del':S.tasks=S.tasks.filter(t=>t.id!==id);save();renderQuotes();break;
+    case 'task-clear':S.tasks=S.tasks.filter(t=>!t.done);save();renderHome();break;
+    case 'task-del':S.tasks=S.tasks.filter(t=>t.id!==id);save();renderHome();break;
     case 'print-quote':{const r=saveQuote(true);if(r){renderQuote();printDoc(quoteDoc(r),'Quote '+r.no)}break}
     case 'pdf-quote':createPdf();renderTotals();break;
     case 'to-job':{const r=saveQuote(true);if(!r)return;const {job,existed,synced}=makeJob(r);toast(synced?`Done. Job ${job.no} and its job sheet are updated with the changes to ${r.no}.`:existed?`Job ${job.no} already exists for this quote.`:`Job ${job.no} created.`);show('jobs');openJob(job.id);break}
@@ -2983,6 +3191,16 @@ main.addEventListener('click',e=>{
     case 'q-del':{const r=qrec();if(r&&confirm(`Delete quote ${r.no}? Jobs and invoices made from it stay.`)){S.quotes=S.quotes.filter(x=>x.id!==id);if(S.draft&&S.draft.id===id)S.draft.id=null;save();renderQuotes();updateCounts()}break}
     case 'j-print':openJob(id);break
     case 'q-report':{const pr=perRange();printDoc(reportDoc(pr),'Sales report '+(qMonths==='lm'||qMonths==='tm'?pr.name:fmtDate(pr.from)+' to '+fmtDate(pr.to)));break}
+    case 'j-top':jobMove(id,0);break;
+    case 'j-tab':jtab=b.dataset.b;renderJobs();break;
+    case 'lc-pick':lcSel={mat:b.dataset.m,t:b.dataset.t===''?'':+b.dataset.t};renderLaser();break;
+    case 'lc-toggle':{const f=lcFind(b.dataset.k);if(f){lcLineDone(f.j,f.i,!f.j.lines[f.i].done);lcTick.delete(b.dataset.k);save();renderLaser();updateCounts()}break}
+    case 'lc-done':{const its=lcTicked();its.forEach(x=>{lcLineDone(x.j,x.i,true);lcTick.delete(x.key)});save();renderLaser();updateCounts();toast(`${its.length} file${its.length===1?'':'s'} marked done.`);break}
+    case 'lc-zip':lcZip();break;
+    case 'lc-dxf':lcDxf();break;
+    case 'lc-csv':{const its=lcItems().filter(x=>x.mat===lcSel.mat&&x.t===lcSel.t&&(lcShowDone||!x.l.done));download(new Blob(['\ufeff'+lcCsv(its)],{type:'text/csv'}),lcName()+'.csv');break}
+    case 'j-up':{const k=jobLadder().open.findIndex(j=>j.id===id);jobMove(id,k-1);break}
+    case 'j-down':{const k=jobLadder().open.findIndex(j=>j.id===id);jobMove(id,k+1);break}
     case 'j-pack':{const j=S.jobs.find(x=>x.id===id);if(j)printDoc(packDoc(j),'Packing slip '+j.no);break}
     case 'j-make':{const r=qrec();if(!r)return;acceptDialog(r,()=>renderJobs());break}
     case 'j-make-all':{const w=acceptedNoJob();w.forEach(r=>makeJob(r));renderJobs();updateCounts();toast(`${w.length} jobs created.`);break}
