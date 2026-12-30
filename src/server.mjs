@@ -10,7 +10,8 @@ import { verifyInvoices } from './invoices.mjs';
 import { operatorRoutes } from './operator-routes.mjs';
 import * as pages from './pages.mjs';
 import { constantEqual, digest, limiter, stripeSignature } from './security.mjs';
-import { calculateQuote, workbenchHTML, workbenchJS } from './ui.mjs';
+import { calculateQuote, pricingJS, workbenchCSS, workbenchHTML, workbenchJS } from './ui.mjs';
+import { drawingName, maxDrawingBytes, readDrawing, writeDrawing } from './drawings.mjs';
 import { Problem, readWorkspace, saveWorkspace, scope, validateState } from './workspace.mjs';
 
 const config = configuration();
@@ -22,17 +23,28 @@ const allowedIP = limiter(40, 15 * 60 * 1000);
 const allowedAccount = limiter(15, 15 * 60 * 1000);
 const allowedCheckout = limiter(12, 60 * 1000);
 const assets = new Map();
-for (const name of ['portal.css', 'cloud.css', 'cloud.js', 'auth.js', 'workshop-laser.jpg']) {
+for (const name of ['portal.css', 'cloud.css', 'cloud.js', 'auth.js', 'drawing-files.js', 'offline-drafts.js',
+  'workshop-laser.jpg', 'app-icon-192.png', 'app-icon-512.png']) {
   assets.set('/assets/' + name, await readFile(new URL('../public/' + name, import.meta.url)));
 }
 assets.set('/assets/workbench.js', workbenchJS);
+assets.set('/assets/workbench.css', workbenchCSS);
+assets.set('/assets/pricing.js', pricingJS);
 assets.set('/favicon.ico', await readFile(new URL('../public/favicon.ico', import.meta.url)));
+assets.set('/ida-lume.webmanifest', await readFile(new URL('../public/ida-lume.webmanifest', import.meta.url)));
+const worker = await readFile(new URL('../public/service-worker.js', import.meta.url), 'utf8');
+assets.set('/service-worker.js', worker.replace('WORKBENCH_VERSION', digest(Buffer.concat([
+  ...Array.from(assets.values(), value => Buffer.from(value)), Buffer.from(workbenchHTML + worker)
+])).slice(0, 24)));
+const offlineHTML = workbenchHTML.replace('<html ', '<html data-offline-shell ');
 
 const eventTypes = new Set(['checkout.session.completed', 'invoice.paid', 'invoice.payment_failed', 'invoice.payment_action_required',
   'customer.subscription.created', 'customer.subscription.updated', 'customer.subscription.deleted',
   'charge.refunded', 'charge.dispute.created']);
-const appCSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; frame-src blob:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'";
-const portalCSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-ancestors 'none'; object-src 'none'";
+const appCSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; frame-src blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'";
+const portalCSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self' https://checkout.stripe.com https://billing.stripe.com; frame-ancestors 'none'; object-src 'none'";
+const offlineWindow = 24 * 60 * 60;
+const offlineCookie = (scope, age) => `lumen_offline_scope=${scope}; Path=/; Max-Age=${age}; SameSite=Strict${config.secure ? '; Secure' : ''}`;
 
 function headers(response, csp) {
   response.setHeader('Cache-Control', 'no-store');
@@ -101,13 +113,13 @@ async function submitAccountForm(request, response, path) {
   try {
     checkAccountRate(request, isLink ? {} : form);
     if (path === '/login') {
-      response.setHeader('Set-Cookie', await identity.login(form));
+      response.setHeader('Set-Cookie', [await identity.login(form), offlineCookie('', 0)]);
       return redirect(response, form.next === 'app' ? '/app' : '/portal');
     }
     if (isLink) {
       const sessionCookie = await identity.consume(form, path.slice(1));
       if (path === '/verify') {
-        response.setHeader('Set-Cookie', sessionCookie);
+        response.setHeader('Set-Cookie', [sessionCookie, offlineCookie('', 0)]);
         return redirect(response, '/portal');
       }
       return send(response, 200, pages.message('Password updated', 'Sign in with your new password.'));
@@ -151,6 +163,7 @@ function refreshQuoteNumbers(state, previous) {
 }
 async function workspace(request, response, account) {
   const editing = request.method === 'PUT';
+  if (!editing) response.setHeader('Set-Cookie', offlineCookie('', 0));
   let state, writeHash;
   if (editing) {
     csrf(account, request.headers['x-csrf']);
@@ -171,8 +184,10 @@ async function workspace(request, response, account) {
     if (!access[editing ? 'write' : 'read']) throw new Problem(403, access.label);
     await scope(client, workshop.id);
     if (!editing) {
+      const offlineScope = access.write ? digest('offline-drafts:' + account.csrf) : null;
+      const offlineUntil = offlineScope ? Math.min(Date.now() + offlineWindow * 1000, +access.until || Infinity) : null;
       return { state: await readWorkspace(client, workshop.id), revision: workshop.revision, csrf: account.csrf,
-        access, email: account.email, workshop: workshop.name, workshopId: workshop.id };
+        access, email: account.email, workshop: workshop.name, workshopId: workshop.id, offlineScope, offlineUntil };
     }
     if (request.headers['if-match'] !== workshop.revision) {
       if (BigInt(workshop.revision) === BigInt(request.headers['if-match']) + 1n && workshop.last_write_hash === writeHash) {
@@ -186,7 +201,29 @@ async function workspace(request, response, account) {
     await saveWorkspace(client, workshop.id, state);
     return (await client.query('UPDATE workshops SET revision=revision+1,last_write_hash=$2 WHERE id=$1 RETURNING revision', [workshop.id, writeHash])).rows[0];
   });
+  if (!editing) response.setHeader('Set-Cookie', offlineCookie(result.offlineScope || '', result.offlineScope ? offlineWindow : 0));
   json(response, 200, result);
+}
+
+async function drawing(request, response, account, id) {
+  const editing = request.method === 'PUT';
+  if (editing) csrf(account, request.headers['x-csrf']);
+  const filename = editing ? drawingName(request.headers['x-drawing-name']) : null;
+  if (editing && request.headers['content-type'] !== 'application/octet-stream') throw new Problem(415, 'Expected a drawing file.');
+  const contents = editing ? await body(request, maxDrawingBytes) : null;
+  const result = await db.transaction(async client => {
+    const { rows: [workshop] } = await client.query('SELECT * FROM workshops WHERE id=$1 AND owner_id=$2 FOR ' +
+      (editing ? 'UPDATE' : 'SHARE'), [account.id, account.account_id]);
+    if (!workshop) throw new Problem(404, 'Workshop not found.');
+    const access = await accessFor(client, workshop, config);
+    if (!access[editing ? 'write' : 'read']) throw new Problem(403, access.label);
+    return editing ? writeDrawing(client, workshop.id, id, filename, contents) : readDrawing(client, workshop.id, id);
+  });
+  if (editing) { response.writeHead(204); return response.end(); }
+  response.setHeader('X-Drawing-Name', encodeURIComponent(result.filename));
+  response.setHeader('Content-Disposition', "attachment; filename*=UTF-8''" + encodeURIComponent(result.filename).replace(/[!'()*]/g,
+    character => '%' + character.charCodeAt(0).toString(16).toUpperCase()));
+  return send(response, 200, result.contents, 'application/octet-stream');
 }
 
 async function route(request, response) {
@@ -214,8 +251,14 @@ async function route(request, response) {
     return json(response, 200, { received: true });
   }
   if (method === 'GET' && assets.has(path)) {
-    const types = { ico: 'image/x-icon', jpg: 'image/jpeg', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8' };
+    const types = { ico: 'image/x-icon', jpg: 'image/jpeg', png: 'image/png', webmanifest: 'application/manifest+json',
+      js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8' };
+    if (path === '/service-worker.js') headers(response, appCSP);
     return send(response, 200, assets.get(path), types[path.split('.').at(-1)]);
+  }
+  if (method === 'GET' && path === '/offline-workbench') {
+    headers(response, appCSP);
+    return send(response, 200, offlineHTML);
   }
   if (['POST', 'PUT'].includes(method) && request.headers.origin !== config.origin) throw new Problem(403, 'Request origin rejected.');
   if (path === '/admin' || path.startsWith('/admin/')) {
@@ -237,6 +280,7 @@ async function route(request, response) {
   }
   const account = await identity.session(request);
   if (!account) {
+    if (path === '/api/workspace' && method === 'GET') response.setHeader('Set-Cookie', offlineCookie('', 0));
     if (path.startsWith('/api/')) throw new Problem(401, 'Sign in again to access the workspace.');
     if (path === '/app') return redirect(response, '/login?next=app');
     if (['/portal', '/preview', '/download', '/billing', '/billing/checkout', '/billing/portal', '/billing/cancel', '/terms', '/logout'].includes(path)) {
@@ -248,7 +292,7 @@ async function route(request, response) {
     const form = await fields(request);
     csrf(account, form.csrf);
     await db.pool.query('DELETE FROM sessions WHERE digest=$1', [account.digest]);
-    response.setHeader('Set-Cookie', identity.clear());
+    response.setHeader('Set-Cookie', [identity.clear(), offlineCookie('', 0)]);
     return redirect(response, '/login');
   }
   if (method === 'POST' && path === '/terms') {
@@ -260,8 +304,16 @@ async function route(request, response) {
     return redirect(response, '/portal');
   }
   if (path === '/api/workspace' && ['GET', 'PUT'].includes(method)) {
-    if (!account.current_terms) throw new Problem(403, 'Accept the updated terms in the account portal.');
+    if (!account.current_terms) {
+      if (method === 'GET') response.setHeader('Set-Cookie', offlineCookie('', 0));
+      throw new Problem(403, 'Accept the updated terms in the account portal.');
+    }
     return workspace(request, response, account);
+  }
+  const drawingPath = /^\/api\/drawings\/([\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12})$/i.exec(path);
+  if (drawingPath && ['GET', 'PUT'].includes(method)) {
+    if (!account.current_terms) throw new Problem(403, 'Accept the updated terms in the account portal.');
+    return drawing(request, response, account, drawingPath[1]);
   }
   const checkoutReturned = method === 'GET' && url.searchParams.get('checkout') === 'complete';
   if (checkoutReturned && account.current_terms && ['/billing', '/preview'].includes(path)) {

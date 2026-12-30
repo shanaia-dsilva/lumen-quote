@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
-import { createHmac } from 'node:crypto';
+import { createHash, createHmac } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { configuration } from '../src/config.mjs';
 import { hashPassword, stripeSignature, verifyPassword } from '../src/security.mjs';
-import { calculateQuote, workbenchHTML, workbenchJS } from '../src/ui.mjs';
+import { calculateQuote, workbenchHTML, workbenchCSS, workbenchJS } from '../src/ui.mjs';
+import { drawingName } from '../src/drawings.mjs';
 import { validateState } from '../src/workspace.mjs';
 import { amountInMinorUnits } from '../src/workshop-admin.mjs';
 
@@ -46,20 +47,24 @@ test('email capture is limited to loopback and Resend takes precedence', () => {
   assert.throws(() => configuration({ LOCAL_INBOX_URL: 'http://example.com:8025' }), /loopback HTTP origin/);
 });
 
-test('workbench rebrands legacy markup without changing its layout and the script compiles', async () => {
-  const legacy = await readFile(new URL('../public/original.html', import.meta.url), 'utf8');
-  const originalMarkup = legacy.split('<script>')[0];
-  assert.ok(workbenchHTML.startsWith(originalMarkup.replaceAll('Lumen Quote, part of IDA', 'Ida Lume')
-    .replaceAll('Lumen Quote', 'Ida Lume').replace('<b>LQ</b><i', '<b>LUME</b><i')));
+test('workbench uses the pinned upstream styles and separate browser modules', () => {
+  assert.equal(createHash('sha256').update(workbenchCSS).digest('hex'), 'ae47aa0a12cde1db340714d73eaf143cfa48fcdc889884859e5f84a68c6f49f5');
   assert.match(workbenchHTML, /<title>Ida Lume<\/title>/);
+  assert.match(workbenchHTML, /type="module" src="\/assets\/cloud\.js"/);
   assert.ok(!workbenchJS.includes('LIC_DEMO'));
-  assert.doesNotThrow(() => new Function(workbenchJS));
+  assert.match(workbenchJS, /import \{ createPricing \}/);
 });
 
-test('hosted job folders use workshop-scoped browser handles', () => {
+test('job folders and cached drawings use workshop-scoped browser handles', async () => {
   assert.ok(workbenchJS.includes("indexedDB.open('lumen-quote-folders:'+window.lumenCloud.initial.workshopId"));
-  assert.ok(workbenchJS.includes("indexedDB.open('lumen-quote-drawings:'+window.lumenCloud.initial.workshopId"));
+  const files = await readFile(new URL('../public/drawing-files.js', import.meta.url), 'utf8');
+  assert.ok(files.includes("indexedDB.open('lumen-quote-drawings:' + initial.workshopId"));
   assert.ok(!workbenchJS.includes("webHost.postMessage('fs|"));
+});
+
+test('drawing downloads preserve filenames and reject path separators and control characters', () => {
+  assert.equal(drawingName('mounting%20plate.dxf'), 'mounting plate.dxf');
+  for (const name of ['..', '..%2Fpart.dxf', 'drawing%0Adxf', '%ZZ']) assert.throws(() => drawingName(name), { status: 422 });
 });
 
 const state = () => ({

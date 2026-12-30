@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ida Lume</title>
+<link rel="manifest" href="/ida-lume.webmanifest">
+<link rel="apple-touch-icon" href="/assets/app-icon-192.png">
+<!-- Ida Lume v1.0.0 (formerly CO2 Cultist). Copyright © 2026 IDA. All rights reserved. -->
+<meta name="author" content="IDA"><meta name="copyright" content="© 2026 IDA. All rights reserved.">
+
+<link rel="stylesheet" href="/assets/workbench.css">
+
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+    <div class="brand" title="Ida Lume · CO2 laser quoting"><b>LUME</b><i aria-hidden="true"></i><small>IDA</small></div>
+    <!-- Icon rail: icon over a short label; aria-label carries the full name. Icons are inline so the desktop app works offline. -->
+    <nav id="nav">
+      <button data-v="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M5 12H3l9-9 9 9h-2M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M9 21v-6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6"/></svg><span class="lb">Home</span></button>
+      <button data-v="quotes" aria-label="Quotes"><svg viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M14 11h-2.5a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3H10M12 17v1m0-8v1"/></svg><span class="lb">Quotes</span><span class="count" id="c-quotes"></span></button>
+      <button data-v="jobs" aria-label="Jobs"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 12v.01M3 13a20 20 0 0 0 18 0"/></svg><span class="lb">Jobs</span><span class="count" id="c-jobs"></span></button>
+      <button data-v="invoices" aria-label="Invoices"><svg viewBox="0 0 24 24"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM9 7h1M9 13h6M13 17h2"/></svg><span class="lb">Invoices</span><span class="count" id="c-inv"></span></button>
+      <button data-v="settings" data-tab="home" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M10.3 4.3c.4-1.8 3-1.8 3.4 0a1.7 1.7 0 0 0 2.6 1.1c1.5-.9 3.3.8 2.4 2.4a1.7 1.7 0 0 0 1 2.5c1.9.5 1.9 3.1 0 3.6a1.7 1.7 0 0 0-1 2.5c.9 1.6-.9 3.3-2.4 2.4a1.7 1.7 0 0 0-2.6 1.1c-.4 1.8-3 1.8-3.4 0a1.7 1.7 0 0 0-2.6-1.1c-1.5.9-3.3-.8-2.4-2.4a1.7 1.7 0 0 0-1-2.5c-1.9-.5-1.9-3.1 0-3.6a1.7 1.7 0 0 0 1-2.5c-.9-1.6.9-3.3 2.4-2.4a1.7 1.7 0 0 0 2.6-1.1z"/><circle cx="12" cy="12" r="3"/></svg><span class="lb">Settings</span></button>
+      <span class="navsep" aria-hidden="true"></span>
+      <button data-v="materials" class="subnav" aria-label="Material library"><svg viewBox="0 0 24 24"><path d="M12 4 4 8l8 4 8-4-8-4M4 12l8 4 8-4M4 16l8 4 8-4"/></svg><span class="lb">Materials</span></button>
+      <button data-v="customers" class="subnav" aria-label="Customers"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M21 21v-2a4 4 0 0 0-3-3.9"/></svg><span class="lb">Customers</span></button>
+      <button data-v="settings" data-tab="company" class="subnav" aria-label="My company"><svg viewBox="0 0 24 24"><path d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7H3l2-4h14l2 4M5 21V10.9M19 21V10.9M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/></svg><span class="lb">Company</span></button>
+      <button data-v="settings" data-tab="costing" class="subnav" aria-label="Costing"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><rect x="8" y="7" width="8" height="3" rx="1"/><path d="M8 14v.01M12 14v.01M16 14v.01M8 17v.01M12 17v.01M16 17v.01"/></svg><span class="lb">Costing</span></button>
+    </nav>
+    <div class="info">
+      <button type="button" class="infobtn" id="info-btn" aria-label="About and laser hour rate" aria-expanded="false" aria-controls="info-pop"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></button>
+      <div class="infopop" id="info-pop" hidden>
+        <div class="lichead"><b>Ida Lume</b><span>Licence details</span></div>
+        <dl class="licdl" id="lic-info"></dl>
+        <div class="foot" id="foot"></div>
+        <div class="copy">Ida Lume v1.0.0<br>© 2026 IDA.<br>All rights reserved.<br><button type="button" class="linkbtn" id="lic-link">Licence &amp; tax disclaimer</button></div>
+      </div>
+    </div>
+  </div>
+  <main id="main"></main>
+  <div class="setbar" id="setbar" role="region" aria-label="Save settings" hidden></div>
+</div>
+<div id="drawer-root"></div>
+<div id="toast" hidden></div>
+<div id="preview-root"></div>
+<div id="print-root"></div>
+<link rel="stylesheet" href="/assets/cloud.css"><script type="module" src="/assets/cloud.js"></script>
+</body></html>

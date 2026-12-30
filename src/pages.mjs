@@ -123,7 +123,7 @@ export function portal(config, account, access, { installerReady, stripeCustomer
       ? '<a href="/download" class="button account-download-button">Download for Windows <span aria-hidden="true">↓</span></a>'
       : '<p class="account-download-note">Windows download coming soon</p>';
   }
-  const preview = access.read && !config.production && !desktop ? '<a href="/preview">Open browser preview</a>' : '';
+  const preview = access.write && !desktop ? '<a href="/app">Open web app</a>' : '';
   const desktopEntry = desktop && access.write ? '<a href="/app" class="button account-download-button">Open workspace</a>' : '';
   const exportLink = access.read && !access.write ? '<a href="/app">Open read-only workspace</a>' : '';
   const accept = form('/terms', csrf + `<label class="check"><input type="checkbox" name="terms" required value="yes"> I accept the updated <span>${terms(config)}</span>.</label>`, 'Accept updated terms');
